@@ -354,7 +354,7 @@ public sealed class AlertTests : IDisposable
     {
         var platforms = new PlatformSources(_env.Http, _env.Paths, _settings, _clock);
         var inventory = new InventoryStore(_env.Database, new VulnerabilityChecker(_env.Database), platforms, _settings, _clock);
-        return new UpdateCycle(_env.Database, new SyncService(_env.Database, _env.Paths, _clock), platforms, scanner, inventory, Delivery(), _settings, _clock);
+        return new UpdateCycle(_env.Database, new SyncService(_env.Database, _env.Paths, _clock), platforms, scanner, inventory, Delivery(), new CentinelaCVE.Infrastructure.News.NewsService(_env.Database, _env.Http, _settings, _clock), _settings, _clock);
     }
 
     [Fact]

@@ -3,7 +3,7 @@
 Aplicación de escritorio, defensiva y de código abierto, para consultar vulnerabilidades (CVE) en tu propio equipo.
 Funciona sin internet con una base local, no usa telemetría y no necesita root.
 
-**Estado:** en desarrollo. Fase 4 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?», Inventario, Alertas y Ajustes.
+**Estado:** en desarrollo. Fase 5 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?», Inventario, Alertas y noticias, Asistente y Ajustes.
 
 ## ¿Soy vulnerable?
 
@@ -52,6 +52,22 @@ En Ajustes se elige:
 
 El token, la contraseña y la clave se guardan en el llavero del sistema (Secret Service). Si no hay llavero, no se guardan.
 
+## Noticias
+
+Titulares de los RSS o Atom que elijas, junto a las alertas. INCIBE-CERT y CISA vienen activadas; Ubuntu, Debian y Kali se activan con una casilla, y puedes añadir otras direcciones `https://`.
+Solo se guardan el titular, la fecha y el enlace, que se abre en tu navegador. Las noticias no cambian ningún veredicto ni generan alertas.
+
+## Asistente
+
+Opcional y desactivado de fábrica. Interpreta una pregunta escrita con tus palabras y explica el resultado. **El veredicto sale siempre del motor**: si la explicación de la IA lo contradice, se descarta; si la IA falla, el veredicto se muestra igual.
+
+| Proveedor | Qué sale de tu equipo |
+|---|---|
+| **Ollama** | Nada. Solo se aceptan direcciones de este equipo. Ollama se instala aparte |
+| **Claude**, con tu propia clave | Lo que escribes, el veredicto y los datos públicos del CVE van a Anthropic, que cobra cada consulta a tu cuenta |
+
+El inventario nunca se incluye. Con Claude Opus y Sonnet, si el modelo elegido rechaza una pregunta, Anthropic puede responderla con otro de sus modelos. Claude Opus 5.6, el modelo por defecto, exige que Anthropic conserve los datos 30 días.
+
 ## Desarrollo
 
 Requiere el SDK de .NET 10.
@@ -77,6 +93,7 @@ Los datos se guardan en `~/.local/share/CentinelaCVE`.
 | [Red Hat Security Data](https://access.redhat.com/security/data) | CC BY 4.0, Red Hat |
 | [OSV.dev](https://osv.dev/) y [GitHub Advisories](https://github.com/advisories) | CC BY 4.0. Cada base incluida en OSV conserva su licencia |
 | [NVD](https://nvd.nist.gov/) | Dominio público. This product uses the NVD API but is not endorsed or certified by the NVD |
+| Noticias: [INCIBE-CERT](https://www.incibe.es/incibe-cert), [CISA](https://www.cisa.gov/), Ubuntu, Debian y Kali | Solo titulares y enlaces a la publicación original, que conserva sus derechos |
 
 La aplicación obtiene los datos de su origen y no los redistribuye.
 

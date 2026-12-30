@@ -115,6 +115,43 @@
         </Border>
       </Grid>
       <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{l:T Settings_Assistant}" />
+          <TextBlock Classes="muted" Text="{l:T Settings_AssistantNote}" FontSize="13" TextWrapping="Wrap" />
+          <StackPanel Spacing="6">
+            <Label Classes="muted" Content="{l:T Settings_Provider}" Target="ProviderInput" Padding="0" />
+            <ComboBox x:Name="ProviderInput" ItemsSource="{Binding Providers}" SelectedItem="{Binding Provider}" HorizontalAlignment="Stretch" />
+          </StackPanel>
+          <StackPanel Spacing="12" IsVisible="{Binding UsesClaude}">
+            <TextBlock Classes="muted" Text="{l:T Settings_ClaudeNote}" FontSize="13" TextWrapping="Wrap" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_ClaudeKey}" Target="ClaudeKeyInput" Padding="0" />
+              <TextBox x:Name="ClaudeKeyInput" Text="{Binding ClaudeKey.Text}" PasswordChar="•" MaxLength="300" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="link" Content="{l:T Settings_Remove}" Command="{Binding ClaudeKey.RemoveCommand}" IsVisible="{Binding ClaudeKey.IsSaved}" />
+                <TextBlock Classes="muted" Text="{Binding ClaudeKey.State}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Model}" Target="ClaudeModelInput" Padding="0" />
+              <ComboBox x:Name="ClaudeModelInput" ItemsSource="{Binding ClaudeModels}" SelectedItem="{Binding ClaudeModel}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="12" IsVisible="{Binding UsesOllama}">
+            <TextBlock Classes="muted" Text="{l:T Settings_OllamaNote}" FontSize="13" TextWrapping="Wrap" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_OllamaUrl}" Target="OllamaInput" Padding="0" />
+              <TextBox x:Name="OllamaInput" Text="{Binding OllamaUrl}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Model}" Target="OllamaModelInput" Padding="0" />
+              <ComboBox x:Name="OllamaModelInput" ItemsSource="{Binding OllamaModels}" SelectedItem="{Binding OllamaModel}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <Button Content="{l:T Settings_FindModels}" Command="{Binding FindModelsCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
         <StackPanel Spacing="16">
           <TextBlock Classes="h2" Text="{l:T Settings_Sources}" />
           <StackPanel>
@@ -142,13 +179,6 @@
                   <TextBlock Text="{l:T Settings_Distros}" FontWeight="SemiBold" />
                   <TextBlock Grid.Column="1" Text="{l:T Settings_DistrosUse}" TextWrapping="Wrap" />
                   <TextBlock Grid.Column="2" Text="{l:T Settings_NoKey}" TextWrapping="Wrap" />
-                </Grid>
-              </Border>
-              <Border Classes="row">
-                <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12">
-                  <TextBlock Text="{l:T Settings_Assistant}" FontWeight="SemiBold" />
-                  <TextBlock Grid.Column="1" Text="{l:T Settings_AssistantUse}" TextWrapping="Wrap" />
-                  <TextBlock Grid.Column="2" Text="" TextWrapping="Wrap" />
                 </Grid>
               </Border>
           </StackPanel>

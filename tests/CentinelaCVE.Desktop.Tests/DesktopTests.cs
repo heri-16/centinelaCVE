@@ -14,6 +14,7 @@ using CentinelaCVE.Desktop.ViewModels;
 using CentinelaCVE.Desktop.Views;
 using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Agent;
+using CentinelaCVE.Infrastructure.Assistant;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Secrets;
 using CentinelaCVE.Infrastructure.Settings;
@@ -316,7 +317,7 @@ public sealed class DesktopTests : IDisposable
 
         await main.TickAsync();
         window.UpdateLayout();
-        Assert.Equal("Alertas (2)", main.Items[4].Title);
+        Assert.Equal("Alertas y noticias (2)", main.Items[4].Title);
         var texts = Texts(window);
         Assert.Contains("CVE-2024-6387 afecta a srv", texts);
         Assert.Contains("Red Hat no se actualiza. Se usan los datos del 29/12/2026.", texts);
@@ -324,12 +325,12 @@ public sealed class DesktopTests : IDisposable
 
         await main.Alerts.Rows[0].OpenCommand.ExecuteAsync(null);
         Assert.IsType<DetailViewModel>(main.Page);
-        Assert.Equal("Alertas (1)", main.Items[4].Title);
+        Assert.Equal("Alertas y noticias (1)", main.Items[4].Title);
         main.ReturnToSection();
         main.Alerts.FilterIndex = 1;
         await main.Alerts.MarkAllCommand.ExecuteAsync(null);
         Assert.Empty(main.Alerts.Rows);
-        Assert.Equal("Alertas", main.Items[4].Title);
+        Assert.Equal("Alertas y noticias", main.Items[4].Title);
         window.Close();
     }
 
@@ -338,7 +339,7 @@ public sealed class DesktopTests : IDisposable
     {
         const string token = "123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef";
         var (main, window) = await StartAsync(true);
-        main.Selected = main.Items[5];
+        main.Selected = main.Items[6];
         var s = main.Settings;
         await s.LoadAsync();
         window.UpdateLayout();
@@ -408,6 +409,151 @@ public sealed class DesktopTests : IDisposable
         window.Close();
     }
 
+    [AvaloniaFact]
+    public async Task ShowsHeadlinesOfTheChosenFeeds()
+    {
+        const string incibe = "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed";
+        _env.Server.Serve(incibe, TestEnvironment.Fixture("feed-incibe.xml"));
+        var (main, window) = await StartAsync(false);
+        var news = main.Alerts.News;
+        await news.OpenAsync();
+        main.Selected = main.Items[4];
+        window.UpdateLayout();
+        Assert.Equal(3, news.Rows.Count);
+        Assert.Contains("Múltiples vulnerabilidades en productos de PaperCut", Texts(window));
+        Assert.Contains(news.Feeds, f => f is { Title: "CISA", Error: not null });
+
+        news.NewUrl = "http://example.org/rss";
+        await news.AddCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("News_BadUrl"), news.Status);
+        _env.Server.Serve("https://example.org/page", "<html><body>hola</body></html>");
+        news.NewUrl = "https://example.org/page";
+        await news.AddCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("News_NotFeed"), news.Status);
+        _env.Server.Serve("https://example.org/feed", TestEnvironment.Fixture("feed-projectzero.xml"));
+        news.NewUrl = "https://example.org/feed";
+        await news.AddCommand.ExecuteAsync(null);
+        Assert.Null(news.Status);
+        Assert.Equal(6, news.Rows.Count);
+        await news.Feeds.Single(f => f.IsCustom).RemoveCommand.ExecuteAsync(null);
+        Assert.Equal(3, news.Rows.Count);
+        window.Close();
+    }
+
+    private void ServeOllama(params string[] replies)
+    {
+        var queue = new Queue<string>(replies);
+        _env.Server.Routes["http://127.0.0.1:11434/api/chat"] = r =>
+        {
+            _asked.Add(r.Content!.ReadAsStringAsync().Result);
+            return queue.TryDequeue(out var reply)
+                ? new(System.Net.HttpStatusCode.OK) { Content = new StringContent(System.Text.Json.JsonSerializer.Serialize(new { message = new { content = reply } })) }
+                : new(System.Net.HttpStatusCode.InternalServerError);
+        };
+    }
+
+    private readonly List<string> _asked = [];
+
+    [AvaloniaFact]
+    public async Task TheAssistantIsOffAndItsSettingsAreChecked()
+    {
+        var (main, window) = await StartAsync(true);
+        main.Selected = main.Items[5];
+        await main.Assistant.LoadAsync();
+        window.UpdateLayout();
+        Assert.Contains(L.Get("Assistant_Off"), Texts(window));
+        main.Assistant.OpenSettingsCommand.Execute(null);
+        var s = main.Settings;
+        Assert.Same(s, main.Page);
+        await s.LoadAsync();
+
+        s.Provider = s.Providers[1];
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_NeedsClaudeKey"), s.Status);
+        s.ClaudeKey.Text = "sk-ant-prueba";
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_Saved"), s.Status);
+        Assert.Equal("sk-ant-prueba", _secrets.Values[SecretNames.ClaudeKey]);
+
+        s.Provider = s.Providers[2];
+        s.OllamaUrl = "http://192.168.1.9:11434";
+        await s.FindModelsCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_BadOllama"), s.Status);
+        s.OllamaUrl = AssistantOptions.DefaultOllama;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_NeedsModel"), s.Status);
+        await s.FindModelsCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_OllamaOff"), s.Status);
+        _env.Server.Serve("http://127.0.0.1:11434/api/tags", """{"models":[{"name":"b"},{"name":"a"}]}""");
+        await s.FindModelsCommand.ExecuteAsync(null);
+        Assert.Equal("a", s.OllamaModel);
+        await s.SaveCommand.ExecuteAsync(null);
+        await s.LoadAsync();
+        Assert.True(s.UsesOllama);
+        Assert.Equal("a", s.OllamaModel);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task TheEngineDecidesAndTheAssistantExplains()
+    {
+        var (main, window) = await StartAsync(true);
+        await new AssistantOptions(AssistantProvider.Ollama, "claude-opus-5-6", AssistantOptions.DefaultOllama, "m").SaveAsync(new SettingsStore(_env.Database), Ct);
+        _env.Server.Serve("https://security-metadata.canonical.com/oval/com.ubuntu.jammy.cve.oval.xml.bz2", TestEnvironment.Fixture("ubuntu-jammy.oval.xml.bz2"));
+        main.Check.Prefill(Platform.Find("ubuntu:22.04"), "openssh-server", "1:8.9p1-3ubuntu0.10", null);
+        await main.Check.CheckCommand.ExecuteAsync(null);
+        await main.Check.DownloadCommand.ExecuteAsync(null);
+
+        main.Selected = main.Items[5];
+        var chat = main.Assistant;
+        await chat.LoadAsync();
+        ServeOllama(
+            """{"platform":"","package":"openssh-server","version":"","cve":"CVE-2024-6387"}""",
+            """{"verdict":"None","explanation":"Es un fallo de OpenSSH."}""",
+            """{"platform":"ubuntu:22.04","package":"openssh-server","version":"1:8.9p1-3ubuntu0.10","cve":"CVE-2024-6387"}""",
+            """{"verdict":"NotAffected","explanation":"Ubuntu ya lo corrigió."}""",
+            """{"platform":"ubuntu:22.04","package":"openssh-server","version":"1:8.9p1-3ubuntu0.7","cve":""}""",
+            """{"verdict":"NotAffected","explanation":"Puedes estar tranquilo."}""",
+            """{"platform":"","package":"","version":"","cve":""}""");
+
+        chat.Text = "¿Me afecta regreSSHion en openssh-server?";
+        await chat.SendCommand.ExecuteAsync(null);
+        Assert.Contains("el CVE", chat.Entries.OfType<UnderstoodEntry>().Single().Guessed);
+        Assert.Null(chat.Entries.OfType<AnswerEntry>().Single().Verdict);
+        Assert.Contains("el sistema y su versión", chat.Entries.OfType<NoteEntry>().Single().Text);
+
+        // The second message completes the first.
+        chat.Text = "Ubuntu 22.04, 1:8.9p1-3ubuntu0.10";
+        await chat.SendCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        Assert.Contains("regreSSHion", _asked[2]);
+        var answer = chat.Entries.OfType<AnswerEntry>().Last();
+        Assert.Equal(("NO AFECTADO", "Ubuntu ya lo corrigió."), (answer.Verdict, answer.Explanation));
+        Assert.Contains("NO AFECTADO", Texts(window));
+        Assert.Contains(L.Get("Assistant_Written"), Texts(window));
+
+        // A model that says the opposite is not shown, and the verdict stays.
+        chat.Text = "¿Y con ubuntu 22.04 openssh-server 1:8.9p1-3ubuntu0.7?";
+        await chat.SendCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        answer = chat.Entries.OfType<AnswerEntry>().Last();
+        Assert.Equal(("VULNERABLE", (string?)null, L.Get("Assistant_Discarded")), (answer.Verdict, answer.Explanation, answer.ExplanationNote));
+        Assert.DoesNotContain("Puedes estar tranquilo.", Texts(window));
+
+        chat.Text = "Cuéntame un chiste";
+        await chat.SendCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Assistant_OutOfScope"), chat.Entries.OfType<NoteEntry>().Last().Text);
+        chat.Text = "otra";
+        await chat.SendCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Assistant_ErrorInvalidReply"), chat.Entries.OfType<NoteEntry>().Last().Text);
+        Assert.False(chat.IsBusy);
+
+        chat.Entries.OfType<UnderstoodEntry>().Last().FixCommand.Execute(null);
+        Assert.Same(main.Check, main.Page);
+        Assert.Equal(("openssh-server", "1:8.9p1-3ubuntu0.7", false), (main.Check.Package, main.Check.Version, main.Check.HasResult));
+        window.Close();
+    }
+
     [Fact]
     public void PublisherDatesDoNotShiftWithTheTimeZone() =>
         Assert.Equal("21/12/2026", Display.Date(new DateTime(2026, 12, 21, 0, 0, 0, DateTimeKind.Utc)));
@@ -437,8 +583,9 @@ public sealed class DesktopTests : IDisposable
         var known = XDocument.Load(Path.Combine(desktop, "Localization", "Strings.resx")).Descendants("data").Select(d => d.Attribute("name")!.Value).ToHashSet();
         var used = Directory.EnumerateFiles(desktop, "*.*", SearchOption.AllDirectories)
             .Where(f => (f.EndsWith(".cs") || f.EndsWith(".axaml")) && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
-            .SelectMany(f => Regex.Matches(File.ReadAllText(f), """\{l:T (\w+)\}|"((?:Settings|Nvd|Alerts|Nav)_\w+)"|L\.(?:Get|Format)\("(\w+[^_"])"(?! \+)"""))
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), """\{l:T (\w+)\}|"((?:Settings|Nvd|Alerts|Nav|News|Assistant)_\w+)"|L\.(?:Get|Format)\("(\w+[^_"])"(?! \+)"""))
             .Select(m => m.Groups.Values.Skip(1).First(g => g.Success).Value)
+            .Where(k => k != "Assistant_Error")
             .Concat(Enum.GetNames<Severity>().Select(s => "Severity_" + s))
             .Concat(Enum.GetNames<AffectedStatus>().Select(s => "Status_" + s))
             .Concat(Enum.GetValues<SyncErrorKind>().Where(e => e != SyncErrorKind.None).Select(e => "Error_" + e))
@@ -447,6 +594,7 @@ public sealed class DesktopTests : IDisposable
             .Concat(Enum.GetNames<StatementKind>().Select(s => "Statement_" + s))
             .Concat(Enum.GetNames<ComponentState>().Select(c => "ComponentState_" + c))
             .Concat(Enum.GetNames<AssetOrigin>().Select(o => "Origin_" + o))
+            .Concat(Enum.GetNames<AssistantErrorKind>().Select(k => "Assistant_Error" + k))
             .Concat(Enum.GetNames<AlertChannel>().Select(c => "Channel_" + c))
             .Concat(Enum.GetValues<DeliveryErrorKind>().Where(e => e != DeliveryErrorKind.None).Select(e => "Delivery_" + e))
             .Concat(Enum.GetNames<Reason>().Select(r => "Reason_" + r));

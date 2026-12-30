@@ -31,9 +31,14 @@ public sealed partial class MainViewModel : ObservableObject
         Check = new VulnerableViewModel(services, id => _ = OpenCveAsync(id));
         Inventory = new InventoryViewModel(services, OpenAsset);
         Alerts = new AlertsViewModel(services, id => _ = OpenCveAsync(id), ShowUnread);
+        Assistant = new AssistantViewModel(services, Explain, data =>
+        {
+            Check!.Prefill(data.Platform, data.Package, data.Version, data.Cve);
+            Go(Check);
+        }, id => _ = OpenCveAsync(id), () => Go(Settings!));
         Settings = new SettingsViewModel(services);
         Items = [new(L.Get("Nav_Dashboard"), Dashboard), new(L.Get("Nav_Search"), Search), new(L.Get("Nav_Check"), Check), new(L.Get("Nav_Inventory"), Inventory),
-            new(L.Get("Nav_Alerts"), Alerts), new(L.Get("Nav_Settings"), Settings)];
+            new(L.Get("Nav_Alerts"), Alerts), new(L.Get("Nav_Assistant"), Assistant), new(L.Get("Nav_Settings"), Settings)];
         Version = L.Format("Nav_Version", typeof(MainViewModel).Assembly.GetName().Version?.ToString(3));
         _selected = Items[0];
         _page = Dashboard;
@@ -44,6 +49,7 @@ public sealed partial class MainViewModel : ObservableObject
     public VulnerableViewModel Check { get; }
     public InventoryViewModel Inventory { get; }
     public AlertsViewModel Alerts { get; }
+    public AssistantViewModel Assistant { get; }
     public SettingsViewModel Settings { get; }
     public IReadOnlyList<NavItem> Items { get; }
     public string Version { get; }
@@ -73,7 +79,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (Dashboard.SyncCommand.CanExecute(null) && await Task.Run(() => _services.Cycle.IsDueAsync())) await Dashboard.SyncCommand.ExecuteAsync(null);
             else await Task.Run(() => _services.Delivery.SendPendingAsync());
-            if (Page == Alerts) await Alerts.LoadAsync();
+            if (Page == Alerts) await Task.WhenAll(Alerts.LoadAsync(), Alerts.News.LoadAsync());
             else await Alerts.CountAsync();
         }
         catch (Exception) { /* The next turn tries again; failures of each source are shown on the dashboard. */ }
@@ -88,7 +94,8 @@ public sealed partial class MainViewModel : ObservableObject
         Page = value.Page;
         if (value.Page == Dashboard) _ = Dashboard.LoadAsync();
         if (value.Page == Inventory) _ = Inventory.LoadAsync();
-        if (value.Page == Alerts) _ = Alerts.LoadAsync();
+        if (value.Page == Alerts) _ = Task.WhenAll(Alerts.LoadAsync(), Alerts.News.OpenAsync());
+        if (value.Page == Assistant) _ = Assistant.LoadAsync();
         if (value.Page == Settings) _ = Settings.LoadAsync();
         if (value.Page == Search) _ = Search.EnsureLoadedAsync();
     }
@@ -100,9 +107,11 @@ public sealed partial class MainViewModel : ObservableObject
         _ = asset.LoadAsync();
     }
 
+    private void Go(ObservableObject page) => Selected = Items.First(i => i.Page == page);
+
     private void Explain(CheckQuery query)
     {
-        Selected = Items.First(i => i.Page == Check);
+        Go(Check);
         _ = Check.ExplainAsync(query);
     }
 

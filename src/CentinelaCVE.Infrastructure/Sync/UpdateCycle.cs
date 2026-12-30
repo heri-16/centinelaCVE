@@ -1,6 +1,7 @@
 using CentinelaCVE.Infrastructure.Alerts;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;
+using CentinelaCVE.Infrastructure.News;
 using CentinelaCVE.Infrastructure.Settings;
 using CentinelaCVE.Infrastructure.Sources;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace CentinelaCVE.Infrastructure.Sync;
 
 /// <summary>Download, look at this computer again, compare, and tell what is new. The window and the agent run the same steps.</summary>
 public sealed class UpdateCycle(Database database, SyncService sync, PlatformSources platforms, LocalScanner scanner, InventoryStore inventory,
-    DeliveryService delivery, SettingsStore settings, TimeProvider clock)
+    DeliveryService delivery, NewsService news, SettingsStore settings, TimeProvider clock)
 {
     /// <summary>After a failure it tries again sooner than the usual period.</summary>
     private static readonly TimeSpan Retry = TimeSpan.FromHours(1);
@@ -23,6 +24,7 @@ public sealed class UpdateCycle(Database database, SyncService sync, PlatformSou
         await inventory.EvaluateAsync(announce: true, ct: ct);
         await CheckSourcesAsync(ct);
         await delivery.SendPendingAsync(ct);
+        await news.RefreshAsync(TimeSpan.FromMinutes(30), ct);
         return outcome;
     }
 

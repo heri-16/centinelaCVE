@@ -57,6 +57,8 @@ public sealed partial class AlertsViewModel(AppServices services, Action<CveId> 
     [NotifyCanExecuteChangedFor(nameof(MarkAllCommand))]
     private int _unreadCount;
 
+    public NewsViewModel News { get; } = new(services);
+
     public IReadOnlyList<string> Filters { get; } = [L.Get("Alerts_All"), L.Get("Alerts_Unread")];
 
     partial void OnFilterIndexChanged(int value) => _ = LoadAsync();

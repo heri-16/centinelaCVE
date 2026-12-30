@@ -94,8 +94,19 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
     {
         if (IsDownloading) return Task.CompletedTask;
         Platform = Platforms.First(p => p.Value == query.Platform);
-        (Package, Version, Cve, InputError, Status) = (query.Package, query.Version, null, null, null);
+        (Package, Version, Cve, InputError, Status) = (query.Package, query.Version, query.Cve?.ToString(), null, null);
         return RunAsync(_query = query);
+    }
+
+    /// <summary>Fills in the form with what the assistant understood, for the user to correct.</summary>
+    public void Prefill(Platform? platform, string? package, string? version, CveId? cve)
+    {
+        if (IsDownloading) return;
+        _query = null;
+        Platform = Platforms.FirstOrDefault(p => p.Value == platform);
+        (Package, Version, Cve, InputError, Status) = (package, version, cve?.ToString(), null, null);
+        HasResult = HasError = IsLoading = false;
+        IsInitial = true;
     }
 
     private async Task RunAsync(CheckQuery q)
@@ -123,16 +134,12 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
     {
         var platform = Display.Platform(q.Platform);
         var f = r.Overall;
-        // For Kali, the one who speaks is Debian.
-        var fromDebian = q.Platform.Kind == PlatformKind.Kali && f.Reason is not (Core.Verdicts.Reason.PlatformDataMissing or Core.Verdicts.Reason.ModifiedByKali);
-        var publisher = fromDebian ? "Debian " + q.Platform.Release : platform;
+        var fromDebian = CheckText.IsFromDebian(q, f);
+        var publisher = CheckText.Publisher(q, f);
         Verdict = Display.Verdict(f.Verdict);
         VerdictKind = Display.VerdictKind(f.Verdict);
-        Reason = q.Cve is null && f is { Verdict: Core.Verdicts.Verdict.NotAffected } ? L.Format("Check_AllCovered", r.Items.Count)
-            : q.Cve is null && f.Verdict == Core.Verdicts.Verdict.Vulnerable ? L.Format("Check_SomeVulnerable", r.Items.Count(i => i.Finding.Verdict == f.Verdict), r.Items[0].Name)
-            : L.Format("Reason_" + f.Reason, q.SourceVersion ?? q.Version ?? "", f.FixedVersion ?? "", publisher);
-        Backport = r.Backport is not { } b ? null
-            : b.UpstreamFix is { } fix ? L.Format("Check_Backport", b.Upstream, fix, publisher) : L.Format("Check_BackportNoFix", b.Upstream, publisher);
+        Reason = CheckText.Explain(q, r);
+        Backport = CheckText.Backport(q, r);
 
         var facts = new List<FactRow>
         {
@@ -144,7 +151,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
         if (f.FixedVersion is { } version && (q.Cve is not null || f.Verdict == Core.Verdicts.Verdict.Vulnerable))
             facts.Add(new(fixedName, f.Pocket is null ? version : f.Pocket.StartsWith("esm", StringComparison.Ordinal) ? L.Format("Fact_FixedPro", version) : L.Format("Fact_FixedStream", version, f.Pocket)));
         else if (f.Verdict == Core.Verdicts.Verdict.Vulnerable) facts.Add(new(fixedName, L.Get("Fact_NoFix")));
-        if (f.Source is { } s) facts.Add(new(L.Get("Fact_Source"), $"{Display.Source(s)}, {Display.Date(f.DataDate)}"));
+        if (CheckText.Source(f) is { } from) facts.Add(new(L.Get("Fact_Source"), from));
         Facts = facts;
 
         _allRows = q.Cve is null ? [.. r.Items.Select(i => new CheckRow(i, open))] : [];

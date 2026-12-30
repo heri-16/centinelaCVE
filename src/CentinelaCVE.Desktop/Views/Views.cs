@@ -68,7 +68,11 @@ public partial class AssetView : UserControl
 
 public partial class AlertsView : UserControl
 {
-    public AlertsView() => AvaloniaXamlLoader.Load(this);
+    public AlertsView()
+    {
+        AvaloniaXamlLoader.Load(this);
+        AddHandler(Button.ClickEvent, WebLinks.Open);
+    }
 }
 
 public partial class SettingsView : UserControl
@@ -81,13 +85,31 @@ public partial class DetailView : UserControl
     public DetailView()
     {
         AvaloniaXamlLoader.Load(this);
-        AddHandler(Button.ClickEvent, OpenLink);
+        AddHandler(Button.ClickEvent, WebLinks.Open);
     }
+}
 
-    private async void OpenLink(object? sender, RoutedEventArgs e)
+public partial class AssistantView : UserControl
+{
+    public AssistantView()
     {
-        if (e.Source is not Button { Tag: string url } || !SafeUrl.IsWeb(url)) return;
-        try { if (TopLevel.GetTopLevel(this) is { } top) await top.Launcher.LaunchUriAsync(new Uri(url)); }
+        AvaloniaXamlLoader.Load(this);
+        var scroll = this.FindControl<ScrollViewer>("Scroll")!;
+        // Follows the conversation, unless the user scrolled up to read.
+        scroll.ScrollChanged += (_, e) =>
+        {
+            if (e.ExtentDelta.Y > 0 && scroll.Offset.Y + scroll.Viewport.Height >= scroll.Extent.Height - e.ExtentDelta.Y - 40) scroll.ScrollToEnd();
+        };
+    }
+}
+
+/// <summary>Opens the web address in the Tag of a button in the user's browser.</summary>
+public static class WebLinks
+{
+    public static async void Open(object? sender, RoutedEventArgs e)
+    {
+        if (e.Source is not Button { Tag: string url } button || !SafeUrl.IsWeb(url)) return;
+        try { if (TopLevel.GetTopLevel(button) is { } top) await top.Launcher.LaunchUriAsync(new Uri(url)); }
         catch (Exception) { /* No browser available: the address stays visible on screen. */ }
     }
 }

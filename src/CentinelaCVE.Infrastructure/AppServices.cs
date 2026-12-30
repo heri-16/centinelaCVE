@@ -1,6 +1,8 @@
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Infrastructure.Agent;
 using CentinelaCVE.Infrastructure.Alerts;
+using CentinelaCVE.Infrastructure.Assistant;
+using CentinelaCVE.Infrastructure.News;
 using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;
@@ -18,6 +20,9 @@ public sealed class AppServices
     public AppServices(AppPaths paths, HttpClient? client = null, LocalScanner? scanner = null,
         ISecretStore? secrets = null, IReadOnlyList<IAlertChannel>? channels = null, AgentInstaller? agent = null, bool canPrompt = true)
     {
+        // A local model can need minutes to answer; each request to a model sets its own limit.
+        var patient = client ?? HttpFetcher.CreateClient();
+        if (client is null) patient.Timeout = Timeout.InfiniteTimeSpan;
         Paths = paths;
         Database = new Database(paths);
         Queries = new CatalogQueries(Database);
@@ -34,7 +39,9 @@ public sealed class AppServices
         Alerts = new AlertStore(Database, TimeProvider.System);
         Telegram = new TelegramChannel(client, Secrets);
         Delivery = new DeliveryService(Database, Settings, channels ?? [new DesktopChannel(), Telegram, new MailChannel(Secrets)], TimeProvider.System);
-        Cycle = new UpdateCycle(Database, Sync, Platforms, Scanner, Inventory, Delivery, Settings, TimeProvider.System);
+        News = new NewsService(Database, http, Settings, TimeProvider.System);
+        Assistant = new AssistantService(Settings, Secrets, patient);
+        Cycle = new UpdateCycle(Database, Sync, Platforms, Scanner, Inventory, Delivery, News, Settings, TimeProvider.System);
         Agent = agent ?? new AgentInstaller();
     }
 
@@ -62,6 +69,8 @@ public sealed class AppServices
     public AlertStore Alerts { get; }
     public TelegramChannel Telegram { get; }
     public DeliveryService Delivery { get; }
+    public NewsService News { get; }
+    public AssistantService Assistant { get; }
     public UpdateCycle Cycle { get; }
     public AgentInstaller Agent { get; }
 }

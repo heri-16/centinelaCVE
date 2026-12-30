@@ -86,6 +86,31 @@ public sealed class KnownFinding
     public int Rank { get; set; }
 }
 
+public sealed class NewsFeed
+{
+    public long Id { get; set; }
+    public string Title { get; set; } = "";
+    public string Url { get; set; } = "";
+    public bool IsEnabled { get; set; }
+    /// <summary>Added by the user, who can also remove it.</summary>
+    public bool IsCustom { get; set; }
+    public string? ETag { get; set; }
+    public DateTime? LastAttemptAt { get; set; }
+    public DateTime? LastSuccessAt { get; set; }
+    public SyncErrorKind LastError { get; set; }
+}
+
+public sealed class NewsItem
+{
+    public long Id { get; set; }
+    public long FeedId { get; set; }
+    public NewsFeed? Feed { get; set; }
+    public string Title { get; set; } = "";
+    public string Url { get; set; } = "";
+    public DateTime? PublishedAt { get; set; }
+    public DateTime FoundAt { get; set; }
+}
+
 public enum AlertKind { Vulnerability = 0, Source = 1 }
 
 public sealed class Alert
@@ -133,6 +158,8 @@ public sealed class UserContext(DbContextOptions<UserContext> options) : DbConte
     public DbSet<Asset> Assets => Set<Asset>();
     public DbSet<Component> Components => Set<Component>();
     public DbSet<KnownFinding> KnownFindings => Set<KnownFinding>();
+    public DbSet<NewsFeed> NewsFeeds => Set<NewsFeed>();
+    public DbSet<NewsItem> NewsItems => Set<NewsItem>();
     public DbSet<Alert> Alerts => Set<Alert>();
     public DbSet<AlertDelivery> AlertDeliveries => Set<AlertDelivery>();
     public DbSet<InventoryFinding> Findings => Set<InventoryFinding>();
@@ -153,6 +180,13 @@ public sealed class UserContext(DbContextOptions<UserContext> options) : DbConte
             e.ToTable("KnownFinding");
             e.HasKey(x => new { x.AssetId, x.Package, x.Name });
             e.HasOne<Asset>().WithMany().HasForeignKey(x => x.AssetId).OnDelete(DeleteBehavior.Cascade);
+        });
+        b.Entity<NewsFeed>(e => { e.ToTable("NewsFeed"); e.HasIndex(x => x.Url).IsUnique(); });
+        b.Entity<NewsItem>(e =>
+        {
+            e.ToTable("NewsItem");
+            e.HasIndex(x => new { x.FeedId, x.Url }).IsUnique();
+            e.HasOne(x => x.Feed).WithMany().HasForeignKey(x => x.FeedId).OnDelete(DeleteBehavior.Cascade);
         });
         b.Entity<Alert>(e =>
         {

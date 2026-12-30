@@ -3,6 +3,7 @@ using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Agent;
 using CentinelaCVE.Infrastructure.Alerts;
+using CentinelaCVE.Infrastructure.Assistant;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Secrets;
 using CentinelaCVE.Infrastructure.Settings;
@@ -92,10 +93,17 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private string? _user;
     [ObservableProperty] private string? _from;
     [ObservableProperty] private string? _to;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UsesClaude), nameof(UsesOllama))]
+    private Option<AssistantProvider>? _provider;
+    [ObservableProperty] private Option<string>? _claudeModel;
+    [ObservableProperty] private string? _ollamaUrl;
+    [ObservableProperty] private string? _ollamaModel;
+    [ObservableProperty] private IReadOnlyList<string> _ollamaModels = [];
     [ObservableProperty] private string? _status;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SaveCommand), nameof(TestTelegramCommand), nameof(TestMailCommand), nameof(TestDesktopCommand), nameof(FindChatCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand), nameof(TestTelegramCommand), nameof(TestMailCommand), nameof(TestDesktopCommand), nameof(FindChatCommand), nameof(FindModelsCommand))]
     private bool _isBusy;
 
     public SettingsViewModel(AppServices services)
@@ -103,11 +111,22 @@ public sealed partial class SettingsViewModel : ObservableObject
         _services = services;
         Token = new(services, SecretNames.TelegramToken, s => Status = s);
         Password = new(services, SecretNames.MailPassword, s => Status = s);
+        ClaudeKey = new(services, SecretNames.ClaudeKey, s => Status = s);
         NvdKey = new(services, SecretNames.NvdKey, s => Status = s);
     }
 
     public SecretField Token { get; }
     public SecretField Password { get; }
+    public SecretField ClaudeKey { get; }
+    public bool UsesClaude => Provider?.Value == AssistantProvider.Claude;
+    public bool UsesOllama => Provider?.Value == AssistantProvider.Ollama;
+
+    public IReadOnlyList<Option<AssistantProvider>> Providers { get; } =
+        [new(AssistantProvider.None, L.Get("Settings_AssistantNone")), new(AssistantProvider.Claude, L.Get("Settings_AssistantClaude")), new(AssistantProvider.Ollama, L.Get("Settings_AssistantOllama"))];
+
+    public IReadOnlyList<Option<string>> ClaudeModels { get; } =
+        [new("claude-opus-5-6", "Claude Opus 5.6"), new("claude-sonnet-5-6", "Claude Sonnet 5.6"), new("claude-haiku-5-5", "Claude Haiku 5.5")];
+
     public SecretField NvdKey { get; }
 
     public IReadOnlyList<Option<int>> Frequencies { get; } = [.. Preferences.SyncChoices.Select(h => new Option<int>(h, h switch
@@ -141,6 +160,12 @@ public sealed partial class SettingsViewModel : ObservableObject
             await Token.LoadAsync();
             await Password.LoadAsync();
             await NvdKey.LoadAsync();
+            await ClaudeKey.LoadAsync();
+            var a = await Task.Run(() => AssistantOptions.LoadAsync(_services.Settings));
+            Provider = Providers.Single(o => o.Value == a.Provider);
+            ClaudeModel = ClaudeModels.Single(o => o.Value == a.ClaudeModel);
+            OllamaModels = a.OllamaModel.Length > 0 ? [a.OllamaModel] : [];
+            (OllamaUrl, OllamaModel) = (a.OllamaUrl, a.OllamaModel);
             Status = null;
         }
         catch (Exception)
@@ -176,6 +201,30 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private Task TestTelegramAsync() => TestAsync(AlertChannel.Telegram, TelegramProblem);
+
+    /// <summary>Lists what Ollama has installed, so nobody has to know the names.</summary>
+    [RelayCommand(CanExecute = nameof(IsIdle))]
+    private Task FindModelsAsync() => RunAsync(async () =>
+    {
+        var url = OllamaUrl?.Trim() ?? "";
+        if (!AssistantOptions.IsLocal(url))
+        {
+            Status = L.Get("Settings_BadOllama");
+            return;
+        }
+
+        try
+        {
+            var chosen = OllamaModel;
+            OllamaModels = await Task.Run(() => _services.Assistant.ListLocalModelsAsync(url));
+            OllamaModel = OllamaModels.Contains(chosen) ? chosen : OllamaModels.FirstOrDefault();
+            Status = OllamaModels.Count == 0 ? L.Get("Settings_OllamaEmpty") : L.Format("Settings_OllamaFound", OllamaModels.Count);
+        }
+        catch (AssistantException)
+        {
+            Status = L.Get("Settings_OllamaOff");
+        }
+    });
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private Task FindChatAsync() => RunAsync(async () =>
@@ -232,16 +281,23 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         if (Token.Typed is { } token && !TelegramChannel.IsToken(token)) return "Settings_BadToken";
         if (NvdKey.Typed is { } key && !Guid.TryParse(key, out _)) return "Settings_BadKey";
+        var assistant = new AssistantOptions(Provider?.Value ?? AssistantProvider.None, ClaudeModel?.Value ?? AssistantOptions.ClaudeModels[0],
+            OllamaUrl?.Trim() is { Length: > 0 } url ? url : AssistantOptions.DefaultOllama, OllamaModel ?? "");
+        if (assistant.Provider == AssistantProvider.Claude && !ClaudeKey.Exists) return "Settings_NeedsClaudeKey";
+        if (!AssistantOptions.IsLocal(assistant.OllamaUrl)) return "Settings_BadOllama";
+        if (assistant.Provider == AssistantProvider.Ollama && assistant.OllamaModel.Length == 0) return "Settings_NeedsModel";
         if (p.Telegram.Enabled && TelegramProblem(p) is { } telegram) return telegram;
         if (p.Mail.Enabled && MailProblem(p) is { } mail) return mail;
 
         await Token.SaveAsync();
         await Password.SaveAsync();
         await NvdKey.SaveAsync();
+        await ClaudeKey.SaveAsync();
         var theme = Theme?.Value ?? ViewModels.Theme.System;
         await Task.Run(async () =>
         {
             await p.SaveAsync(_services.Settings);
+            await assistant.SaveAsync(_services.Settings);
             await _services.Settings.SetAsync(ViewModels.Theme.Key, theme);
         });
         ViewModels.Theme.Apply(theme);

@@ -307,8 +307,8 @@
   <data name="Dashboard_Catalog" xml:space="preserve"><value>{0} CVE en la base local, {1} de ellos en CISA KEV.</value></data>
   <data name="Asset_ShowMore" xml:space="preserve"><value>Mostrar más ({0} de {1})</value></data>
   <data name="Asset_OnlyFixable" xml:space="preserve"><value>Solo con corrección disponible</value></data>
-  <data name="Nav_Alerts" xml:space="preserve"><value>Alertas</value></data>
-  <data name="Nav_AlertsUnread" xml:space="preserve"><value>Alertas ({0})</value></data>
+  <data name="Nav_Alerts" xml:space="preserve"><value>Alertas y noticias</value></data>
+  <data name="Nav_AlertsUnread" xml:space="preserve"><value>Alertas y noticias ({0})</value></data>
   <data name="Nav_Settings" xml:space="preserve"><value>Ajustes</value></data>
   <data name="Nvd_Title" xml:space="preserve"><value>NVD (complemento)</value></data>
   <data name="Nvd_Note" xml:space="preserve"><value>Se consulta solo cuando lo pides y solo se envía el número de CVE. No cambia ningún veredicto. This product uses the NVD API but is not endorsed or certified by the NVD.</value></data>
@@ -321,7 +321,7 @@
   <data name="Nvd_Error" xml:space="preserve"><value>NVD respondió con datos que no se pueden leer.</value></data>
   <data name="Nvd_Status" xml:space="preserve"><value>Estado</value></data>
   <data name="Nvd_NotPublished" xml:space="preserve"><value>NVD no lo publica</value></data>
-  <data name="Alerts_Subtitle" xml:space="preserve"><value>Vulnerabilidades nuevas en tu inventario y problemas con las fuentes</value></data>
+  <data name="Alerts_Subtitle" xml:space="preserve"><value>Historial de avisos y titulares de seguridad</value></data>
   <data name="Alerts_Show" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Alerts_All" xml:space="preserve"><value>Todas</value></data>
   <data name="Alerts_Unread" xml:space="preserve"><value>No leídas</value></data>
@@ -414,7 +414,6 @@
   <data name="Settings_Distros" xml:space="preserve"><value>Distribuciones</value></data>
   <data name="Settings_DistrosUse" xml:space="preserve"><value>Ubuntu, Debian y Red Hat</value></data>
   <data name="Settings_Assistant" xml:space="preserve"><value>Asistente de IA</value></data>
-  <data name="Settings_AssistantUse" xml:space="preserve"><value>Todavía no disponible</value></data>
   <data name="Settings_NoKey" xml:space="preserve"><value>No necesita</value></data>
   <data name="Column_Use" xml:space="preserve"><value>Uso</value></data>
   <data name="Column_Key" xml:space="preserve"><value>Clave</value></data>
@@ -423,4 +422,81 @@
   <data name="Settings_ChatFound" xml:space="preserve"><value>Chat encontrado. Guarda los cambios para usarlo.</value></data>
   <data name="Settings_ChatNone" xml:space="preserve"><value>No hay mensajes recientes. Escribe algo a tu bot en Telegram y prueba de nuevo.</value></data>
   <data name="Settings_ChatFailed" xml:space="preserve"><value>No se pudo buscar el chat: {0}.</value></data>
+  <data name="Nav_Assistant" xml:space="preserve"><value>Asistente</value></data>
+  <data name="Alerts_Title" xml:space="preserve"><value>Alertas</value></data>
+  <data name="Common_NoDate" xml:space="preserve"><value>sin fecha</value></data>
+  <data name="Ago_Now" xml:space="preserve"><value>hace menos de 1 h</value></data>
+  <data name="Ago_Hours" xml:space="preserve"><value>hace {0} h</value></data>
+  <data name="News_Title" xml:space="preserve"><value>Noticias</value></data>
+  <data name="News_Note" xml:space="preserve"><value>Titulares de los RSS que elijas. Se abren en tu navegador.</value></data>
+  <data name="News_Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="News_Manage" xml:space="preserve"><value>Gestionar fuentes RSS</value></data>
+  <data name="News_Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="News_Url" xml:space="preserve"><value>Dirección de otro RSS o Atom</value></data>
+  <data name="News_Add" xml:space="preserve"><value>Añadir fuente</value></data>
+  <data name="News_Empty" xml:space="preserve"><value>No hay titulares. Elige fuentes en «Gestionar fuentes RSS» y pulsa «Actualizar».</value></data>
+  <data name="News_FeedFailed" xml:space="preserve"><value>{0}. Última vez correcta: {1}</value></data>
+  <data name="News_Error" xml:space="preserve"><value>No se pudieron leer las noticias guardadas.</value></data>
+  <data name="News_BadUrl" xml:space="preserve"><value>Escribe una dirección completa que empiece por https://</value></data>
+  <data name="News_NotFeed" xml:space="preserve"><value>Esa dirección no contiene un RSS ni un Atom.</value></data>
+  <data name="News_NoConnection" xml:space="preserve"><value>No se pudo descargar esa dirección.</value></data>
+  <data name="Assistant_Subtitle" xml:space="preserve"><value>Opcional y desactivado de fábrica. Interpreta y explica; no decide</value></data>
+  <data name="Assistant_Off" xml:space="preserve"><value>El asistente está desactivado</value></data>
+  <data name="Assistant_OffText" xml:space="preserve"><value>Puedes usar Claude con tu propia clave, o un modelo local con Ollama que no envía nada fuera de tu equipo. Sin asistente, «¿Soy vulnerable?» da los mismos veredictos.</value></data>
+  <data name="Assistant_GoSettings" xml:space="preserve"><value>Abrir Ajustes</value></data>
+  <data name="Assistant_Start" xml:space="preserve"><value>Pregunta con tus palabras. Indica el sistema, el paquete y la versión para obtener un veredicto.</value></data>
+  <data name="Assistant_Question" xml:space="preserve"><value>Tu pregunta</value></data>
+  <data name="Assistant_Hint" xml:space="preserve"><value>¿Me afecta regreSSHion? Tengo Ubuntu 22.04 con openssh-server 1:8.9p1-3ubuntu0.10</value></data>
+  <data name="Assistant_Send" xml:space="preserve"><value>Enviar</value></data>
+  <data name="Assistant_Clear" xml:space="preserve"><value>Borrar conversación</value></data>
+  <data name="Assistant_NoteClaude" xml:space="preserve"><value>Se envían a Anthropic lo que escribes y los datos públicos del CVE. Tu inventario no se incluye.</value></data>
+  <data name="Assistant_NoteOllama" xml:space="preserve"><value>Lo que escribes lo procesa Ollama en este equipo. Tu inventario no se incluye.</value></data>
+  <data name="Assistant_Understood" xml:space="preserve"><value>Entendí esto</value></data>
+  <data name="Assistant_Fix" xml:space="preserve"><value>Corregir datos</value></data>
+  <data name="Assistant_Platform" xml:space="preserve"><value>Plataforma: {0}</value></data>
+  <data name="Assistant_Package" xml:space="preserve"><value>Paquete: {0}</value></data>
+  <data name="Assistant_Version" xml:space="preserve"><value>Versión: {0}</value></data>
+  <data name="Assistant_Cve" xml:space="preserve"><value>CVE: {0}</value></data>
+  <data name="Assistant_Guessed" xml:space="preserve"><value>No lo escribiste tú, lo dedujo la IA: {0}. Comprueba que sea correcto.</value></data>
+  <data name="Assistant_GuessCve" xml:space="preserve"><value>el CVE</value></data>
+  <data name="Assistant_MissingPlatform" xml:space="preserve"><value>el sistema y su versión</value></data>
+  <data name="Assistant_MissingPackage" xml:space="preserve"><value>el paquete</value></data>
+  <data name="Assistant_MissingVersion" xml:space="preserve"><value>la versión instalada</value></data>
+  <data name="Assistant_Missing" xml:space="preserve"><value>Para saber si te afecta, dime también: {0}.</value></data>
+  <data name="Assistant_Engine" xml:space="preserve"><value>Veredicto del motor · {0}</value></data>
+  <data name="Assistant_EngineNoSource" xml:space="preserve"><value>Veredicto del motor</value></data>
+  <data name="Assistant_SeeCheck" xml:space="preserve"><value>Ver el resultado completo</value></data>
+  <data name="Assistant_SeeCve" xml:space="preserve"><value>Abrir {0}</value></data>
+  <data name="Assistant_Writing" xml:space="preserve"><value>La IA está redactando una explicación…</value></data>
+  <data name="Assistant_Written" xml:space="preserve"><value>Explicación redactada por IA. El veredicto es del motor.</value></data>
+  <data name="Assistant_Discarded" xml:space="preserve"><value>La explicación de la IA no coincidía con el veredicto y se descartó.</value></data>
+  <data name="Assistant_NoExplanation" xml:space="preserve"><value>Sin explicación de la IA. {0}</value></data>
+  <data name="Assistant_Cancelled" xml:space="preserve"><value>Cancelado.</value></data>
+  <data name="Assistant_OutOfScope" xml:space="preserve"><value>Solo puedo ayudar a comprobar si un paquete es vulnerable o a explicar un CVE. Prueba con el sistema, el paquete y la versión.</value></data>
+  <data name="Assistant_ErrorNotConfigured" xml:space="preserve"><value>Falta configurar el asistente en Ajustes.</value></data>
+  <data name="Assistant_ErrorKeyring" xml:space="preserve"><value>El llavero del sistema está cerrado o no está disponible.</value></data>
+  <data name="Assistant_ErrorNetwork" xml:space="preserve"><value>No hubo respuesta del modelo. Comprueba la conexión o que Ollama esté abierto.</value></data>
+  <data name="Assistant_ErrorCredentials" xml:space="preserve"><value>Anthropic no acepta la clave guardada.</value></data>
+  <data name="Assistant_ErrorCredit" xml:space="preserve"><value>La cuenta de Anthropic no tiene saldo disponible.</value></data>
+  <data name="Assistant_ErrorRateLimited" xml:space="preserve"><value>El servicio limita las consultas ahora mismo. Prueba en un minuto.</value></data>
+  <data name="Assistant_ErrorRefused" xml:space="preserve"><value>El modelo rechazó responder a esta pregunta.</value></data>
+  <data name="Assistant_ErrorInvalidReply" xml:space="preserve"><value>La respuesta del modelo no se pudo usar.</value></data>
+  <data name="Assistant_ErrorModelMissing" xml:space="preserve"><value>El modelo elegido no está disponible.</value></data>
+  <data name="Settings_AssistantNote" xml:space="preserve"><value>Interpreta tu pregunta y explica el resultado. El veredicto sale siempre del motor. Tu inventario no se envía.</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>Proveedor</value></data>
+  <data name="Settings_AssistantNone" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="Settings_AssistantClaude" xml:space="preserve"><value>Claude (Anthropic), con tu propia clave</value></data>
+  <data name="Settings_AssistantOllama" xml:space="preserve"><value>Ollama, en este equipo</value></data>
+  <data name="Settings_ClaudeNote" xml:space="preserve"><value>Lo que escribas en el asistente se envía a Anthropic, que cobra cada consulta a la cuenta de tu clave.</value></data>
+  <data name="Settings_ClaudeKey" xml:space="preserve"><value>Clave de la API de Claude</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Modelo</value></data>
+  <data name="Settings_OllamaNote" xml:space="preserve"><value>Nada sale de tu equipo. Ollama se instala aparte; los modelos pequeños se equivocan más al interpretar la pregunta.</value></data>
+  <data name="Settings_OllamaUrl" xml:space="preserve"><value>Dirección de Ollama</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>Buscar modelos instalados</value></data>
+  <data name="Settings_BadOllama" xml:space="preserve"><value>La dirección de Ollama debe ser de este mismo equipo, por ejemplo http://127.0.0.1:11434</value></data>
+  <data name="Settings_OllamaOff" xml:space="preserve"><value>Ollama no responde en esa dirección.</value></data>
+  <data name="Settings_OllamaEmpty" xml:space="preserve"><value>Ollama funciona, pero no tiene ningún modelo instalado.</value></data>
+  <data name="Settings_OllamaFound" xml:space="preserve"><value>Modelos encontrados: {0}.</value></data>
+  <data name="Settings_NeedsClaudeKey" xml:space="preserve"><value>Para activar el asistente falta la clave de Claude.</value></data>
+  <data name="Settings_NeedsModel" xml:space="preserve"><value>Para activar el asistente elige un modelo de Ollama.</value></data>
 </root>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="https://www.debian.org/security/dsa.rdf">
+<title>Debian Security</title>
+<link>https://www.debian.org/security/dsa.rdf</link>
+<dc:date>2026-12-30T19:24:14Z</dc:date>
+<description>x</description>
+<items>
+<rdf:Seq>
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00663.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00662.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00661.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00660.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00659.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00658.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00657.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00656.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00655.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00654.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00653.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00652.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00651.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00650.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00649.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00648.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00647.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00646.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00645.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00644.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00643.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00642.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00641.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00640.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00639.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00638.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00637.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00636.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00635.html" />
+<rdf:li rdf:resource="https://lists.debian.org/debian-security-announce/2026/msg00634.html" />
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00663.html">
+<title>DSA-6739-1 linux - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00663.html</link>
+<dc:date>2026-12-30</dc:date>
+<description>x</description>
+</item>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00662.html">
+<title>DSA-6738-1 exim4 - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00662.html</link>
+<dc:date>2026-12-29</dc:date>
+<description>x</description>
+</item>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00661.html">
+<title>DSA-6737-1 pound - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00661.html</link>
+<dc:date>2026-12-29</dc:date>
+<description>x</description>
+</item>
+</rdf:RDF>

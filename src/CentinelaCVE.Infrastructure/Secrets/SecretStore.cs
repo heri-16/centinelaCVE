@@ -7,6 +7,7 @@ public static class SecretNames
 {
     public const string TelegramToken = "telegram-token";
     public const string MailPassword = "mail-password";
+    public const string ClaudeKey = "claude-api-key";
     public const string NvdKey = "nvd-api-key";
 }
 

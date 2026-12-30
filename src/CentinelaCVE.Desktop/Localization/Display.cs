@@ -59,6 +59,16 @@ public static class Display
     public static string DateAndTime(DateTime? utc) =>
         utc is { } d ? DateTime.SpecifyKind(d, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture) : L.Get("Common_NoData");
 
+    /// <summary>"hace 2 h" for what is recent, the date for the rest.</summary>
+    public static string Ago(DateTime? utc)
+    {
+        if (utc is not { } d) return L.Get("Common_NoDate");
+        // Some publishers give only the day; an hour computed from midnight would be made up.
+        if (d.TimeOfDay == TimeSpan.Zero) return Date(utc);
+        var age = DateTime.UtcNow - d;
+        return age.TotalMinutes < 60 ? L.Get("Ago_Now") : age.TotalHours < 24 ? L.Format("Ago_Hours", (int)age.TotalHours) : Date(utc);
+    }
+
     public static string Date(DateOnly? d) => d?.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture) ?? L.Get("Common_NoData");
 
     public static string Range(string? from, string? before, string? last, AffectedStatus status)

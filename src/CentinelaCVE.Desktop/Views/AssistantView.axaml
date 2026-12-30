@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.AssistantView"
+             x:DataType="vm:AssistantViewModel">
+  <DockPanel Margin="32,28">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+      <Button DockPanel.Dock="Right" Content="{l:T Assistant_Clear}" Command="{Binding ClearCommand}" IsVisible="{Binding IsOn}" VerticalAlignment="Top" />
+      <StackPanel>
+        <TextBlock Classes="h1" Text="{l:T Nav_Assistant}" />
+        <TextBlock Classes="muted" Text="{l:T Assistant_Subtitle}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DockPanel>
+    <Border Classes="card" DockPanel.Dock="Bottom" Margin="0,16,0,0" IsVisible="{Binding IsOn}">
+      <StackPanel Spacing="10">
+        <Label Classes="muted" Content="{l:T Assistant_Question}" Target="QuestionInput" Padding="0" />
+        <Grid ColumnDefinitions="*,12,Auto">
+          <TextBox x:Name="QuestionInput" Text="{Binding Text}" PlaceholderText="{l:T Assistant_Hint}" MaxLength="2000">
+            <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding SendCommand}" /></TextBox.KeyBindings>
+          </TextBox>
+          <Button Grid.Column="2" Classes="accent" Content="{l:T Assistant_Send}" Command="{Binding SendCommand}" IsVisible="{Binding !IsBusy}" />
+          <Button Grid.Column="2" Content="{l:T Check_Cancel}" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" />
+        </Grid>
+        <TextBlock Classes="muted" Text="{Binding Note}" FontSize="13" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+    <Border Classes="card" VerticalAlignment="Top" IsVisible="{Binding IsOff}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="{l:T Assistant_Off}" />
+        <TextBlock Text="{l:T Assistant_OffText}" TextWrapping="Wrap" />
+        <Button Classes="accent" Content="{l:T Assistant_GoSettings}" Command="{Binding OpenSettingsCommand}" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer x:Name="Scroll" IsVisible="{Binding IsOn}">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="muted" Text="{l:T Assistant_Start}" TextWrapping="Wrap" IsVisible="{Binding !Entries.Count}" />
+        <ItemsControl ItemsSource="{Binding Entries}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="16" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.DataTemplates>
+            <DataTemplate DataType="vm:QuestionEntry">
+              <Border Background="{DynamicResource AccentSoft}" CornerRadius="8" Padding="18,14" MaxWidth="660" HorizontalAlignment="Right">
+                <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+              </Border>
+            </DataTemplate>
+            <DataTemplate DataType="vm:NoteEntry">
+              <Border Classes="card" MaxWidth="660" HorizontalAlignment="Left"><SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" /></Border>
+            </DataTemplate>
+            <DataTemplate DataType="vm:UnderstoodEntry">
+              <Border Classes="card" MaxWidth="660" HorizontalAlignment="Left">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="{l:T Assistant_Understood}" FontWeight="SemiBold" />
+                  <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding Guessed}" TextWrapping="Wrap" IsVisible="{Binding Guessed, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <Button Content="{l:T Assistant_Fix}" Command="{Binding FixCommand}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+            <DataTemplate DataType="vm:AnswerEntry">
+              <Border Classes="card" MaxWidth="660" HorizontalAlignment="Left">
+                <StackPanel Spacing="10">
+                  <WrapPanel ItemSpacing="10" LineSpacing="6" IsVisible="{Binding Verdict, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <c:Badge Text="{Binding Verdict}" Kind="{Binding VerdictKind}" />
+                    <TextBlock Classes="muted" Text="{Binding Origin}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </WrapPanel>
+                  <SelectableTextBlock Text="{Binding Reason}" TextWrapping="Wrap" />
+                  <Button Classes="link" Content="{Binding CveName}" Command="{Binding OpenCommand}" />
+                  <Border Classes="row" Padding="0,10,0,0">
+                    <StackPanel Spacing="6">
+                      <SelectableTextBlock Text="{Binding Explanation}" TextWrapping="Wrap" IsVisible="{Binding Explanation, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      <TextBlock Classes="muted" Text="{Binding ExplanationNote}" FontSize="13" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.DataTemplates>
+        </ItemsControl>
+        <ProgressBar IsIndeterminate="True" Height="4" MaxWidth="660" HorizontalAlignment="Left" Width="300" IsVisible="{Binding IsBusy}" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

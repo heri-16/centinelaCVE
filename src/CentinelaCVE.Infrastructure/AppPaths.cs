@@ -19,6 +19,7 @@ public sealed class AppPaths
     public string Downloads => Path.Combine(Root, "downloads");
     public string SetupLock => Path.Combine(Root, "setup.lock");
     public string InventoryLock => Path.Combine(Root, "inventory.lock");
+    public string NewsLock => Path.Combine(Root, "news.lock");
     public string DeliveryLock => Path.Combine(Root, "delivery.lock");
     public string SyncLock => Path.Combine(Root, "sync.lock");
 }
