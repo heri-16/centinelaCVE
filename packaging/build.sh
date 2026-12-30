@@ -7,7 +7,7 @@ export AVALONIA_TELEMETRY_OPTOUT=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
 export SOURCE_DATE_EPOCH
 version=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' Directory.Build.props)
-maintainer=${DEB_MAINTAINER:-CentinelaCVE <noreply@localhost>}
+maintainer=${DEB_MAINTAINER:-heri-16 <319503190+heri-16@users.noreply.github.com>}
 rm -rf artifacts
 work=artifacts/work
 app=$work/root/usr/lib/centinelacve
