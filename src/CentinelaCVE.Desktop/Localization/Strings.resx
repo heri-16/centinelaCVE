@@ -376,8 +376,8 @@
   <data name="Settings_ThemeSystem" xml:space="preserve"><value>Como el sistema</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Claro</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
-  <data name="Settings_Language" xml:space="preserve"><value>Idioma</value></data>
-  <data name="Settings_Spanish" xml:space="preserve"><value>Español</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Idioma / Language</value></data>
+  <data name="Settings_LanguageRestart" xml:space="preserve"><value>Cambios guardados. Cierra y vuelve a abrir la aplicación para cambiar el idioma.</value></data>
   <data name="Settings_Enable" xml:space="preserve"><value>Activar</value></data>
   <data name="Settings_Details" xml:space="preserve"><value>Incluir equipos, paquetes y versiones</value></data>
   <data name="Settings_TelegramNote" xml:space="preserve"><value>Los avisos pasan por los servidores de Telegram. Sin marcar la casilla de abajo, solo se envían el CVE y su gravedad.</value></data>
@@ -499,4 +499,5 @@
   <data name="Settings_OllamaFound" xml:space="preserve"><value>Modelos encontrados: {0}.</value></data>
   <data name="Settings_NeedsClaudeKey" xml:space="preserve"><value>Para activar el asistente falta la clave de Claude.</value></data>
   <data name="Settings_NeedsModel" xml:space="preserve"><value>Para activar el asistente elige un modelo de Ollama.</value></data>
+  <data name="Format_Percent" xml:space="preserve"><value>{0} %</value></data>
 </root>

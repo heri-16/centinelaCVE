@@ -35,8 +35,9 @@ Para no tocar tus datos mientras desarrollas, arranca con otra carpeta: `XDG_DAT
 
 ## Estilo
 
-- Código y comentarios en inglés. Interfaz y documentación en español.
-- Los textos de la interfaz van en `src/CentinelaCVE.Desktop/Localization/Strings.resx`. Para traducirla, copia ese archivo como `Strings.<idioma>.resx`; falta aún el selector de idioma.
+- Código y comentarios en inglés. Documentación en español. Interfaz en español e inglés.
+- Los textos van en `Strings.resx` (interfaz) y `Messages.resx` (notificaciones), en español, y en su `.en.resx`, en inglés. Un texto nuevo necesita los dos.
+- Para añadir un idioma, traduce ambos archivos como `.<idioma>.resx` y añádelo en `Languages.cs` y en `SatelliteResourceLanguages` de `Directory.Build.props`.
 - Los avisos del compilador son errores.
 
 ## Pull requests
@@ -45,7 +46,7 @@ Para no tocar tus datos mientras desarrollas, arranca con otra carpeta: `XDG_DAT
 2. Si toca el motor o una comparación, añade un caso real y enlaza el aviso oficial.
 3. Si cambia el esquema, crea la migración desde `src/CentinelaCVE.Infrastructure`:
    `dotnet ef migrations add Nombre -c UserContext -o Data/Migrations/User` (o `CatalogContext` y `Catalog`).
-4. Una dependencia nueva debe ser compatible con GPL-3.0. Una fuente nueva debe permitir este uso y figurar en el README.
+4. Una dependencia nueva debe ser compatible con GPL-3.0. Una fuente nueva debe permitir este uso y figurar en los dos README (español e inglés).
 
 Tu contribución se publica bajo GPL-3.0 o posterior.
 

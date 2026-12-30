@@ -18,4 +18,6 @@
   <data name="Alert_MailFooter" xml:space="preserve"><value>Aviso enviado por CentinelaCVE desde tu equipo.</value></data>
   <data name="Alert_TestTitle" xml:space="preserve"><value>Prueba de CentinelaCVE</value></data>
   <data name="Alert_TestBody" xml:space="preserve"><value>Los avisos llegan correctamente.</value></data>
+  <data name="Unit_Service" xml:space="preserve"><value>CentinelaCVE: sincronización y avisos de vulnerabilidades</value></data>
+  <data name="Unit_Timer" xml:space="preserve"><value>CentinelaCVE: comprobación periódica</value></data>
 </root>

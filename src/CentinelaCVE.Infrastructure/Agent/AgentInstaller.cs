@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using CentinelaCVE.Infrastructure.Localization;
 
 namespace CentinelaCVE.Infrastructure.Agent;
 
@@ -38,7 +39,7 @@ public sealed class AgentInstaller(string? unitFolder = null, string? program = 
             .Select(v => $"Environment={Quote($"{v.Name}={v.Value}").Replace("$$", "$")}\n");
         return $"""
             [Unit]
-            Description=CentinelaCVE: sincronización y avisos de vulnerabilidades
+            Description={Messages.Get("Unit_Service")}
             # Silent once the application has been removed.
             ConditionPathExists={_program.Replace("%", "%%")}
 
@@ -53,9 +54,9 @@ public sealed class AgentInstaller(string? unitFolder = null, string? program = 
             """;
     }
 
-    public static string TimerUnit() => """
+    public static string TimerUnit() => $"""
         [Unit]
-        Description=CentinelaCVE: comprobación periódica
+        Description={Messages.Get("Unit_Timer")}
 
         [Timer]
         OnStartupSec=3min

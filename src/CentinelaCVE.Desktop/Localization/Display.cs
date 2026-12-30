@@ -2,6 +2,7 @@ using System.Globalization;
 using CentinelaCVE.Core;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
+using CentinelaCVE.Infrastructure.Localization;
 
 namespace CentinelaCVE.Desktop.Localization;
 
@@ -50,14 +51,14 @@ public static class Display
     /// <summary>Never rounds up to 100 %: EPSS is a probability, not a certainty.</summary>
     public static string Epss(double? score) =>
         score is not { } s ? L.Get("Common_NoData")
-        : (s < 1 ? Math.Min(Math.Round(s * 100, 1), 99.9) : 100).ToString("0.0", CultureInfo.CurrentCulture) + " %";
+        : L.Format("Format_Percent", (s < 1 ? Math.Min(Math.Round(s * 100, 1), 99.9) : 100).ToString("0.0", CultureInfo.CurrentCulture));
 
     /// <summary>A date given by a publisher, in UTC. Converting it to local time could show the previous day.</summary>
     public static string Date(DateTime? utc) =>
-        utc is { } d ? d.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture) : L.Get("Common_NoData");
+        utc is { } d ? d.ToString(Languages.DateFormat, CultureInfo.CurrentCulture) : L.Get("Common_NoData");
 
     public static string DateAndTime(DateTime? utc) =>
-        utc is { } d ? DateTime.SpecifyKind(d, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture) : L.Get("Common_NoData");
+        utc is { } d ? DateTime.SpecifyKind(d, DateTimeKind.Utc).ToLocalTime().ToString(Languages.DateFormat + " HH:mm", CultureInfo.CurrentCulture) : L.Get("Common_NoData");
 
     /// <summary>"hace 2 h" for what is recent, the date for the rest.</summary>
     public static string Ago(DateTime? utc)
@@ -69,7 +70,7 @@ public static class Display
         return age.TotalMinutes < 60 ? L.Get("Ago_Now") : age.TotalHours < 24 ? L.Format("Ago_Hours", (int)age.TotalHours) : Date(utc);
     }
 
-    public static string Date(DateOnly? d) => d?.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture) ?? L.Get("Common_NoData");
+    public static string Date(DateOnly? d) => d?.ToString(Languages.DateFormat, CultureInfo.CurrentCulture) ?? L.Get("Common_NoData");
 
     public static string Range(string? from, string? before, string? last, AffectedStatus status)
     {

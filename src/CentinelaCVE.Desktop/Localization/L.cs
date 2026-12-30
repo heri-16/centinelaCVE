@@ -4,7 +4,7 @@ using Avalonia.Markup.Xaml;
 
 namespace CentinelaCVE.Desktop.Localization;
 
-/// <summary>Interface texts. To translate, add Strings.&lt;language&gt;.resx next to Strings.resx (Spanish).</summary>
+/// <summary>Interface texts. Strings.resx is Spanish; each other language has its own Strings.&lt;language&gt;.resx.</summary>
 public static class L
 {
     private static readonly ResourceManager Resources = new("CentinelaCVE.Desktop.Localization.Strings", typeof(L).Assembly);

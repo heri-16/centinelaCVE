@@ -6,5 +6,5 @@
 - [ ] Si toca un veredicto: hay un caso real con enlace al aviso oficial
 - [ ] Si faltan datos, el resultado sigue siendo SIN DATOS SUFICIENTES
 - [ ] Nada nuevo sale del equipo sin permiso del usuario
-- [ ] Dependencias y fuentes nuevas: licencia compatible y README actualizado
-- [ ] Si cambia la interfaz: textos en `Strings.resx` y captura en claro y oscuro
+- [ ] Dependencias y fuentes nuevas: licencia compatible y los dos README actualizados
+- [ ] Si cambia la interfaz: textos en español e inglés y captura en claro y oscuro

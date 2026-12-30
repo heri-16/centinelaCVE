@@ -15,6 +15,7 @@ using CentinelaCVE.Desktop.Views;
 using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Agent;
 using CentinelaCVE.Infrastructure.Assistant;
+using CentinelaCVE.Infrastructure.Localization;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Secrets;
 using CentinelaCVE.Infrastructure.Settings;
@@ -573,6 +574,58 @@ public sealed class DesktopTests : IDisposable
     [InlineData(null, null, null, "Sin versiones comparables")]
     public void DescribesRanges(string? from, string? before, string? last, string expected) =>
         Assert.Equal(expected, Display.Range(from, before, last, AffectedStatus.Unknown));
+
+    [AvaloniaFact]
+    public async Task TheWholeWindowCanBeInEnglish()
+    {
+        var (main, window) = await StartAsync(true);
+        var s = main.Settings;
+        await s.LoadAsync();
+        Assert.Equal("Español", s.Language!.Name);
+        s.Language = s.AvailableLanguages.Single(l => l.Value == "en");
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal("Cambios guardados. Cierra y vuelve a abrir la aplicación para cambiar el idioma.", s.Status);
+        window.Close();
+
+        var before = (CultureInfo.DefaultThreadCurrentCulture, CultureInfo.DefaultThreadCurrentUICulture);
+        try
+        {
+            Languages.Apply(_env.Paths);
+            (main, window) = await StartAsync(true);
+            await main.Settings.LoadAsync();
+            Assert.Equal("English", main.Settings.Language!.Name);
+            foreach (var item in main.Items)
+            {
+                main.Selected = item;
+                await Task.Delay(50, Ct);
+                window.UpdateLayout();
+                Assert.DoesNotContain(Texts(window), t => t != "Español" && t != "Language / Idioma" && Regex.IsMatch(t, "[áéíóúñ¿¡«»]"));
+            }
+
+            Assert.Equal("Dashboard", main.Items[0].Title);
+            Assert.Equal("99.5%", Display.Epss(0.99543));
+            Assert.Equal("2024-07-01", Display.Date(new DateTime(2024, 7, 1)));
+            window.Close();
+        }
+        finally { (CultureInfo.DefaultThreadCurrentCulture, CultureInfo.DefaultThreadCurrentUICulture) = before; }
+    }
+
+    [Theory]
+    [InlineData("CentinelaCVE.Desktop", "Strings")]
+    [InlineData("CentinelaCVE.Infrastructure", "Messages")]
+    public void TheTranslationIsComplete(string project, string file)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "CentinelaCVE.slnx"))) root = root.Parent!;
+        Dictionary<string, string> Read(string name) => XDocument.Load(Path.Combine(root.FullName, "src", project, "Localization", name)).Descendants("data")
+            .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+        var (spanish, english) = (Read(file + ".resx"), Read(file + ".en.resx"));
+        Assert.Equal(spanish.Keys.Order(), english.Keys.Order());
+        // The same data must appear in both; only its position may change.
+        static string Holes(string text) => string.Join(' ', Regex.Matches(text, @"\{\d\}").Select(m => m.Value).Distinct().Order());
+        Assert.Equal([], spanish.Where(t => Holes(t.Value) != Holes(english[t.Key])).Select(t => t.Key));
+        Assert.Equal([], english.Where(t => t.Value.Length == 0 || t.Key != "Settings_Language" && Regex.IsMatch(t.Value, "[áéíóúñ¿¡«»]")).Select(t => t.Key));
+    }
 
     [Fact]
     public void EveryTextUsedExists()

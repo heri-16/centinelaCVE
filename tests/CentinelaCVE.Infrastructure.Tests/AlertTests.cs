@@ -469,7 +469,7 @@ public sealed class AlertTests : IDisposable
         while (!File.Exists(Path.Combine(root.FullName, "CentinelaCVE.slnx"))) root = root.Parent!;
         var folder = Path.Combine(root.FullName, "src", "CentinelaCVE.Infrastructure");
         var known = XDocument.Load(Path.Combine(folder, "Localization", "Messages.resx")).Descendants("data").Select(d => d.Attribute("name")!.Value).Order();
-        var used = Directory.EnumerateFiles(Path.Combine(folder, "Alerts")).SelectMany(f => Regex.Matches(File.ReadAllText(f), "\"(Alert_\\w+)\"")).Select(m => m.Groups[1].Value).Distinct().Order();
+        var used = new[] { "Alerts", "Agent" }.SelectMany(f => Directory.EnumerateFiles(Path.Combine(folder, f))).SelectMany(f => Regex.Matches(File.ReadAllText(f), "\"((?:Alert|Unit)_\\w+)\"")).Select(m => m.Groups[1].Value).Distinct().Order();
         Assert.Equal(known, used);
     }
 }

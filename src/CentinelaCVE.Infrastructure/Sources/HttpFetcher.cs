@@ -21,7 +21,7 @@ public sealed class HttpFetcher(HttpClient client)
             ConnectTimeout = TimeSpan.FromSeconds(20),
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
         });
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("CentinelaCVE", "0.1"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("CentinelaCVE", "1.2"));
         return client;
     }
 

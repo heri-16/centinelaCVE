@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Nav_Theme" xml:space="preserve"><value>Switch light or dark theme</value></data>
+  <data name="Nav_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Status of your computers and the local database</value></data>
+  <data name="Dashboard_Kev" xml:space="preserve"><value>Actively exploited</value></data>
+  <data name="Dashboard_KevHint" xml:space="preserve"><value>on your computers, according to CISA KEV</value></data>
+  <data name="Dashboard_Sources" xml:space="preserve"><value>Data sources</value></data>
+  <data name="Dashboard_Welcome" xml:space="preserve"><value>The local database is empty</value></data>
+  <data name="Dashboard_WelcomeText" xml:space="preserve"><value>Download the catalog to get started. The first time it is about 750 MB and can take several minutes. After that, only changes are downloaded. You can keep using the application in the meantime.</value></data>
+  <data name="Dashboard_LoadError" xml:space="preserve"><value>The local database could not be read.</value></data>
+  <data name="Column_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Column_State" xml:space="preserve"><value>Status</value></data>
+  <data name="Column_DataDate" xml:space="preserve"><value>Data from</value></data>
+  <data name="Column_Synced" xml:space="preserve"><value>Last sync</value></data>
+  <data name="Column_Cve" xml:space="preserve"><value>CVE</value></data>
+  <data name="Column_Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Column_Severity" xml:space="preserve"><value>Severity</value></data>
+  <data name="Column_Epss" xml:space="preserve"><value>EPSS</value></data>
+  <data name="Column_Kev" xml:space="preserve"><value>KEV</value></data>
+  <data name="Column_Exploit" xml:space="preserve"><value>Exploit</value></data>
+  <data name="Column_YourVersion" xml:space="preserve"><value>Your version</value></data>
+  <data name="Column_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Column_Versions" xml:space="preserve"><value>Versions</value></data>
+  <data name="Column_Metric" xml:space="preserve"><value>Metric</value></data>
+  <data name="Column_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Column_SourceDate" xml:space="preserve"><value>Source and date</value></data>
+  <data name="Source_cvelist" xml:space="preserve"><value>CVE List V5</value></data>
+  <data name="Source_kev" xml:space="preserve"><value>CISA KEV</value></data>
+  <data name="Source_epss" xml:space="preserve"><value>EPSS (FIRST)</value></data>
+  <data name="Source_exploitdb" xml:space="preserve"><value>Exploit-DB</value></data>
+  <data name="SourceState_Never" xml:space="preserve"><value>No data</value></data>
+  <data name="SourceState_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="SourceState_Failed" xml:space="preserve"><value>{0}. Using the previous data</value></data>
+  <data name="SourceState_FailedNoData" xml:space="preserve"><value>{0}</value></data>
+  <data name="Error_Network" xml:space="preserve"><value>Cannot reach the source</value></data>
+  <data name="Error_RateLimited" xml:space="preserve"><value>The source is limiting requests</value></data>
+  <data name="Error_InvalidData" xml:space="preserve"><value>Invalid data</value></data>
+  <data name="Error_DiskSpace" xml:space="preserve"><value>Not enough disk space</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Unexpected error</value></data>
+  <data name="Sync_Start" xml:space="preserve"><value>Sync now</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Sync_Checking" xml:space="preserve"><value>{0}: checking for changes</value></data>
+  <data name="Sync_Downloading" xml:space="preserve"><value>{0}: downloading</value></data>
+  <data name="Sync_Importing" xml:space="preserve"><value>{0}: importing</value></data>
+  <data name="Sync_Done" xml:space="preserve"><value>Sync finished</value></data>
+  <data name="Sync_DoneWithErrors" xml:space="preserve"><value>Sync finished with errors. Check the sources</value></data>
+  <data name="Sync_Cancelled" xml:space="preserve"><value>Sync cancelled. The data already imported is kept</value></data>
+  <data name="Sync_AlreadyRunning" xml:space="preserve"><value>Another sync is already running</value></data>
+  <data name="Sync_Error" xml:space="preserve"><value>Could not sync</value></data>
+  <data name="Search_Subtitle" xml:space="preserve"><value>Search the local database, even offline</value></data>
+  <data name="Search_Text" xml:space="preserve"><value>Product, word or CVE</value></data>
+  <data name="Search_TextHint" xml:space="preserve"><value>For example: openssh</value></data>
+  <data name="Search_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Search_VersionHint" xml:space="preserve"><value>For example: 9.6p1</value></data>
+  <data name="Search_Severity" xml:space="preserve"><value>Severity</value></data>
+  <data name="Search_OnlyExploit" xml:space="preserve"><value>With public exploit</value></data>
+  <data name="Search_OnlyKev" xml:space="preserve"><value>Only exploited (KEV)</value></data>
+  <data name="Search_Go" xml:space="preserve"><value>Search</value></data>
+  <data name="Search_Clear" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Search_Order" xml:space="preserve"><value>Order: KEV, then EPSS, then CVSS</value></data>
+  <data name="Search_Loading" xml:space="preserve"><value>Searching the local database</value></data>
+  <data name="Search_Empty" xml:space="preserve"><value>No CVE matches</value></data>
+  <data name="Search_EmptyText" xml:space="preserve"><value>This does not mean the product is safe. Check the name or remove filters.</value></data>
+  <data name="Search_NoData" xml:space="preserve"><value>There is no data yet. Sync from the Dashboard.</value></data>
+  <data name="Search_Error" xml:space="preserve"><value>The local database could not be read</value></data>
+  <data name="Search_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="Search_VersionNeedsProduct" xml:space="preserve"><value>Enter a product as well to filter by version.</value></data>
+  <data name="Search_VersionNote" xml:space="preserve"><value>Only CVEs that name this product in their data are listed, starting with those that affect your version. The comparison uses the versions of the original project. Ubuntu, Debian or Red Hat packages may include the patch even if their number looks old.</value></data>
+  <data name="Search_Truncated" xml:space="preserve"><value>There are too many candidates. Only those with the highest priority were checked: enter a more specific product.</value></data>
+  <data name="Search_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Search_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Search_Page" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Match_Affected" xml:space="preserve"><value>In affected range</value></data>
+  <data name="Match_Undetermined" xml:space="preserve"><value>Not comparable</value></data>
+  <data name="Severity_All" xml:space="preserve"><value>All</value></data>
+  <data name="Severity_Unknown" xml:space="preserve"><value>Not scored</value></data>
+  <data name="Severity_None" xml:space="preserve"><value>None</value></data>
+  <data name="Severity_Low" xml:space="preserve"><value>Low</value></data>
+  <data name="Severity_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Severity_High" xml:space="preserve"><value>High</value></data>
+  <data name="Severity_Critical" xml:space="preserve"><value>Critical</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_Public" xml:space="preserve"><value>Public</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>No data</value></data>
+  <data name="Detail_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Detail_Dates" xml:space="preserve"><value>Published: {0} · Updated: {1}</value></data>
+  <data name="Detail_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="Detail_Missing" xml:space="preserve"><value>This CVE is not in the local database</value></data>
+  <data name="Detail_Error" xml:space="preserve"><value>This CVE could not be read</value></data>
+  <data name="Detail_Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Detail_RejectedText" xml:space="preserve"><value>The CVE Program withdrew this record.</value></data>
+  <data name="Detail_Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Detail_Affected" xml:space="preserve"><value>Affected and fixed versions</value></data>
+  <data name="Detail_AffectedNote" xml:space="preserve"><value>Data from the CVE record. A distribution may have fixed the flaw in an earlier version: check it in “Am I vulnerable?”.</value></data>
+  <data name="Detail_NoAffected" xml:space="preserve"><value>The record names no products or versions. There is no way to know whether it affects you.</value></data>
+  <data name="Detail_ShowAll" xml:space="preserve"><value>Show all {0} rows</value></data>
+  <data name="Detail_Scores" xml:space="preserve"><value>Scores</value></data>
+  <data name="Detail_NoScore" xml:space="preserve"><value>The record has no CVSS score</value></data>
+  <data name="Detail_Percentile" xml:space="preserve"><value>{0} · percentile {1}</value></data>
+  <data name="Detail_KevListed" xml:space="preserve"><value>In the catalog since {0}</value></data>
+  <data name="Detail_KevRansomware" xml:space="preserve"><value>Used in ransomware attacks</value></data>
+  <data name="Detail_KevDue" xml:space="preserve"><value>CISA due date: {0}</value></data>
+  <data name="Detail_KevNot" xml:space="preserve"><value>Not listed</value></data>
+  <data name="Detail_KevAction" xml:space="preserve"><value>Action required by CISA</value></data>
+  <data name="Detail_Exploits" xml:space="preserve"><value>Public exploits</value></data>
+  <data name="Detail_ExploitsNote" xml:space="preserve"><value>Only the title and the link are shown. The application does not download or run exploits.</value></data>
+  <data name="Detail_References" xml:space="preserve"><value>References</value></data>
+  <data name="Detail_KevBadge" xml:space="preserve"><value>KEV · exploited</value></data>
+  <data name="Detail_ExploitBadge" xml:space="preserve"><value>Public exploit</value></data>
+  <data name="Detail_OpenRecord" xml:space="preserve"><value>Open on cve.org</value></data>
+  <data name="Status_Affected" xml:space="preserve"><value>Affected</value></data>
+  <data name="Status_Unaffected" xml:space="preserve"><value>Not affected</value></data>
+  <data name="Status_Unknown" xml:space="preserve"><value>Undetermined</value></data>
+  <data name="Range_Any" xml:space="preserve"><value>No comparable versions</value></data>
+  <data name="Range_Whole" xml:space="preserve"><value>The whole product</value></data>
+  <data name="Range_Exact" xml:space="preserve"><value>{0}</value></data>
+  <data name="Range_All" xml:space="preserve"><value>All versions</value></data>
+  <data name="Range_From" xml:space="preserve"><value>From {0}</value></data>
+  <data name="Range_Before" xml:space="preserve"><value>Before {0}</value></data>
+  <data name="Range_UpTo" xml:space="preserve"><value>Up to and including {0}</value></data>
+  <data name="Range_FromBefore" xml:space="preserve"><value>From {0}, before {1}</value></data>
+  <data name="Range_FromUpTo" xml:space="preserve"><value>From {0} up to and including {1}</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>The local database in {0} could not be opened</value></data>
+  <data name="Nav_Check" xml:space="preserve"><value>Am I vulnerable?</value></data>
+  <data name="Source_ubuntu" xml:space="preserve"><value>Ubuntu {0} advisories</value></data>
+  <data name="Source_debian" xml:space="preserve"><value>Debian Security Tracker</value></data>
+  <data name="Source_debian_packages" xml:space="preserve"><value>Debian {0} packages</value></data>
+  <data name="Source_redhat" xml:space="preserve"><value>Red Hat advisories (OSV)</value></data>
+  <data name="Source_osv" xml:space="preserve"><value>OSV and GitHub Advisories: {0}</value></data>
+  <data name="Platform_Upstream" xml:space="preserve"><value>Original project (no distribution)</value></data>
+  <data name="Platform_Unknown" xml:space="preserve"><value>I don't know</value></data>
+  <data name="Verdict_Vulnerable" xml:space="preserve"><value>VULNERABLE</value></data>
+  <data name="Verdict_NotAffected" xml:space="preserve"><value>NOT AFFECTED</value></data>
+  <data name="Verdict_InsufficientData" xml:space="preserve"><value>NOT ENOUGH DATA</value></data>
+  <data name="Statement_Undetermined" xml:space="preserve"><value>Undetermined</value></data>
+  <data name="Statement_FixedIn" xml:space="preserve"><value>Fixed</value></data>
+  <data name="Statement_NotAffected" xml:space="preserve"><value>Not affected</value></data>
+  <data name="Statement_Affected" xml:space="preserve"><value>Affected, no fix</value></data>
+  <data name="Statement_MaybeAffected" xml:space="preserve"><value>Might be affected</value></data>
+  <data name="Statement_Unimportant" xml:space="preserve"><value>Minor impact</value></data>
+  <data name="Statement_Ranges" xml:space="preserve"><value>By version</value></data>
+  <data name="Check_Subtitle" xml:space="preserve"><value>Compares the installed version with the advisories of its distribution or package registry. The check runs on this computer.</value></data>
+  <data name="Check_Platform" xml:space="preserve"><value>Where it is installed</value></data>
+  <data name="Check_PlatformHint" xml:space="preserve"><value>Choose an option</value></data>
+  <data name="Check_Package" xml:space="preserve"><value>Package or product</value></data>
+  <data name="Check_PackageHint" xml:space="preserve"><value>openssh-server</value></data>
+  <data name="Check_Version" xml:space="preserve"><value>Full installed version</value></data>
+  <data name="Check_VersionHint" xml:space="preserve"><value>1:8.9p1-3ubuntu0.10</value></data>
+  <data name="Check_Cve" xml:space="preserve"><value>CVE (optional)</value></data>
+  <data name="Check_Go" xml:space="preserve"><value>Check</value></data>
+  <data name="Check_NeedsPlatform" xml:space="preserve"><value>Choose where it is installed.</value></data>
+  <data name="Check_NeedsPackage" xml:space="preserve"><value>Enter the name of the package or product.</value></data>
+  <data name="Check_BadCve" xml:space="preserve"><value>That CVE is not valid. Example: CVE-2024-6387.</value></data>
+  <data name="Check_Initial" xml:space="preserve"><value>Enter the package and its full version, exactly as the package manager shows it. Without a specific CVE, all the known ones for that package are checked.</value></data>
+  <data name="Check_Loading" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Check_Error" xml:space="preserve"><value>The local database could not be read. Try again.</value></data>
+  <data name="Check_AllCovered" xml:space="preserve"><value>The installed version resolves all {0} known vulnerabilities of this package in the local database.</value></data>
+  <data name="Check_Backport" xml:space="preserve"><value>The original project fixed this flaw in version {1}, and {0} looks old. {2} applied the fix to its own package without changing that number.</value></data>
+  <data name="Check_BackportNoFix" xml:space="preserve"><value>Version {0} of the original project is listed as affected, but {1} applied the fix to its own package without changing that number.</value></data>
+  <data name="Check_Why" xml:space="preserve"><value>Why</value></data>
+  <data name="Check_Known" xml:space="preserve"><value>Known vulnerabilities of this package</value></data>
+  <data name="Check_Counts" xml:space="preserve"><value>Vulnerable: {0} · Not enough data: {1} · Not affected: {2}. Order: verdict, KEV, EPSS and CVSS.</value></data>
+  <data name="Check_ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
+  <data name="Check_Download" xml:space="preserve"><value>Download {0} data</value></data>
+  <data name="Check_DownloadNote" xml:space="preserve"><value>Between 3 and 230 MB are downloaded, depending on the platform. After that it is updated with the other sources and works offline.</value></data>
+  <data name="Check_DownloadFailed" xml:space="preserve"><value>The download could not be completed. Check the connection and try again.</value></data>
+  <data name="Check_AskOnline" xml:space="preserve"><value>Look up online</value></data>
+  <data name="Check_AskOnlineNote" xml:space="preserve"><value>Asks the distribution for its page on this CVE. Only the CVE number is sent, not the package or the version.</value></data>
+  <data name="Check_Asking" xml:space="preserve"><value>Looking up the CVE…</value></data>
+  <data name="Check_Asked" xml:space="preserve"><value>Lookup finished. The result already takes it into account.</value></data>
+  <data name="Check_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Fact_Query" xml:space="preserve"><value>Query</value></data>
+  <data name="Fact_TrackedAs" xml:space="preserve"><value>The distribution tracks it as</value></data>
+  <data name="Fact_Fixed" xml:space="preserve"><value>Fixed version</value></data>
+  <data name="Fact_FixedPro" xml:space="preserve"><value>{0} (requires Ubuntu Pro)</value></data>
+  <data name="Fact_FixedStream" xml:space="preserve"><value>{0} ({1} channel)</value></data>
+  <data name="Fact_NoFix" xml:space="preserve"><value>None yet</value></data>
+  <data name="Fact_Source" xml:space="preserve"><value>Source and date</value></data>
+  <data name="Reason_NoRecord" xml:space="preserve"><value>The local database says nothing about this CVE for this package on {2}. That does not prove it is safe.</value></data>
+  <data name="Reason_PlatformUnknown" xml:space="preserve"><value>We need to know where the package comes from: each distribution fixes flaws in different versions.</value></data>
+  <data name="Reason_PlatformDataMissing" xml:space="preserve"><value>The data for {2} has not been downloaded yet.</value></data>
+  <data name="Reason_PackageUnknown" xml:space="preserve"><value>There are no vulnerabilities recorded under that name on {2}. The package may have another name; this does not prove it is safe.</value></data>
+  <data name="Reason_VersionIncomplete" xml:space="preserve"><value>The full version is missing. Copy the one shown by the package manager, for example {1}.</value></data>
+  <data name="Reason_VersionUnreadable" xml:space="preserve"><value>Version {0} cannot be compared with the published data.</value></data>
+  <data name="Reason_ModifiedByKali" xml:space="preserve"><value>Kali modifies this package and does not publish its own advisories, so Debian's data is not valid for {0}.</value></data>
+  <data name="Reason_OtherRelease" xml:space="preserve"><value>Version {0} belongs to another release of the system, not to {2}.</value></data>
+  <data name="Reason_SeveralFixes" xml:space="preserve"><value>Several fixes were published for this flaw and {0} falls between them. The most recent is {1}.</value></data>
+  <data name="Reason_OtherModuleStream" xml:space="preserve"><value>This package is published in several modules and there is no data for the module of {0}.</value></data>
+  <data name="Reason_MaybeAffected" xml:space="preserve"><value>{2} says the package might be affected but has not confirmed it yet.</value></data>
+  <data name="Reason_Unimportant" xml:space="preserve"><value>{2} considers the impact minor and does not plan a fix. It does not say the package is safe.</value></data>
+  <data name="Reason_Undetermined" xml:space="preserve"><value>{2} has not determined whether this package is affected, or no longer supports it.</value></data>
+  <data name="Reason_UnfixedNotPublished" xml:space="preserve"><value>{0} has all the published fixes, but the local Red Hat data does not include flaws that remain unfixed. Enter a CVE to look it up.</value></data>
+  <data name="Reason_HasFix" xml:space="preserve"><value>The installed version {0} already includes the fix, published in {1}.</value></data>
+  <data name="Reason_DeclaredNotAffected" xml:space="preserve"><value>{2} states that this package is not affected.</value></data>
+  <data name="Reason_OutsideRanges" xml:space="preserve"><value>Version {0} is outside all the affected versions.</value></data>
+  <data name="Reason_OlderThanFix" xml:space="preserve"><value>The installed version {0} is older than the fixed one, {1}.</value></data>
+  <data name="Reason_NoFixAvailable" xml:space="preserve"><value>{2} confirms that the package is affected and there is no fix yet.</value></data>
+  <data name="Reason_InsideRange" xml:space="preserve"><value>Version {0} is within the affected versions.</value></data>
+  <data name="Detail_Distros" xml:space="preserve"><value>Status in the distributions</value></data>
+  <data name="Detail_DistrosNote" xml:space="preserve"><value>Only the platforms you downloaded from “Am I vulnerable?” are listed.</value></data>
+  <data name="Detail_Advisories" xml:space="preserve"><value>Related advisories</value></data>
+  <data name="Detail_AdvisoriesNote" xml:space="preserve"><value>Advisories from Red Hat, GitHub and package registries, collected by OSV.dev.</value></data>
+  <data name="Column_Distro" xml:space="preserve"><value>Distribution and package</value></data>
+  <data name="Fact_Base" xml:space="preserve"><value>Data used</value></data>
+  <data name="Fact_KaliBase" xml:space="preserve"><value>{0}. Kali does not publish its own advisories and this package has no Kali changes.</value></data>
+  <data name="Source_online_ubuntu" xml:space="preserve"><value>CVE page on ubuntu.com</value></data>
+  <data name="Source_online_redhat" xml:space="preserve"><value>Red Hat VEX document</value></data>
+  <data name="Check_SomeVulnerable" xml:space="preserve"><value>Known vulnerabilities not fixed in this version: {0}. The highest priority is {1}.</value></data>
+  <data name="Fact_FixedFor" xml:space="preserve"><value>Version that fixes {0}</value></data>
+  <data name="Check_FixedIn" xml:space="preserve"><value>Fixed in {0}</value></data>
+  <data name="Reason_BinaryVersion" xml:space="preserve"><value>{2} publishes the fix with the version of the source package, {1}, and this package uses a different numbering. {0} cannot be compared with it.</value></data>
+  <data name="Nav_Inventory" xml:space="preserve"><value>Inventory</value></data>
+  <data name="Inventory_Subtitle" xml:space="preserve"><value>The data is stored only on this computer.</value></data>
+  <data name="Inventory_Scan" xml:space="preserve"><value>Scan this computer</value></data>
+  <data name="Inventory_ScanNote" xml:space="preserve"><value>Reads the system and the installed packages. It needs no administrator password and sends no data.</value></data>
+  <data name="Inventory_Company" xml:space="preserve"><value>Company</value></data>
+  <data name="Inventory_AllCompanies" xml:space="preserve"><value>All</value></data>
+  <data name="Inventory_Filter" xml:space="preserve"><value>Filter computers</value></data>
+  <data name="Inventory_ImportCsv" xml:space="preserve"><value>Import CSV</value></data>
+  <data name="Inventory_ImportSbom" xml:space="preserve"><value>Import SBOM</value></data>
+  <data name="Inventory_Add" xml:space="preserve"><value>Add computer</value></data>
+  <data name="Inventory_CsvHelp" xml:space="preserve"><value>The CSV needs the columns host and package. It also accepts company, system and version. For system, enter for example Ubuntu 22.04, Debian 12 or PyPI. The SBOM must be CycloneDX, in JSON or XML.</value></data>
+  <data name="Inventory_Empty" xml:space="preserve"><value>There are no computers yet</value></data>
+  <data name="Inventory_EmptyText" xml:space="preserve"><value>Scan this computer, import a file or add one by hand.</value></data>
+  <data name="Inventory_NoMatch" xml:space="preserve"><value>No computer matches the filter.</value></data>
+  <data name="Inventory_Error" xml:space="preserve"><value>The inventory could not be read.</value></data>
+  <data name="Inventory_Reading" xml:space="preserve"><value>Reading packages: {0}</value></data>
+  <data name="Inventory_Evaluating" xml:space="preserve"><value>Checking the inventory against the local database…</value></data>
+  <data name="Inventory_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Inventory_Cancelled" xml:space="preserve"><value>Operation cancelled.</value></data>
+  <data name="Inventory_ScanFailed" xml:space="preserve"><value>The package list of this computer could not be read. Systems with dpkg or rpm are supported.</value></data>
+  <data name="Inventory_Importing" xml:space="preserve"><value>Reading {0}…</value></data>
+  <data name="Inventory_Imported" xml:space="preserve"><value>Computers imported: {0}. Packages: {1}.</value></data>
+  <data name="Inventory_ImportedSkipped" xml:space="preserve"><value>Computers imported: {0}. Packages: {1}. Rows skipped because of missing data: {2}.</value></data>
+  <data name="Inventory_BadFile" xml:space="preserve"><value>The file cannot be used: it does not have the expected format or is larger than 50 MB.</value></data>
+  <data name="Inventory_SaveFailed" xml:space="preserve"><value>It could not be saved. Try again.</value></data>
+  <data name="Inventory_Name" xml:space="preserve"><value>Computer name</value></data>
+  <data name="Inventory_CompanyOptional" xml:space="preserve"><value>Company (optional)</value></data>
+  <data name="Inventory_System" xml:space="preserve"><value>System</value></data>
+  <data name="Inventory_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Inventory_NeedsName" xml:space="preserve"><value>Enter the name of the computer.</value></data>
+  <data name="Inventory_Exists" xml:space="preserve"><value>There is already a computer with that name in that company.</value></data>
+  <data name="Column_Asset" xml:space="preserve"><value>Computer</value></data>
+  <data name="Column_Company" xml:space="preserve"><value>Company</value></data>
+  <data name="Column_System" xml:space="preserve"><value>System</value></data>
+  <data name="Column_Technologies" xml:space="preserve"><value>Technologies</value></data>
+  <data name="Column_LastScan" xml:space="preserve"><value>Last change</value></data>
+  <data name="Column_Package" xml:space="preserve"><value>Package</value></data>
+  <data name="Column_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Column_ProductAsset" xml:space="preserve"><value>Product and computer</value></data>
+  <data name="Column_Exploitation" xml:space="preserve"><value>Exploitation</value></data>
+  <data name="AssetState_Vulnerable" xml:space="preserve"><value>{0} vulnerable</value></data>
+  <data name="AssetState_Vulnerable1" xml:space="preserve"><value>1 vulnerable</value></data>
+  <data name="AssetState_Review" xml:space="preserve"><value>{0} without data</value></data>
+  <data name="AssetState_None" xml:space="preserve"><value>No known flaws</value></data>
+  <data name="AssetState_Pending" xml:space="preserve"><value>Not checked</value></data>
+  <data name="AssetState_Empty" xml:space="preserve"><value>No technologies</value></data>
+  <data name="Origin_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="Origin_Scan" xml:space="preserve"><value>scan</value></data>
+  <data name="Origin_Csv" xml:space="preserve"><value>CSV</value></data>
+  <data name="Origin_Sbom" xml:space="preserve"><value>SBOM</value></data>
+  <data name="Asset_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Asset_Delete" xml:space="preserve"><value>Delete computer</value></data>
+  <data name="Asset_DeleteConfirm" xml:space="preserve"><value>Yes, delete</value></data>
+  <data name="Asset_DeleteText" xml:space="preserve"><value>This computer and its {0} technologies will be deleted from the inventory. This cannot be undone.</value></data>
+  <data name="Asset_Keep" xml:space="preserve"><value>Keep</value></data>
+  <data name="Asset_Edit" xml:space="preserve"><value>Change name or company</value></data>
+  <data name="Asset_Missing" xml:space="preserve"><value>This computer is no longer in the inventory.</value></data>
+  <data name="Asset_Findings" xml:space="preserve"><value>Vulnerabilities</value></data>
+  <data name="Asset_NoFindings" xml:space="preserve"><value>No confirmed vulnerabilities with these filters and the current data.</value></data>
+  <data name="Asset_Counts" xml:space="preserve"><value>Technologies: {0}. Need review because of missing data: {1}. No published advisories: {2}, which does not prove they are safe.</value></data>
+  <data name="Asset_MissingData" xml:space="preserve"><value>Data missing for: {0}. Not everything can be checked until it is downloaded.</value></data>
+  <data name="Asset_Download" xml:space="preserve"><value>Download data</value></data>
+  <data name="Asset_Technologies" xml:space="preserve"><value>Technologies</value></data>
+  <data name="Asset_FilterPackages" xml:space="preserve"><value>Filter by name</value></data>
+  <data name="Asset_FilterState" xml:space="preserve"><value>Status</value></data>
+  <data name="Asset_AddPackage" xml:space="preserve"><value>Add technology</value></data>
+  <data name="Asset_Explain" xml:space="preserve"><value>See why</value></data>
+  <data name="Asset_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Asset_Shown" xml:space="preserve"><value>Showing {0} of {1}. Use the filters to see the rest.</value></data>
+  <data name="ComponentState_All" xml:space="preserve"><value>All</value></data>
+  <data name="ComponentState_Vulnerable" xml:space="preserve"><value>Vulnerable</value></data>
+  <data name="ComponentState_Review" xml:space="preserve"><value>Not enough data</value></data>
+  <data name="ComponentState_NotAffected" xml:space="preserve"><value>Not affected</value></data>
+  <data name="ComponentState_NoAdvisories" xml:space="preserve"><value>No published advisories</value></data>
+  <data name="ComponentState_NoPending" xml:space="preserve"><value>No pending fixes</value></data>
+  <data name="Dashboard_Affected" xml:space="preserve"><value>Affected computers</value></data>
+  <data name="Dashboard_AffectedHint" xml:space="preserve"><value>of {0} in the inventory</value></data>
+  <data name="Dashboard_Critical" xml:space="preserve"><value>Critical CVEs</value></data>
+  <data name="Dashboard_CriticalHint" xml:space="preserve"><value>on your computers</value></data>
+  <data name="Dashboard_Review" xml:space="preserve"><value>Not enough data</value></data>
+  <data name="Dashboard_ReviewHint" xml:space="preserve"><value>packages that need review</value></data>
+  <data name="Dashboard_First" xml:space="preserve"><value>What to address first</value></data>
+  <data name="Dashboard_FirstHint" xml:space="preserve"><value>Order: KEV, then EPSS, then CVSS.</value></data>
+  <data name="Dashboard_KevBadge" xml:space="preserve"><value>KEV</value></data>
+  <data name="Dashboard_OtherAssets" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="Dashboard_NoInventory" xml:space="preserve"><value>Add your computers</value></data>
+  <data name="Dashboard_NoInventoryText" xml:space="preserve"><value>Open Inventory and scan this computer to find out which vulnerabilities affect it.</value></data>
+  <data name="Dashboard_Catalog" xml:space="preserve"><value>{0} CVEs in the local database, {1} of them in CISA KEV.</value></data>
+  <data name="Asset_ShowMore" xml:space="preserve"><value>Show more ({0} of {1})</value></data>
+  <data name="Asset_OnlyFixable" xml:space="preserve"><value>Only with a fix available</value></data>
+  <data name="Nav_Alerts" xml:space="preserve"><value>Alerts and news</value></data>
+  <data name="Nav_AlertsUnread" xml:space="preserve"><value>Alerts and news ({0})</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nvd_Title" xml:space="preserve"><value>NVD (complement)</value></data>
+  <data name="Nvd_Note" xml:space="preserve"><value>It is queried only when you ask, and only the CVE number is sent. It does not change any verdict. This product uses the NVD API but is not endorsed or certified by the NVD.</value></data>
+  <data name="Nvd_Fetch" xml:space="preserve"><value>Query NVD</value></data>
+  <data name="Nvd_Loading" xml:space="preserve"><value>Querying NVD…</value></data>
+  <data name="Nvd_Limited" xml:space="preserve"><value>NVD is limiting requests. Wait 30 seconds and try again. With a free key, set in Settings, the limit is higher.</value></data>
+  <data name="Nvd_Missing" xml:space="preserve"><value>NVD does not have this CVE.</value></data>
+  <data name="Nvd_BadKey" xml:space="preserve"><value>NVD does not accept the saved key. Change it or remove it in Settings.</value></data>
+  <data name="Nvd_Network" xml:space="preserve"><value>Could not connect to NVD.</value></data>
+  <data name="Nvd_Error" xml:space="preserve"><value>NVD replied with data that cannot be read.</value></data>
+  <data name="Nvd_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Nvd_NotPublished" xml:space="preserve"><value>Not published by NVD</value></data>
+  <data name="Alerts_Subtitle" xml:space="preserve"><value>Alert history and security headlines</value></data>
+  <data name="Alerts_Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Alerts_All" xml:space="preserve"><value>All</value></data>
+  <data name="Alerts_Unread" xml:space="preserve"><value>Unread</value></data>
+  <data name="Alerts_MarkAll" xml:space="preserve"><value>Mark all as read</value></data>
+  <data name="Alerts_Mark" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="Alerts_Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Alerts_NotRead" xml:space="preserve"><value>Unread</value></data>
+  <data name="Alerts_Empty" xml:space="preserve"><value>There are no alerts</value></data>
+  <data name="Alerts_EmptyText" xml:space="preserve"><value>They appear when a sync finds a new flaw on a computer that was already checked. The first check creates no alerts: its results are in Inventory.</value></data>
+  <data name="Alerts_Error" xml:space="preserve"><value>The alerts could not be read.</value></data>
+  <data name="Alerts_Limit" xml:space="preserve"><value>Showing the {0} most recent.</value></data>
+  <data name="Alerts_Affects" xml:space="preserve"><value>{0} affects {1}</value></data>
+  <data name="Alerts_Source" xml:space="preserve"><value>{0} is not updating. Using the data from {1}.</value></data>
+  <data name="Alerts_System" xml:space="preserve"><value>System</value></data>
+  <data name="Alerts_Package" xml:space="preserve"><value>{0}, fixed in {1}</value></data>
+  <data name="Alerts_PackageNoFix" xml:space="preserve"><value>{0}, no fix yet</value></data>
+  <data name="Alerts_OnlyHere" xml:space="preserve"><value>only in the application</value></data>
+  <data name="Channel_Desktop" xml:space="preserve"><value>desktop</value></data>
+  <data name="Channel_Telegram" xml:space="preserve"><value>Telegram</value></data>
+  <data name="Channel_Mail" xml:space="preserve"><value>email</value></data>
+  <data name="Alerts_Pending" xml:space="preserve"><value>{0} (pending)</value></data>
+  <data name="Alerts_Failed" xml:space="preserve"><value>{0} (failed: {1})</value></data>
+  <data name="Delivery_Network" xml:space="preserve"><value>no connection</value></data>
+  <data name="Delivery_Credentials" xml:space="preserve"><value>key not accepted</value></data>
+  <data name="Delivery_Rejected" xml:space="preserve"><value>message rejected</value></data>
+  <data name="Delivery_RateLimited" xml:space="preserve"><value>the service is limiting messages</value></data>
+  <data name="Delivery_NotConfigured" xml:space="preserve"><value>setup incomplete</value></data>
+  <data name="Delivery_Keyring" xml:space="preserve"><value>keyring locked or not available</value></data>
+  <data name="Delivery_Encryption" xml:space="preserve"><value>no encrypted connection</value></data>
+  <data name="Delivery_Unavailable" xml:space="preserve"><value>not available on this desktop</value></data>
+  <data name="Settings_Subtitle" xml:space="preserve"><value>Keys are stored in the system keyring</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Changes saved.</value></data>
+  <data name="Settings_SaveError" xml:space="preserve"><value>The changes could not be saved.</value></data>
+  <data name="Settings_LoadError" xml:space="preserve"><value>The settings could not be read.</value></data>
+  <data name="Settings_Sync" xml:space="preserve"><value>Sync and alerts</value></data>
+  <data name="Settings_Frequency" xml:space="preserve"><value>Frequency</value></data>
+  <data name="Settings_Manual" xml:space="preserve"><value>Only when I ask</value></data>
+  <data name="Settings_EveryHour" xml:space="preserve"><value>Every hour</value></data>
+  <data name="Settings_EveryHours" xml:space="preserve"><value>Every {0} hours</value></data>
+  <data name="Settings_Daily" xml:space="preserve"><value>Once a day</value></data>
+  <data name="Settings_Background" xml:space="preserve"><value>Keep alerting with the window closed</value></data>
+  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registers a systemd service for your user, without root. The first download is always started by hand from the Dashboard.</value></data>
+  <data name="Settings_NoSystemd" xml:space="preserve"><value>The service could not be enabled: systemd is not available for your user. The other changes were saved.</value></data>
+  <data name="Settings_Level" xml:space="preserve"><value>Alert me when a CVE is</value></data>
+  <data name="Settings_LevelKev" xml:space="preserve"><value>Only KEV (actively exploited)</value></data>
+  <data name="Settings_LevelCritical" xml:space="preserve"><value>KEV or critical</value></data>
+  <data name="Settings_LevelHigh" xml:space="preserve"><value>KEV, critical or high</value></data>
+  <data name="Settings_Desktop" xml:space="preserve"><value>Show alerts on the desktop</value></data>
+  <data name="Settings_Look" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Same as the system</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language / Idioma</value></data>
+  <data name="Settings_LanguageRestart" xml:space="preserve"><value>Changes saved. Close and reopen the application to change the language.</value></data>
+  <data name="Settings_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="Settings_Details" xml:space="preserve"><value>Include computers, packages and versions</value></data>
+  <data name="Settings_TelegramNote" xml:space="preserve"><value>Alerts go through Telegram's servers. Unless you tick the box below, only the CVE and its severity are sent.</value></data>
+  <data name="Settings_MailNote" xml:space="preserve"><value>Alerts go through your mail server. Unless you tick the box below, only the CVE and its severity are sent.</value></data>
+  <data name="Settings_Chat" xml:space="preserve"><value>Chat ID</value></data>
+  <data name="Settings_ChatHelp" xml:space="preserve"><value>Create a bot with @BotFather on Telegram, paste its token here, send it a message and press “Find my chat”.</value></data>
+  <data name="Settings_Token" xml:space="preserve"><value>Bot token</value></data>
+  <data name="Settings_Test" xml:space="preserve"><value>Send test</value></data>
+  <data name="Settings_Testing" xml:space="preserve"><value>Sending the test…</value></data>
+  <data name="Settings_TestOk" xml:space="preserve"><value>Test sent. Check that it arrived.</value></data>
+  <data name="Settings_TestFailed" xml:space="preserve"><value>The test was not sent: {0}.</value></data>
+  <data name="Settings_Mail" xml:space="preserve"><value>Email</value></data>
+  <data name="Settings_Host" xml:space="preserve"><value>SMTP server</value></data>
+  <data name="Settings_Port" xml:space="preserve"><value>Port</value></data>
+  <data name="Settings_User" xml:space="preserve"><value>User</value></data>
+  <data name="Settings_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Settings_From" xml:space="preserve"><value>Sender (if different from the user)</value></data>
+  <data name="Settings_To" xml:space="preserve"><value>Send to</value></data>
+  <data name="Settings_MailTls" xml:space="preserve"><value>The connection is always encrypted: port 587 (STARTTLS) or 465 (TLS).</value></data>
+  <data name="Settings_SecretSaved" xml:space="preserve"><value>Stored in the keyring. Enter another one to change it.</value></data>
+  <data name="Settings_SecretNone" xml:space="preserve"><value>Not saved</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>Remove from keyring</value></data>
+  <data name="Settings_Keyring" xml:space="preserve"><value>The system keyring is locked or none is installed. The key was not stored anywhere else.</value></data>
+  <data name="Settings_BadToken" xml:space="preserve"><value>The bot token does not have Telegram's format.</value></data>
+  <data name="Settings_BadChat" xml:space="preserve"><value>The chat ID must be a number or a name starting with @.</value></data>
+  <data name="Settings_NeedsToken" xml:space="preserve"><value>The bot token is needed to enable Telegram.</value></data>
+  <data name="Settings_BadMail" xml:space="preserve"><value>Check the email settings: the server, the port or a valid address is missing.</value></data>
+  <data name="Settings_NeedsPassword" xml:space="preserve"><value>The password is needed to enable email.</value></data>
+  <data name="Settings_BadKey" xml:space="preserve"><value>The NVD key is not valid.</value></data>
+  <data name="Settings_Sources" xml:space="preserve"><value>Sources and API keys</value></data>
+  <data name="Settings_NvdUse" xml:space="preserve"><value>Optional complement, only in the details of a CVE</value></data>
+  <data name="Settings_NvdKey" xml:space="preserve"><value>NVD key (optional, raises the request limit)</value></data>
+  <data name="Settings_Github" xml:space="preserve"><value>Packages and libraries, through OSV.dev</value></data>
+  <data name="Settings_Distros" xml:space="preserve"><value>Distributions</value></data>
+  <data name="Settings_DistrosUse" xml:space="preserve"><value>Ubuntu, Debian and Red Hat</value></data>
+  <data name="Settings_Assistant" xml:space="preserve"><value>AI assistant</value></data>
+  <data name="Settings_NoKey" xml:space="preserve"><value>Not needed</value></data>
+  <data name="Column_Use" xml:space="preserve"><value>Use</value></data>
+  <data name="Column_Key" xml:space="preserve"><value>Key</value></data>
+  <data name="Settings_Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="Settings_FindChat" xml:space="preserve"><value>Find my chat</value></data>
+  <data name="Settings_ChatFound" xml:space="preserve"><value>Chat found. Save the changes to use it.</value></data>
+  <data name="Settings_ChatNone" xml:space="preserve"><value>There are no recent messages. Write something to your bot on Telegram and try again.</value></data>
+  <data name="Settings_ChatFailed" xml:space="preserve"><value>The chat could not be found: {0}.</value></data>
+  <data name="Nav_Assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="Alerts_Title" xml:space="preserve"><value>Alerts</value></data>
+  <data name="Common_NoDate" xml:space="preserve"><value>no date</value></data>
+  <data name="Ago_Now" xml:space="preserve"><value>less than 1 h ago</value></data>
+  <data name="Ago_Hours" xml:space="preserve"><value>{0} h ago</value></data>
+  <data name="News_Title" xml:space="preserve"><value>News</value></data>
+  <data name="News_Note" xml:space="preserve"><value>Headlines from the RSS feeds you choose. They open in your browser.</value></data>
+  <data name="News_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="News_Manage" xml:space="preserve"><value>Manage RSS feeds</value></data>
+  <data name="News_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="News_Url" xml:space="preserve"><value>Address of another RSS or Atom feed</value></data>
+  <data name="News_Add" xml:space="preserve"><value>Add feed</value></data>
+  <data name="News_Empty" xml:space="preserve"><value>There are no headlines. Choose feeds in “Manage RSS feeds” and press “Refresh”.</value></data>
+  <data name="News_FeedFailed" xml:space="preserve"><value>{0}. Last successful update: {1}</value></data>
+  <data name="News_Error" xml:space="preserve"><value>The saved news could not be read.</value></data>
+  <data name="News_BadUrl" xml:space="preserve"><value>Enter a full address starting with https://</value></data>
+  <data name="News_NotFeed" xml:space="preserve"><value>That address does not contain an RSS or Atom feed.</value></data>
+  <data name="News_NoConnection" xml:space="preserve"><value>That address could not be downloaded.</value></data>
+  <data name="Assistant_Subtitle" xml:space="preserve"><value>Optional and off by default. It interprets and explains; it does not decide</value></data>
+  <data name="Assistant_Off" xml:space="preserve"><value>The assistant is off</value></data>
+  <data name="Assistant_OffText" xml:space="preserve"><value>You can use Claude with your own key, or a local model with Ollama that sends nothing outside your computer. Without the assistant, “Am I vulnerable?” gives the same verdicts.</value></data>
+  <data name="Assistant_GoSettings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="Assistant_Start" xml:space="preserve"><value>Ask in your own words. Mention the system, the package and the version to get a verdict.</value></data>
+  <data name="Assistant_Question" xml:space="preserve"><value>Your question</value></data>
+  <data name="Assistant_Hint" xml:space="preserve"><value>Does regreSSHion affect me? I have Ubuntu 22.04 with openssh-server 1:8.9p1-3ubuntu0.10</value></data>
+  <data name="Assistant_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Assistant_Clear" xml:space="preserve"><value>Clear conversation</value></data>
+  <data name="Assistant_NoteClaude" xml:space="preserve"><value>What you write and the public CVE data are sent to Anthropic. Your inventory is not included.</value></data>
+  <data name="Assistant_NoteOllama" xml:space="preserve"><value>What you write is processed by Ollama on this computer. Your inventory is not included.</value></data>
+  <data name="Assistant_Understood" xml:space="preserve"><value>This is what I understood</value></data>
+  <data name="Assistant_Fix" xml:space="preserve"><value>Correct the data</value></data>
+  <data name="Assistant_Platform" xml:space="preserve"><value>Platform: {0}</value></data>
+  <data name="Assistant_Package" xml:space="preserve"><value>Package: {0}</value></data>
+  <data name="Assistant_Version" xml:space="preserve"><value>Version: {0}</value></data>
+  <data name="Assistant_Cve" xml:space="preserve"><value>CVE: {0}</value></data>
+  <data name="Assistant_Guessed" xml:space="preserve"><value>You did not write this, the AI inferred it: {0}. Check that it is correct.</value></data>
+  <data name="Assistant_GuessCve" xml:space="preserve"><value>the CVE</value></data>
+  <data name="Assistant_MissingPlatform" xml:space="preserve"><value>the system and its release</value></data>
+  <data name="Assistant_MissingPackage" xml:space="preserve"><value>the package</value></data>
+  <data name="Assistant_MissingVersion" xml:space="preserve"><value>the installed version</value></data>
+  <data name="Assistant_Missing" xml:space="preserve"><value>To know whether it affects you, tell me also: {0}.</value></data>
+  <data name="Assistant_Engine" xml:space="preserve"><value>Engine verdict · {0}</value></data>
+  <data name="Assistant_EngineNoSource" xml:space="preserve"><value>Engine verdict</value></data>
+  <data name="Assistant_SeeCheck" xml:space="preserve"><value>See the full result</value></data>
+  <data name="Assistant_SeeCve" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="Assistant_Writing" xml:space="preserve"><value>The AI is writing an explanation…</value></data>
+  <data name="Assistant_Written" xml:space="preserve"><value>Explanation written by AI. The verdict comes from the engine.</value></data>
+  <data name="Assistant_Discarded" xml:space="preserve"><value>The AI explanation did not match the verdict and was discarded.</value></data>
+  <data name="Assistant_NoExplanation" xml:space="preserve"><value>No AI explanation. {0}</value></data>
+  <data name="Assistant_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Assistant_OutOfScope" xml:space="preserve"><value>I can only help check whether a package is vulnerable or explain a CVE. Try with the system, the package and the version.</value></data>
+  <data name="Assistant_ErrorNotConfigured" xml:space="preserve"><value>The assistant still has to be set up in Settings.</value></data>
+  <data name="Assistant_ErrorKeyring" xml:space="preserve"><value>The system keyring is locked or not available.</value></data>
+  <data name="Assistant_ErrorNetwork" xml:space="preserve"><value>The model did not reply. Check the connection or that Ollama is running.</value></data>
+  <data name="Assistant_ErrorCredentials" xml:space="preserve"><value>Anthropic does not accept the saved key.</value></data>
+  <data name="Assistant_ErrorCredit" xml:space="preserve"><value>The Anthropic account has no credit available.</value></data>
+  <data name="Assistant_ErrorRateLimited" xml:space="preserve"><value>The service is limiting requests right now. Try again in a minute.</value></data>
+  <data name="Assistant_ErrorRefused" xml:space="preserve"><value>The model declined to answer this question.</value></data>
+  <data name="Assistant_ErrorInvalidReply" xml:space="preserve"><value>The model's reply could not be used.</value></data>
+  <data name="Assistant_ErrorModelMissing" xml:space="preserve"><value>The chosen model is not available.</value></data>
+  <data name="Settings_AssistantNote" xml:space="preserve"><value>It interprets your question and explains the result. The verdict always comes from the engine. Your inventory is not sent.</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>Provider</value></data>
+  <data name="Settings_AssistantNone" xml:space="preserve"><value>Off</value></data>
+  <data name="Settings_AssistantClaude" xml:space="preserve"><value>Claude (Anthropic), with your own key</value></data>
+  <data name="Settings_AssistantOllama" xml:space="preserve"><value>Ollama, on this computer</value></data>
+  <data name="Settings_ClaudeNote" xml:space="preserve"><value>What you write in the assistant is sent to Anthropic, which charges each question to the account of your key.</value></data>
+  <data name="Settings_ClaudeKey" xml:space="preserve"><value>Claude API key</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Settings_OllamaNote" xml:space="preserve"><value>Nothing leaves your computer. Ollama is installed separately; small models make more mistakes when interpreting the question.</value></data>
+  <data name="Settings_OllamaUrl" xml:space="preserve"><value>Ollama address</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>Find installed models</value></data>
+  <data name="Settings_BadOllama" xml:space="preserve"><value>The Ollama address must be on this same computer, for example http://127.0.0.1:11434</value></data>
+  <data name="Settings_OllamaOff" xml:space="preserve"><value>Ollama does not respond at that address.</value></data>
+  <data name="Settings_OllamaEmpty" xml:space="preserve"><value>Ollama is running but has no models installed.</value></data>
+  <data name="Settings_OllamaFound" xml:space="preserve"><value>Models found: {0}.</value></data>
+  <data name="Settings_NeedsClaudeKey" xml:space="preserve"><value>The Claude key is needed to enable the assistant.</value></data>
+  <data name="Settings_NeedsModel" xml:space="preserve"><value>Choose an Ollama model to enable the assistant.</value></data>
+  <data name="Format_Percent" xml:space="preserve"><value>{0}%</value></data>
+</root>

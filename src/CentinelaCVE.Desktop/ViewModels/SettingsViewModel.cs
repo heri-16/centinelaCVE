@@ -5,6 +5,7 @@ using CentinelaCVE.Infrastructure.Agent;
 using CentinelaCVE.Infrastructure.Alerts;
 using CentinelaCVE.Infrastructure.Assistant;
 using CentinelaCVE.Infrastructure.Data;
+using CentinelaCVE.Infrastructure.Localization;
 using CentinelaCVE.Infrastructure.Secrets;
 using CentinelaCVE.Infrastructure.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -96,6 +97,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(UsesClaude), nameof(UsesOllama))]
     private Option<AssistantProvider>? _provider;
+    [ObservableProperty] private Option<string>? _language;
     [ObservableProperty] private Option<string>? _claudeModel;
     [ObservableProperty] private string? _ollamaUrl;
     [ObservableProperty] private string? _ollamaModel;
@@ -143,6 +145,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     public IReadOnlyList<Option<string>> Themes { get; } =
         [new(ViewModels.Theme.System, L.Get("Settings_ThemeSystem")), new(ViewModels.Theme.Light, L.Get("Settings_ThemeLight")), new(ViewModels.Theme.Dark, L.Get("Settings_ThemeDark"))];
 
+    /// <summary>Each language under its own name, so it can be found from any other.</summary>
+    public IReadOnlyList<Option<string>> AvailableLanguages { get; } = [.. Languages.All.Select(l => new Option<string>(l.Code, l.Name))];
+
     public void SelectTheme(string? value) => Theme = Themes.FirstOrDefault(t => t.Value == value) ?? Themes[0];
 
     public async Task LoadAsync()
@@ -151,6 +156,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             var p = await Task.Run(() => Preferences.LoadAsync(_services.Settings));
             SelectTheme(await Task.Run(() => _services.Settings.GetAsync(ViewModels.Theme.Key)));
+            var language = await Task.Run(() => _services.Settings.GetAsync(Languages.Key));
+            Language = AvailableLanguages.FirstOrDefault(l => l.Value == language) ?? AvailableLanguages[0];
             Frequency = Frequencies.Single(f => f.Value == p.SyncHours);
             Level = Levels.Single(l => l.Value == p.Level);
             Background = _services.Agent.IsInstalled;
@@ -194,7 +201,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private bool IsIdle() => !IsBusy;
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
-    private Task SaveAsync() => RunAsync(async () => Status = L.Get(await StoreAsync(Read()) ?? "Settings_Saved"));
+    private Task SaveAsync() => RunAsync(async () => Status = L.Get(await StoreAsync(Read()) ?? (Language?.Value == Languages.Current ? "Settings_Saved" : "Settings_LanguageRestart")));
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private Task TestDesktopAsync() => TestAsync(AlertChannel.Desktop, _ => null);
@@ -294,11 +301,13 @@ public sealed partial class SettingsViewModel : ObservableObject
         await NvdKey.SaveAsync();
         await ClaudeKey.SaveAsync();
         var theme = Theme?.Value ?? ViewModels.Theme.System;
+        var language = Language?.Value ?? Languages.All[0].Code;
         await Task.Run(async () =>
         {
             await p.SaveAsync(_services.Settings);
             await assistant.SaveAsync(_services.Settings);
             await _services.Settings.SetAsync(ViewModels.Theme.Key, theme);
+            await _services.Settings.SetAsync(Languages.Key, language);
         });
         ViewModels.Theme.Apply(theme);
 

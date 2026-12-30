@@ -1,6 +1,6 @@
-using System.Globalization;
 using System.Runtime.InteropServices;
 using CentinelaCVE.Infrastructure;
+using CentinelaCVE.Infrastructure.Localization;
 
 namespace CentinelaCVE.Agent;
 
@@ -9,14 +9,14 @@ public static class AgentProgram
 {
     public static async Task<int> Main()
     {
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-ES");
-        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture;
         using var stop = new CancellationTokenSource();
         using var term = PosixSignalRegistration.Create(PosixSignal.SIGTERM, c => { c.Cancel = true; stop.Cancel(); });
         try
         {
+            var paths = new AppPaths();
+            Languages.Apply(paths);
             // The agent cannot show the window that unlocks the keyring.
-            var services = new AppServices(new AppPaths(), canPrompt: false);
+            var services = new AppServices(paths, canPrompt: false);
             await services.Database.InitializeAsync(stop.Token);
             if (await services.Cycle.IsDueAsync(stop.Token)) Console.WriteLine(await services.Cycle.RunAsync(ct: stop.Token));
             else await services.Delivery.SendPendingAsync(stop.Token);

@@ -1,5 +1,7 @@
 # CentinelaCVE
 
+**Español** · [English](README.en.md)
+
 Aplicación de escritorio, defensiva y de código abierto, para consultar vulnerabilidades (CVE) en tu propio equipo.
 Funciona sin internet con una base local, no usa telemetría y no necesita root.
 
@@ -10,7 +12,7 @@ Funciona sin internet con una base local, no usa telemetría y no necesita root.
 - **Ordena** lo urgente: primero lo que ya se explota (KEV), luego la probabilidad (EPSS) y después la gravedad (CVSS).
 - **Muestra** siempre la fuente y la fecha. Si faltan datos, lo dice en vez de dar algo por seguro.
 
-Versión 0.1.0, la primera. Funciona en Linux de 64 bits (x86-64); Windows está previsto para más adelante.
+Versión 1.2.0. Interfaz en español e inglés. Funciona en Linux de 64 bits (x86-64); Windows está previsto para más adelante.
 
 ## Instalar
 
@@ -23,6 +25,8 @@ Los paquetes incluyen todo lo necesario; no hace falta instalar .NET.
 La primera vez pulsa «Sincronizar ahora» en el Panel. Descarga unos 750 MB, tarda varios minutos y ocupa alrededor de 1 GB.
 
 Antes de desinstalar, desmarca «Seguir avisando con la ventana cerrada» en Ajustes para retirar también el temporizador. Tus datos quedan en `~/.local/share/CentinelaCVE`; borra esa carpeta si no los quieres.
+
+El idioma se cambia en Ajustes > «Idioma / Language». Después cierra y vuelve a abrir la aplicación.
 
 ## Capturas
 
@@ -66,6 +70,8 @@ Taller Norte;srv-app-01;Maven;org.apache.logging.log4j:log4j-core;2.17.1
 ```
 
 Un paquete «sin avisos publicados» no aparece en los datos de su distribución. No demuestra que sea seguro.
+
+Las columnas también se aceptan en inglés: `company`, `host`, `system`, `package` y `version`.
 
 ## Alertas
 

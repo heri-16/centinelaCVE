@@ -38,5 +38,5 @@ public sealed record AlertMessage(string Title, string Body)
         return string.Join(" · ", parts);
     }
 
-    private static string Date(DateTime? d) => d?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "?";
+    private static string Date(DateTime? d) => d?.ToString(Languages.DateFormat, System.Globalization.CultureInfo.InvariantCulture) ?? "?";
 }

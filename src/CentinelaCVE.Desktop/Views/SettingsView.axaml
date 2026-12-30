@@ -43,8 +43,8 @@
               <ComboBox x:Name="ThemeInput" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" />
             </StackPanel>
             <StackPanel Spacing="6">
-              <TextBlock Classes="muted" Text="{l:T Settings_Language}" />
-              <TextBlock Text="{l:T Settings_Spanish}" />
+              <Label Classes="muted" Content="{l:T Settings_Language}" Target="LanguageInput" Padding="0" />
+              <ComboBox x:Name="LanguageInput" ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding Language}" HorizontalAlignment="Stretch" />
             </StackPanel>
           </StackPanel>
         </Border>
