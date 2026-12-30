@@ -6,6 +6,8 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Its executable is copied next to this one, where the systemd unit looks for it. -->
+    <ProjectReference Include="../CentinelaCVE.Agent/CentinelaCVE.Agent.csproj" />
     <ProjectReference Include="../CentinelaCVE.Infrastructure/CentinelaCVE.Infrastructure.csproj" />
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Desktop" />

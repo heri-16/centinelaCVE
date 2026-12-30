@@ -26,9 +26,9 @@ public sealed class HttpFetcher(HttpClient client)
     }
 
     /// <summary>Returns null when the server answers that <paramref name="etag"/> is still current.</summary>
-    public async Task<FetchResult?> GetAsync(string url, long maxBytes, string? etag = null, CancellationToken ct = default)
+    public async Task<FetchResult?> GetAsync(string url, long maxBytes, string? etag = null, CancellationToken ct = default, (string Name, string Value)? header = null)
     {
-        using var response = await SendAsync(url, etag, null, ct);
+        using var response = await SendAsync(url, etag, null, ct, header);
         if (response.StatusCode == HttpStatusCode.NotModified) return null;
         Check(response);
         using var buffer = new MemoryStream();
@@ -78,12 +78,13 @@ public sealed class HttpFetcher(HttpClient client)
         File.Move(part, path, true);
     }
 
-    private async Task<HttpResponseMessage> SendAsync(string url, string? etag, long? from, CancellationToken ct)
+    private async Task<HttpResponseMessage> SendAsync(string url, string? etag, long? from, CancellationToken ct, (string Name, string Value)? header = null)
     {
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (request.RequestUri is not { Scheme: "https" }) throw new ArgumentException("Only HTTPS is allowed", nameof(url));
         if (etag?.StartsWith(DatePrefix, StringComparison.Ordinal) == true) request.Headers.TryAddWithoutValidation("If-Modified-Since", etag[DatePrefix.Length..]);
         else if (etag is not null) request.Headers.TryAddWithoutValidation("If-None-Match", etag);
+        if (header is { } h) request.Headers.TryAddWithoutValidation(h.Name, h.Value);
         if (from is not null) request.Headers.Range = new RangeHeaderValue(from, null);
         return await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
     }
@@ -91,6 +92,8 @@ public sealed class HttpFetcher(HttpClient client)
     private static void Check(HttpResponseMessage response)
     {
         if (response.StatusCode is HttpStatusCode.TooManyRequests
+            // NVD answers 403 when the limit is exceeded.
+            || (response.StatusCode == HttpStatusCode.Forbidden && response.RequestMessage?.RequestUri?.Host == "services.nvd.nist.gov")
             || (response.StatusCode == HttpStatusCode.Forbidden && response.Headers.TryGetValues("x-ratelimit-remaining", out var left) && left.FirstOrDefault() == "0"))
         {
             throw new RateLimitedException();

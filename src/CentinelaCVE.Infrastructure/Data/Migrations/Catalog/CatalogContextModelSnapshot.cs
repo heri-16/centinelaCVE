@@ -371,6 +371,46 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.Catalog
                     b.ToTable("KevEntry", (string)null);
                 });
 
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.NvdRecord", b =>
+                {
+                    b.Property<long>("CveKey")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Cpes")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CvssSource")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CvssVersion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("FetchedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double?>("Score")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Vector")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Weaknesses")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CveKey");
+
+                    b.ToTable("NvdRecord", (string)null);
+                });
+
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.SourceState", b =>
                 {
                     b.Property<string>("Source")

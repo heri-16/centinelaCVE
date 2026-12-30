@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CentinelaCVE.Agent/CentinelaCVE.Agent.csproj" />
     <Project Path="src/CentinelaCVE.Core/CentinelaCVE.Core.csproj" />
     <Project Path="src/CentinelaCVE.Desktop/CentinelaCVE.Desktop.csproj" />
     <Project Path="src/CentinelaCVE.Infrastructure/CentinelaCVE.Infrastructure.csproj" />

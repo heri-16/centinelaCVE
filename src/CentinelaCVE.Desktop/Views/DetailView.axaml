@@ -73,6 +73,32 @@
 
         <Border Classes="card">
           <StackPanel Spacing="10">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="{l:T Nvd_Fetch}" Command="{Binding FetchNvdCommand}" VerticalAlignment="Top" />
+              <StackPanel Margin="0,0,16,0" Spacing="4">
+                <TextBlock Classes="h2" Text="{l:T Nvd_Title}" />
+                <TextBlock Classes="muted" Text="{l:T Nvd_Note}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
+            <TextBlock Text="{Binding NvdStatus}" IsVisible="{Binding NvdStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Nvd}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MetricRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="110,5*,3*" ColumnSpacing="12">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                      <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                      <TextBlock Grid.Column="2" Text="{Binding Source}" TextWrapping="Wrap" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
             <TextBlock Classes="h2" Text="{l:T Detail_Affected}" />
             <TextBlock Classes="muted" Text="{l:T Detail_AffectedNote}" TextWrapping="Wrap" />
             <TextBlock Text="{l:T Detail_NoAffected}" IsVisible="{Binding HasNoRanges}" TextWrapping="Wrap" />

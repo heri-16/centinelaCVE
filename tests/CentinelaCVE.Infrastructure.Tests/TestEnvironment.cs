@@ -73,7 +73,9 @@ public sealed class FakeServer : HttpMessageHandler
     {
         var url = request.RequestUri!.AbsoluteUri;
         lock (Requests) Requests.Add(url);
-        return Task.FromResult(Routes.TryGetValue(url, out var route) ? route(request) : new HttpResponseMessage(HttpStatusCode.NotFound));
+        var response = Routes.TryGetValue(url, out var route) ? route(request) : new HttpResponseMessage(HttpStatusCode.NotFound);
+        response.RequestMessage = request;
+        return Task.FromResult(response);
     }
 }
 

@@ -307,4 +307,120 @@
   <data name="Dashboard_Catalog" xml:space="preserve"><value>{0} CVE en la base local, {1} de ellos en CISA KEV.</value></data>
   <data name="Asset_ShowMore" xml:space="preserve"><value>Mostrar más ({0} de {1})</value></data>
   <data name="Asset_OnlyFixable" xml:space="preserve"><value>Solo con corrección disponible</value></data>
+  <data name="Nav_Alerts" xml:space="preserve"><value>Alertas</value></data>
+  <data name="Nav_AlertsUnread" xml:space="preserve"><value>Alertas ({0})</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Nvd_Title" xml:space="preserve"><value>NVD (complemento)</value></data>
+  <data name="Nvd_Note" xml:space="preserve"><value>Se consulta solo cuando lo pides y solo se envía el número de CVE. No cambia ningún veredicto. This product uses the NVD API but is not endorsed or certified by the NVD.</value></data>
+  <data name="Nvd_Fetch" xml:space="preserve"><value>Consultar NVD</value></data>
+  <data name="Nvd_Loading" xml:space="preserve"><value>Consultando NVD…</value></data>
+  <data name="Nvd_Limited" xml:space="preserve"><value>NVD limita las consultas. Espera 30 segundos y prueba de nuevo. Con una clave gratuita, en Ajustes, el límite es mayor.</value></data>
+  <data name="Nvd_Missing" xml:space="preserve"><value>NVD no tiene este CVE.</value></data>
+  <data name="Nvd_BadKey" xml:space="preserve"><value>NVD no acepta la clave guardada. Cámbiala o quítala en Ajustes.</value></data>
+  <data name="Nvd_Network" xml:space="preserve"><value>No se pudo conectar con NVD.</value></data>
+  <data name="Nvd_Error" xml:space="preserve"><value>NVD respondió con datos que no se pueden leer.</value></data>
+  <data name="Nvd_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Nvd_NotPublished" xml:space="preserve"><value>NVD no lo publica</value></data>
+  <data name="Alerts_Subtitle" xml:space="preserve"><value>Vulnerabilidades nuevas en tu inventario y problemas con las fuentes</value></data>
+  <data name="Alerts_Show" xml:space="preserve"><value>Mostrar</value></data>
+  <data name="Alerts_All" xml:space="preserve"><value>Todas</value></data>
+  <data name="Alerts_Unread" xml:space="preserve"><value>No leídas</value></data>
+  <data name="Alerts_MarkAll" xml:space="preserve"><value>Marcar todas como leídas</value></data>
+  <data name="Alerts_Mark" xml:space="preserve"><value>Marcar como leída</value></data>
+  <data name="Alerts_Read" xml:space="preserve"><value>Leída</value></data>
+  <data name="Alerts_NotRead" xml:space="preserve"><value>No leída</value></data>
+  <data name="Alerts_Empty" xml:space="preserve"><value>No hay alertas</value></data>
+  <data name="Alerts_EmptyText" xml:space="preserve"><value>Aparecerán cuando una sincronización encuentre un fallo nuevo en un equipo ya revisado. La primera revisión no genera alertas: sus resultados están en Inventario.</value></data>
+  <data name="Alerts_Error" xml:space="preserve"><value>No se pudieron leer las alertas.</value></data>
+  <data name="Alerts_Limit" xml:space="preserve"><value>Se muestran las {0} más recientes.</value></data>
+  <data name="Alerts_Affects" xml:space="preserve"><value>{0} afecta a {1}</value></data>
+  <data name="Alerts_Source" xml:space="preserve"><value>{0} no se actualiza. Se usan los datos del {1}.</value></data>
+  <data name="Alerts_System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Alerts_Package" xml:space="preserve"><value>{0}, corregido en {1}</value></data>
+  <data name="Alerts_PackageNoFix" xml:space="preserve"><value>{0}, sin corrección todavía</value></data>
+  <data name="Alerts_OnlyHere" xml:space="preserve"><value>solo en la aplicación</value></data>
+  <data name="Channel_Desktop" xml:space="preserve"><value>escritorio</value></data>
+  <data name="Channel_Telegram" xml:space="preserve"><value>Telegram</value></data>
+  <data name="Channel_Mail" xml:space="preserve"><value>correo</value></data>
+  <data name="Alerts_Pending" xml:space="preserve"><value>{0} (pendiente)</value></data>
+  <data name="Alerts_Failed" xml:space="preserve"><value>{0} (falló: {1})</value></data>
+  <data name="Delivery_Network" xml:space="preserve"><value>sin conexión</value></data>
+  <data name="Delivery_Credentials" xml:space="preserve"><value>clave no aceptada</value></data>
+  <data name="Delivery_Rejected" xml:space="preserve"><value>mensaje rechazado</value></data>
+  <data name="Delivery_RateLimited" xml:space="preserve"><value>el servicio limita los envíos</value></data>
+  <data name="Delivery_NotConfigured" xml:space="preserve"><value>falta configuración</value></data>
+  <data name="Delivery_Keyring" xml:space="preserve"><value>llavero cerrado o no disponible</value></data>
+  <data name="Delivery_Encryption" xml:space="preserve"><value>sin conexión cifrada</value></data>
+  <data name="Delivery_Unavailable" xml:space="preserve"><value>no disponible en este escritorio</value></data>
+  <data name="Settings_Subtitle" xml:space="preserve"><value>Las claves se guardan en el llavero del sistema</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Cambios guardados.</value></data>
+  <data name="Settings_SaveError" xml:space="preserve"><value>No se pudieron guardar los cambios.</value></data>
+  <data name="Settings_LoadError" xml:space="preserve"><value>No se pudieron leer los ajustes.</value></data>
+  <data name="Settings_Sync" xml:space="preserve"><value>Sincronización y avisos</value></data>
+  <data name="Settings_Frequency" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="Settings_Manual" xml:space="preserve"><value>Solo cuando yo lo pida</value></data>
+  <data name="Settings_EveryHour" xml:space="preserve"><value>Cada hora</value></data>
+  <data name="Settings_EveryHours" xml:space="preserve"><value>Cada {0} horas</value></data>
+  <data name="Settings_Daily" xml:space="preserve"><value>Una vez al día</value></data>
+  <data name="Settings_Background" xml:space="preserve"><value>Seguir avisando con la ventana cerrada</value></data>
+  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registra un servicio de tu usuario en systemd, sin root. La primera descarga siempre se inicia a mano desde el Panel.</value></data>
+  <data name="Settings_NoSystemd" xml:space="preserve"><value>No se pudo activar el servicio: systemd no está disponible para tu usuario. El resto de los cambios se guardó.</value></data>
+  <data name="Settings_Level" xml:space="preserve"><value>Avisar cuando un CVE sea</value></data>
+  <data name="Settings_LevelKev" xml:space="preserve"><value>Solo KEV (explotado activamente)</value></data>
+  <data name="Settings_LevelCritical" xml:space="preserve"><value>KEV o crítico</value></data>
+  <data name="Settings_LevelHigh" xml:space="preserve"><value>KEV, crítico o alto</value></data>
+  <data name="Settings_Desktop" xml:space="preserve"><value>Mostrar avisos en el escritorio</value></data>
+  <data name="Settings_Look" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Como el sistema</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Claro</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Settings_Spanish" xml:space="preserve"><value>Español</value></data>
+  <data name="Settings_Enable" xml:space="preserve"><value>Activar</value></data>
+  <data name="Settings_Details" xml:space="preserve"><value>Incluir equipos, paquetes y versiones</value></data>
+  <data name="Settings_TelegramNote" xml:space="preserve"><value>Los avisos pasan por los servidores de Telegram. Sin marcar la casilla de abajo, solo se envían el CVE y su gravedad.</value></data>
+  <data name="Settings_MailNote" xml:space="preserve"><value>Los avisos pasan por tu servidor de correo. Sin marcar la casilla de abajo, solo se envían el CVE y su gravedad.</value></data>
+  <data name="Settings_Chat" xml:space="preserve"><value>ID del chat</value></data>
+  <data name="Settings_ChatHelp" xml:space="preserve"><value>Crea un bot con @BotFather en Telegram, pega aquí su token, escríbele un mensaje y pulsa «Buscar mi chat».</value></data>
+  <data name="Settings_Token" xml:space="preserve"><value>Token del bot</value></data>
+  <data name="Settings_Test" xml:space="preserve"><value>Enviar prueba</value></data>
+  <data name="Settings_Testing" xml:space="preserve"><value>Enviando la prueba…</value></data>
+  <data name="Settings_TestOk" xml:space="preserve"><value>Prueba enviada. Comprueba que ha llegado.</value></data>
+  <data name="Settings_TestFailed" xml:space="preserve"><value>La prueba no se envió: {0}.</value></data>
+  <data name="Settings_Mail" xml:space="preserve"><value>Correo</value></data>
+  <data name="Settings_Host" xml:space="preserve"><value>Servidor SMTP</value></data>
+  <data name="Settings_Port" xml:space="preserve"><value>Puerto</value></data>
+  <data name="Settings_User" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Settings_Password" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="Settings_From" xml:space="preserve"><value>Remitente (si es distinto del usuario)</value></data>
+  <data name="Settings_To" xml:space="preserve"><value>Enviar a</value></data>
+  <data name="Settings_MailTls" xml:space="preserve"><value>La conexión siempre va cifrada: puerto 587 (STARTTLS) o 465 (TLS).</value></data>
+  <data name="Settings_SecretSaved" xml:space="preserve"><value>Guardada en el llavero. Escribe otra para cambiarla.</value></data>
+  <data name="Settings_SecretNone" xml:space="preserve"><value>Sin guardar</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>Quitar del llavero</value></data>
+  <data name="Settings_Keyring" xml:space="preserve"><value>El llavero del sistema está cerrado o no hay ninguno instalado. La clave no se guardó en ningún otro sitio.</value></data>
+  <data name="Settings_BadToken" xml:space="preserve"><value>El token del bot no tiene el formato de Telegram.</value></data>
+  <data name="Settings_BadChat" xml:space="preserve"><value>El ID del chat debe ser un número o un nombre que empiece por @.</value></data>
+  <data name="Settings_NeedsToken" xml:space="preserve"><value>Para activar Telegram falta el token del bot.</value></data>
+  <data name="Settings_BadMail" xml:space="preserve"><value>Revisa el correo: faltan el servidor, el puerto o una dirección válida.</value></data>
+  <data name="Settings_NeedsPassword" xml:space="preserve"><value>Para activar el correo falta la contraseña.</value></data>
+  <data name="Settings_BadKey" xml:space="preserve"><value>La clave de NVD no es válida.</value></data>
+  <data name="Settings_Sources" xml:space="preserve"><value>Fuentes y claves API</value></data>
+  <data name="Settings_NvdUse" xml:space="preserve"><value>Complemento opcional, solo en el detalle de un CVE</value></data>
+  <data name="Settings_NvdKey" xml:space="preserve"><value>Clave de NVD (opcional, aumenta el límite de consultas)</value></data>
+  <data name="Settings_Github" xml:space="preserve"><value>Paquetes y librerías, a través de OSV.dev</value></data>
+  <data name="Settings_Distros" xml:space="preserve"><value>Distribuciones</value></data>
+  <data name="Settings_DistrosUse" xml:space="preserve"><value>Ubuntu, Debian y Red Hat</value></data>
+  <data name="Settings_Assistant" xml:space="preserve"><value>Asistente de IA</value></data>
+  <data name="Settings_AssistantUse" xml:space="preserve"><value>Todavía no disponible</value></data>
+  <data name="Settings_NoKey" xml:space="preserve"><value>No necesita</value></data>
+  <data name="Column_Use" xml:space="preserve"><value>Uso</value></data>
+  <data name="Column_Key" xml:space="preserve"><value>Clave</value></data>
+  <data name="Settings_Optional" xml:space="preserve"><value>Opcional</value></data>
+  <data name="Settings_FindChat" xml:space="preserve"><value>Buscar mi chat</value></data>
+  <data name="Settings_ChatFound" xml:space="preserve"><value>Chat encontrado. Guarda los cambios para usarlo.</value></data>
+  <data name="Settings_ChatNone" xml:space="preserve"><value>No hay mensajes recientes. Escribe algo a tu bot en Telegram y prueba de nuevo.</value></data>
+  <data name="Settings_ChatFailed" xml:space="preserve"><value>No se pudo buscar el chat: {0}.</value></data>
 </root>

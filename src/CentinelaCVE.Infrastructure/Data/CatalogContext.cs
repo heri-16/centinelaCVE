@@ -136,6 +136,22 @@ public sealed class AdvisoryRange
     public string? Pocket { get; set; }
 }
 
+/// <summary>What NVD says about a CVE, stored when the user asks for it.</summary>
+public sealed class NvdRecord
+{
+    public long CveKey { get; set; }
+    public string Status { get; set; } = "";
+    public double? Score { get; set; }
+    public string? Vector { get; set; }
+    public string? CvssVersion { get; set; }
+    public string? CvssSource { get; set; }
+    /// <summary>One per line.</summary>
+    public string Weaknesses { get; set; } = "";
+    public string Cpes { get; set; } = "";
+    public DateTime? UpdatedAt { get; set; }
+    public DateTime FetchedAt { get; set; }
+}
+
 public enum SyncErrorKind { None = 0, Network, RateLimited, InvalidData, DiskSpace, Unexpected }
 
 public sealed class SourceState
@@ -165,6 +181,7 @@ public sealed class CatalogContext(DbContextOptions<CatalogContext> options) : D
     public DbSet<Advisory> Advisories => Set<Advisory>();
     public DbSet<AdvisoryCve> AdvisoryCves => Set<AdvisoryCve>();
     public DbSet<AdvisoryRange> AdvisoryRanges => Set<AdvisoryRange>();
+    public DbSet<NvdRecord> NvdRecords => Set<NvdRecord>();
     public DbSet<SourceState> Sources => Set<SourceState>();
 
     // KEV, EPSS and Exploit-DB may name a CVE before the CVE List does, so there are no foreign keys to Cve.
@@ -192,6 +209,7 @@ public sealed class CatalogContext(DbContextOptions<CatalogContext> options) : D
         b.Entity<Advisory>(e => { e.ToTable("Advisory"); e.HasIndex(x => new { x.Database, x.Name }).IsUnique(); });
         b.Entity<AdvisoryCve>(e => { e.ToTable("AdvisoryCve"); e.HasKey(x => new { x.AdvisoryId, x.CveKey }); e.HasIndex(x => x.CveKey); });
         b.Entity<AdvisoryRange>(e => { e.ToTable("AdvisoryRange"); e.HasIndex(x => x.AdvisoryId); e.HasIndex(x => new { x.Ecosystem, x.Package }); });
+        b.Entity<NvdRecord>(e => { e.ToTable("NvdRecord"); e.HasKey(x => x.CveKey); e.Property(x => x.CveKey).ValueGeneratedNever(); });
         b.Entity<SourceState>(e => { e.ToTable("SourceState"); e.HasKey(x => x.Source); });
     }
 }

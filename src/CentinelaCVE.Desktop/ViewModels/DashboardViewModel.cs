@@ -2,6 +2,7 @@ using System.Globalization;
 using CentinelaCVE.Core;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;
 using CentinelaCVE.Infrastructure.Sources;
@@ -106,14 +107,8 @@ public sealed partial class DashboardViewModel(AppServices services, Action<CveI
         var progress = new Progress<SyncProgress>(Report);
         try
         {
-            var outcome = await Task.Run(async () => await services.Sync.RunAsync(await services.Platforms.CreateAsync(cts.Token), progress, cts.Token));
-            if (outcome != SyncOutcome.AlreadyRunning)
-            {
-                Status = L.Get("Inventory_Evaluating");
-                IsIndeterminate = true;
-                await Task.Run(() => services.Inventory.EvaluateAsync(ct: cts.Token));
-            }
-
+            var evaluating = new Progress<string>(text => { if (IsSyncing) (Status, IsIndeterminate) = (text, true); });
+            var outcome = await Task.Run(() => services.Cycle.RunAsync(progress, () => ((IProgress<string>)evaluating).Report(L.Get("Inventory_Evaluating")), cts.Token));
             IsSyncing = false;
             Status = L.Get(outcome switch
             {

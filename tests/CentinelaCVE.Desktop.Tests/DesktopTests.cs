@@ -12,7 +12,11 @@ using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Desktop.ViewModels;
 using CentinelaCVE.Desktop.Views;
+using CentinelaCVE.Infrastructure;
+using CentinelaCVE.Infrastructure.Agent;
 using CentinelaCVE.Infrastructure.Data;
+using CentinelaCVE.Infrastructure.Secrets;
+using CentinelaCVE.Infrastructure.Settings;
 using CentinelaCVE.Infrastructure.Inventory;
 using CentinelaCVE.Infrastructure.Sources;
 using CentinelaCVE.Infrastructure.Tests;
@@ -29,6 +33,9 @@ public static class TestAppBuilder
 public sealed class DesktopTests : IDisposable
 {
     private readonly TestEnvironment _env = new();
+    private readonly FakeSecrets _secrets = new();
+    private readonly FakeChannel _desktop = new(AlertChannel.Desktop), _telegram = new(AlertChannel.Telegram), _mail = new(AlertChannel.Mail);
+    private int _systemctl;
 
     public DesktopTests() => CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("es-ES");
 
@@ -38,7 +45,8 @@ public sealed class DesktopTests : IDisposable
 
     private async Task<(MainViewModel Main, MainWindow Window)> StartAsync(bool withData)
     {
-        var services = new AppServices(_env.Paths, new HttpClient(_env.Server), new LocalScanner(Path.Combine(_env.Paths.Root, "root"), _ => Task.FromResult<string?>(null)));
+        var services = new AppServices(_env.Paths, new HttpClient(_env.Server), new LocalScanner(Path.Combine(_env.Paths.Root, "root"), _ => Task.FromResult<string?>(null)),
+            _secrets, [_desktop, _telegram, _mail], new AgentInstaller(Path.Combine(_env.Paths.Root, "units"), "agente", (_, _) => Task.FromResult(_systemctl)));
         await services.Database.InitializeAsync(Ct);
         if (withData)
         {
@@ -289,6 +297,117 @@ public sealed class DesktopTests : IDisposable
         window.Close();
     }
 
+    [AvaloniaFact]
+    public async Task ShowsAlertsAndMarksThemRead()
+    {
+        var (main, window) = await StartAsync(true);
+        main.Selected = main.Items[4];
+        await main.Alerts.LoadAsync();
+        window.UpdateLayout();
+        Assert.Contains(L.Get("Alerts_Empty"), Texts(window));
+
+        await using (var db = _env.Database.OpenUser())
+        {
+            db.Alerts.Add(new Alert { Name = "CVE-2024-6387", CveKey = new CveId(2024, 6387).Key, AssetName = "srv", Package = "openssh", Severity = Severity.High, IsKev = true, CreatedAt = DateTime.UtcNow,
+                Deliveries = { new AlertDelivery { Channel = AlertChannel.Desktop, DeliveredAt = DateTime.UtcNow }, new AlertDelivery { Channel = AlertChannel.Mail, Attempts = 1, LastError = DeliveryErrorKind.Credentials, NextAttemptAt = DateTime.UtcNow.AddHours(1) } } });
+            db.Alerts.Add(new Alert { Kind = AlertKind.Source, Name = "osv:Red Hat", DataDate = new DateTime(2026, 12, 29), CreatedAt = DateTime.UtcNow.AddDays(-1) });
+            await db.SaveChangesAsync(Ct);
+        }
+
+        await main.TickAsync();
+        window.UpdateLayout();
+        Assert.Equal("Alertas (2)", main.Items[4].Title);
+        var texts = Texts(window);
+        Assert.Contains("CVE-2024-6387 afecta a srv", texts);
+        Assert.Contains("Red Hat no se actualiza. Se usan los datos del 29/12/2026.", texts);
+        Assert.Contains(texts, t => t.EndsWith("escritorio, correo (falló: clave no aceptada)"));
+
+        await main.Alerts.Rows[0].OpenCommand.ExecuteAsync(null);
+        Assert.IsType<DetailViewModel>(main.Page);
+        Assert.Equal("Alertas (1)", main.Items[4].Title);
+        main.ReturnToSection();
+        main.Alerts.FilterIndex = 1;
+        await main.Alerts.MarkAllCommand.ExecuteAsync(null);
+        Assert.Empty(main.Alerts.Rows);
+        Assert.Equal("Alertas", main.Items[4].Title);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task SavesSettingsAndKeepsKeysOnlyInTheKeyring()
+    {
+        const string token = "123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef";
+        var (main, window) = await StartAsync(true);
+        main.Selected = main.Items[5];
+        var s = main.Settings;
+        await s.LoadAsync();
+        window.UpdateLayout();
+        Assert.Contains("Cada 6 horas", Texts(window));
+        Assert.False(s.TelegramEnabled || s.MailEnabled || s.Background || s.TelegramDetails || s.MailDetails);
+
+        s.TelegramEnabled = true;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_NeedsToken"), s.Status);
+        s.Token.Text = token;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_BadChat"), s.Status);
+        _env.Server.Serve($"https://api.telegram.org/bot{token}/getUpdates", """{"ok":true,"result":[{"message":{"chat":{"id":42}}}]}""");
+        await s.FindChatCommand.ExecuteAsync(null);
+        Assert.Equal("42", s.Chat);
+        _secrets.Locked = true;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_Keyring"), s.Status);
+        _secrets.Locked = false;
+        s.Background = true;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_Saved"), s.Status);
+        Assert.True(File.Exists(Path.Combine(_env.Paths.Root, "units", "centinelacve-agent.timer")));
+        Assert.Equal(token, _secrets.Values[SecretNames.TelegramToken]);
+        await using (var db = _env.Database.OpenUser())
+            Assert.DoesNotContain(db.Settings.ToList(), x => x.Value.Contains(token));
+
+        await s.TestTelegramCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_TestOk"), s.Status);
+        Assert.Single(_telegram.Sent);
+        await s.TestMailCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_BadMail"), s.Status);
+        (s.Host, s.User, s.To, s.Password.Text) = ("smtp.example.org", "a@example.org", "b@example.org", "x");
+        _mail.Failure = new(DeliveryErrorKind.Credentials);
+        await s.TestMailCommand.ExecuteAsync(null);
+        Assert.Equal("La prueba no se envió: clave no aceptada.", s.Status);
+
+        s.Background = false;
+        await s.SaveCommand.ExecuteAsync(null);
+        _systemctl = 1;
+        s.Background = true;
+        await s.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Settings_NoSystemd"), s.Status);
+        Assert.False(s.Background);
+
+        await s.Token.RemoveCommand.ExecuteAsync(null);
+        Assert.False(_secrets.Values.ContainsKey(SecretNames.TelegramToken));
+        await s.LoadAsync();
+        Assert.Equal(("42", true, false), (s.Chat, s.Password.IsSaved, s.Token.IsSaved));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task NvdIsAskedOnlyOnRequest()
+    {
+        var (main, window) = await StartAsync(true);
+        await main.OpenCveAsync(new CveId(2024, 6387));
+        var detail = Assert.IsType<DetailViewModel>(main.Page);
+        Assert.Empty(_env.Server.Requests);
+        await detail.FetchNvdCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Nvd_Network"), detail.NvdStatus);
+        _env.Server.Serve("https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-6387", TestEnvironment.Fixture("nvd-CVE-2024-6387.json"));
+        await detail.FetchNvdCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        Assert.Null(detail.NvdStatus);
+        Assert.Contains("Analyzed", detail.Nvd.Select(r => r.Value));
+        window.Close();
+    }
+
     [Fact]
     public void PublisherDatesDoNotShiftWithTheTimeZone() =>
         Assert.Equal("21/12/2026", Display.Date(new DateTime(2026, 12, 21, 0, 0, 0, DateTimeKind.Utc)));
@@ -318,8 +437,8 @@ public sealed class DesktopTests : IDisposable
         var known = XDocument.Load(Path.Combine(desktop, "Localization", "Strings.resx")).Descendants("data").Select(d => d.Attribute("name")!.Value).ToHashSet();
         var used = Directory.EnumerateFiles(desktop, "*.*", SearchOption.AllDirectories)
             .Where(f => (f.EndsWith(".cs") || f.EndsWith(".axaml")) && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
-            .SelectMany(f => Regex.Matches(File.ReadAllText(f), """\{l:T (\w+)\}|L\.(?:Get|Format)\("(\w+[^_"])"(?! \+)"""))
-            .Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value)
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), """\{l:T (\w+)\}|"((?:Settings|Nvd|Alerts|Nav)_\w+)"|L\.(?:Get|Format)\("(\w+[^_"])"(?! \+)"""))
+            .Select(m => m.Groups.Values.Skip(1).First(g => g.Success).Value)
             .Concat(Enum.GetNames<Severity>().Select(s => "Severity_" + s))
             .Concat(Enum.GetNames<AffectedStatus>().Select(s => "Status_" + s))
             .Concat(Enum.GetValues<SyncErrorKind>().Where(e => e != SyncErrorKind.None).Select(e => "Error_" + e))
@@ -328,6 +447,8 @@ public sealed class DesktopTests : IDisposable
             .Concat(Enum.GetNames<StatementKind>().Select(s => "Statement_" + s))
             .Concat(Enum.GetNames<ComponentState>().Select(c => "ComponentState_" + c))
             .Concat(Enum.GetNames<AssetOrigin>().Select(o => "Origin_" + o))
+            .Concat(Enum.GetNames<AlertChannel>().Select(c => "Channel_" + c))
+            .Concat(Enum.GetValues<DeliveryErrorKind>().Where(e => e != DeliveryErrorKind.None).Select(e => "Delivery_" + e))
             .Concat(Enum.GetNames<Reason>().Select(r => "Reason_" + r));
         Assert.Equal([], used.Distinct().Except(known));
     }

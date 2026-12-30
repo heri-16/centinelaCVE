@@ -14,10 +14,8 @@ public sealed class SyncService(Database database, AppPaths paths, TimeProvider 
     public async Task<SyncOutcome> RunAsync(IEnumerable<ISource> sources, IProgress<SyncProgress>? progress, CancellationToken ct)
     {
         // Also held by the background agent, so both never write at once. The system frees it if a process dies.
-        FileStream guard;
-        try { guard = new FileStream(paths.SyncLock, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
-        catch (IOException) { return SyncOutcome.AlreadyRunning; }
-
+        var guard = FileLock.TryTake(paths.SyncLock);
+        if (guard is null) return SyncOutcome.AlreadyRunning;
         await using (guard)
         {
             var failed = false;

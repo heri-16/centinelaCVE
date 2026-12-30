@@ -2,6 +2,9 @@ using CentinelaCVE.Core;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
+using CentinelaCVE.Infrastructure.Checks;
+using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Queries;
 using CentinelaCVE.Infrastructure.Sources;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -13,7 +16,7 @@ public sealed record RangeRow(string Product, string Versions, string State, Bad
 public sealed record MetricRow(string Name, string Value, string Source);
 public sealed record LinkRow(string Text, string? Note, string Url);
 
-public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Action back) : ObservableObject
+public sealed partial class DetailViewModel(CatalogQueries queries, NvdLookup nvd, CveId id, Action back) : ObservableObject
 {
     private const int FirstRows = 60;
     private IReadOnlyList<RangeRow> _allRanges = [];
@@ -39,6 +42,12 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
     [ObservableProperty] private IReadOnlyList<LinkRow> _exploits = [];
     [ObservableProperty] private IReadOnlyList<LinkRow> _references = [];
 
+    [ObservableProperty] private IReadOnlyList<MetricRow> _nvd = [];
+    [ObservableProperty] private string? _nvdStatus;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(FetchNvdCommand))]
+    private bool _isFetching;
+
     public string Id { get; } = id.ToString();
     public string RecordUrl => "https://www.cve.org/CVERecord?id=" + Id;
 
@@ -50,6 +59,50 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
     {
         Ranges = _allRanges;
         ShowAllText = null;
+    }
+
+    private bool CanFetch() => !IsFetching;
+
+    [RelayCommand(CanExecute = nameof(CanFetch))]
+    private async Task FetchNvdAsync()
+    {
+        IsFetching = true;
+        NvdStatus = L.Get("Nvd_Loading");
+        try
+        {
+            await Task.Run(() => nvd.FetchAsync(id));
+            NvdStatus = null;
+            if (await Task.Run(() => queries.GetDetailAsync(id)) is { Nvd: { } record }) Nvd = Rows(record);
+        }
+        catch (Exception e)
+        {
+            NvdStatus = L.Get(e switch
+            {
+                RateLimitedException => "Nvd_Limited",
+                InvalidKeyException => "Nvd_BadKey",
+                KeyNotFoundException => "Nvd_Missing",
+                HttpRequestException or TaskCanceledException => "Nvd_Network",
+                _ => "Nvd_Error",
+            });
+        }
+        finally
+        {
+            IsFetching = false;
+        }
+    }
+
+    /// <summary>What NVD lacks is said as such, never left out.</summary>
+    private static IReadOnlyList<MetricRow> Rows(NvdRecord n)
+    {
+        var none = L.Get("Nvd_NotPublished");
+        var date = $"NVD, {Display.Date(n.UpdatedAt)}";
+        return
+        [
+            new(L.Get("Nvd_Status"), n.Status.Length > 0 ? n.Status : none, date),
+            new("CVSS", n.Score is null ? none : $"{Display.Score(n.Score)} · {n.Vector}".TrimEnd(' ', '·'), n.CvssSource ?? date),
+            new("CWE", n.Weaknesses.Length > 0 ? n.Weaknesses.Replace("\n", ", ") : none, date),
+            new("CPE", n.Cpes.Length > 0 ? n.Cpes : none, date),
+        ];
     }
 
     public async Task LoadAsync()
@@ -106,6 +159,7 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
         metrics.Add(new("KEV", Kev(), Source(SourceIds.Kev)));
         Metrics = metrics;
 
+        if (d.Nvd is not null) Nvd = Rows(d.Nvd);
         Exploits = [.. d.Exploits.Select(x => new LinkRow(x.Title, $"Exploit-DB · {Display.Date(x.PublishedAt)}", $"https://www.exploit-db.com/exploits/{x.ExploitDbId}"))];
         References = [.. d.References.Select(r => new LinkRow(r.Url, r.IsExploit ? $"{r.Source} · {L.Get("Detail_ExploitBadge")}" : r.Source, r.Url))];
         IsLoaded = true;

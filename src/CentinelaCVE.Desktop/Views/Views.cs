@@ -66,6 +66,16 @@ public partial class AssetView : UserControl
     public AssetView() => AvaloniaXamlLoader.Load(this);
 }
 
+public partial class AlertsView : UserControl
+{
+    public AlertsView() => AvaloniaXamlLoader.Load(this);
+}
+
+public partial class SettingsView : UserControl
+{
+    public SettingsView() => AvaloniaXamlLoader.Load(this);
+}
+
 public partial class DetailView : UserControl
 {
     public DetailView()

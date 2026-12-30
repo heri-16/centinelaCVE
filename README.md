@@ -3,7 +3,7 @@
 Aplicación de escritorio, defensiva y de código abierto, para consultar vulnerabilidades (CVE) en tu propio equipo.
 Funciona sin internet con una base local, no usa telemetría y no necesita root.
 
-**Estado:** en desarrollo. Fase 3 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?» e Inventario.
+**Estado:** en desarrollo. Fase 4 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?», Inventario, Alertas y Ajustes.
 
 ## ¿Soy vulnerable?
 
@@ -38,6 +38,20 @@ Taller Norte;srv-app-01;Maven;org.apache.logging.log4j:log4j-core;2.17.1
 
 Un paquete «sin avisos publicados» no aparece en los datos de su distribución. No demuestra que sea seguro.
 
+## Alertas
+
+Cada sincronización vuelve a leer los paquetes de este equipo, si ya lo escaneaste, y avisa de cada fallo nuevo una sola vez. Avisa de nuevo si pasa a estar explotado activamente (KEV).
+La primera revisión completa de un equipo no genera alertas: es el punto de partida.
+
+En Ajustes se elige:
+
+- **Frecuencia** y gravedad mínima. La primera descarga siempre se inicia a mano.
+- **Seguir avisando con la ventana cerrada**: registra un temporizador de systemd de tu usuario, sin root. Se retira al desmarcarlo.
+- **Telegram y correo**: desactivados por defecto. Solo envían el CVE y su gravedad, salvo que permitas incluir equipos, paquetes y versiones. El correo exige conexión cifrada.
+- **Clave de NVD**: opcional. NVD se consulta solo al pulsar su botón en el detalle de un CVE y no cambia ningún veredicto.
+
+El token, la contraseña y la clave se guardan en el llavero del sistema (Secret Service). Si no hay llavero, no se guardan.
+
 ## Desarrollo
 
 Requiere el SDK de .NET 10.
@@ -62,6 +76,7 @@ Los datos se guardan en `~/.local/share/CentinelaCVE`.
 | [Debian Security Tracker](https://security-tracker.debian.org/) | Datos públicos del proyecto Debian |
 | [Red Hat Security Data](https://access.redhat.com/security/data) | CC BY 4.0, Red Hat |
 | [OSV.dev](https://osv.dev/) y [GitHub Advisories](https://github.com/advisories) | CC BY 4.0. Cada base incluida en OSV conserva su licencia |
+| [NVD](https://nvd.nist.gov/) | Dominio público. This product uses the NVD API but is not endorsed or certified by the NVD |
 
 La aplicación obtiene los datos de su origen y no los redistribuye.
 

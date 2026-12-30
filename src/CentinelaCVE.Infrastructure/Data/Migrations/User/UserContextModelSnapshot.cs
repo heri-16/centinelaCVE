@@ -17,6 +17,89 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.User
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Alert", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("AssetId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AssetName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("CveKey")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("DataDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FixedVersion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsKev")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Package")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.ToTable("Alert", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.AlertDelivery", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("AlertId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Channel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("DeliveredAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LastError")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("NextAttemptAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlertId");
+
+                    b.HasIndex("Channel", "DeliveredAt");
+
+                    b.ToTable("AlertDelivery", (string)null);
+                });
+
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Asset", b =>
                 {
                     b.Property<long>("Id")
@@ -28,6 +111,9 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.User
 
                     b.Property<DateTime?>("EvaluatedAt")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("HasBaseline")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -177,6 +263,25 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.User
                     b.ToTable("Finding", (string)null);
                 });
 
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.KnownFinding", b =>
+                {
+                    b.Property<long>("AssetId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Package")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("AssetId", "Package", "Name");
+
+                    b.ToTable("KnownFinding", (string)null);
+                });
+
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Setting", b =>
                 {
                     b.Property<string>("Key")
@@ -189,6 +294,17 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.User
                     b.HasKey("Key");
 
                     b.ToTable("Setting", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.AlertDelivery", b =>
+                {
+                    b.HasOne("CentinelaCVE.Infrastructure.Data.Alert", "Alert")
+                        .WithMany("Deliveries")
+                        .HasForeignKey("AlertId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Alert");
                 });
 
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Asset", b =>
@@ -217,6 +333,20 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.User
                         .HasForeignKey("AssetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.KnownFinding", b =>
+                {
+                    b.HasOne("CentinelaCVE.Infrastructure.Data.Asset", null)
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Alert", b =>
+                {
+                    b.Navigation("Deliveries");
                 });
 
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Asset", b =>

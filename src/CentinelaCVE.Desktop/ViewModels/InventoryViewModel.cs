@@ -3,6 +3,7 @@ using System.Xml;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -128,7 +129,7 @@ public sealed partial class InventoryViewModel(AppServices services, Action<long
         IsIndeterminate = false;
         Progress = 0;
         var progress = new Progress<double>(p => Progress = p * 100);
-        await Task.Run(() => services.Inventory.EvaluateAsync(id, progress, ct), ct);
+        await Task.Run(() => services.Inventory.EvaluateAsync(id, progress, ct: ct), ct);
         IsIndeterminate = true;
     }
 

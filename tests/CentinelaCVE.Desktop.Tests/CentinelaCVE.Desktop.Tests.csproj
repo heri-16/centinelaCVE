@@ -9,6 +9,7 @@
     <PackageReference Include="Avalonia.Headless.XUnit" />
     <Using Include="Xunit" />
     <Compile Include="../CentinelaCVE.Infrastructure.Tests/TestEnvironment.cs" Link="TestEnvironment.cs" />
+    <Compile Include="../CentinelaCVE.Infrastructure.Tests/Fakes.cs" Link="Fakes.cs" />
     <Content Include="../CentinelaCVE.Infrastructure.Tests/Fixtures/**" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

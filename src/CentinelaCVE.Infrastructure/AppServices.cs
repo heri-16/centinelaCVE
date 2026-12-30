@@ -1,31 +1,41 @@
 using CentinelaCVE.Core.Verdicts;
-using CentinelaCVE.Infrastructure;
+using CentinelaCVE.Infrastructure.Agent;
+using CentinelaCVE.Infrastructure.Alerts;
 using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;
 using CentinelaCVE.Infrastructure.Queries;
+using CentinelaCVE.Infrastructure.Secrets;
 using CentinelaCVE.Infrastructure.Settings;
 using CentinelaCVE.Infrastructure.Sources;
 using CentinelaCVE.Infrastructure.Sync;
 
-namespace CentinelaCVE.Desktop;
+namespace CentinelaCVE.Infrastructure;
 
-/// <summary>Builds the object graph once at startup.</summary>
+/// <summary>Builds the object graph once at startup, for the window and for the agent.</summary>
 public sealed class AppServices
 {
-    public AppServices(AppPaths paths, HttpClient? client = null, LocalScanner? scanner = null)
+    public AppServices(AppPaths paths, HttpClient? client = null, LocalScanner? scanner = null,
+        ISecretStore? secrets = null, IReadOnlyList<IAlertChannel>? channels = null, AgentInstaller? agent = null, bool canPrompt = true)
     {
         Paths = paths;
         Database = new Database(paths);
         Queries = new CatalogQueries(Database);
         Settings = new SettingsStore(Database);
-        var http = new HttpFetcher(client ?? HttpFetcher.CreateClient());
+        var http = new HttpFetcher(client ??= HttpFetcher.CreateClient());
         Platforms = new PlatformSources(http, paths, Settings, TimeProvider.System);
         Checker = new VulnerabilityChecker(Database);
         Online = new OnlineLookup(http, Database, TimeProvider.System);
-        Inventory = new InventoryStore(Database, Checker, Platforms, TimeProvider.System);
+        Inventory = new InventoryStore(Database, Checker, Platforms, Settings, TimeProvider.System);
         Scanner = scanner ?? new LocalScanner();
         Sync = new SyncService(Database, paths, TimeProvider.System);
+        Secrets = secrets ?? new SecretServiceStore(canPrompt);
+        Nvd = new NvdLookup(http, Database, Secrets, TimeProvider.System);
+        Alerts = new AlertStore(Database, TimeProvider.System);
+        Telegram = new TelegramChannel(client, Secrets);
+        Delivery = new DeliveryService(Database, Settings, channels ?? [new DesktopChannel(), Telegram, new MailChannel(Secrets)], TimeProvider.System);
+        Cycle = new UpdateCycle(Database, Sync, Platforms, Scanner, Inventory, Delivery, Settings, TimeProvider.System);
+        Agent = agent ?? new AgentInstaller();
     }
 
     /// <summary>Downloads the data of some platforms, keeps them in later syncs and applies them to the inventory.</summary>
@@ -33,7 +43,7 @@ public sealed class AppServices
     {
         foreach (var p in platforms) await Platforms.EnableAsync(p, ct);
         var outcome = await Sync.RunAsync(Platforms.CreateFor(platforms), progress, ct);
-        if (outcome != SyncOutcome.AlreadyRunning) await Inventory.EvaluateAsync(ct: ct);
+        if (outcome != SyncOutcome.AlreadyRunning) await Inventory.EvaluateAsync(announce: true, ct: ct);
         return outcome;
     }
 
@@ -47,4 +57,11 @@ public sealed class AppServices
     public InventoryStore Inventory { get; }
     public LocalScanner Scanner { get; }
     public SyncService Sync { get; }
+    public ISecretStore Secrets { get; }
+    public NvdLookup Nvd { get; }
+    public AlertStore Alerts { get; }
+    public TelegramChannel Telegram { get; }
+    public DeliveryService Delivery { get; }
+    public UpdateCycle Cycle { get; }
+    public AgentInstaller Agent { get; }
 }

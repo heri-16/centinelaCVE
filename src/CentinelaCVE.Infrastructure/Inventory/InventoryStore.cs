@@ -2,6 +2,8 @@ using CentinelaCVE.Core;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Data;
+using CentinelaCVE.Infrastructure.Alerts;
+using CentinelaCVE.Infrastructure.Settings;
 using CentinelaCVE.Infrastructure.Sources;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,21 +19,10 @@ public sealed record PriorityItem(InventoryFinding Finding, string AssetName, in
 public sealed record InventorySummary(int Assets, int AffectedAssets, int CriticalCves, int KevCves, int Review, IReadOnlyList<PriorityItem> First);
 
 /// <summary>The user's companies, computers and packages, with the verdicts of the last evaluation. Never leaves user.db.</summary>
-public sealed class InventoryStore(Database database, VulnerabilityChecker checker, PlatformSources platforms, TimeProvider clock)
+public sealed class InventoryStore(Database database, VulnerabilityChecker checker, PlatformSources platforms, SettingsStore settings, TimeProvider clock)
 {
-    // Writes to the inventory take turns: an evaluation must not find its packages replaced halfway.
-    private readonly SemaphoreSlim _writing = new(1, 1);
-
-    private async Task<IDisposable> LockAsync(CancellationToken ct)
-    {
-        await _writing.WaitAsync(ct);
-        return new Release(_writing);
-    }
-
-    private sealed class Release(SemaphoreSlim semaphore) : IDisposable
-    {
-        public void Dispose() => semaphore.Release();
-    }
+    /// <summary>Writes take turns, also with the other process: an evaluation must not find its packages replaced halfway.</summary>
+    private Task<FileStream> LockAsync(CancellationToken ct) => FileLock.WaitAsync(database.Paths.InventoryLock, ct);
 
     /// <summary>
     /// Insufficient data that someone should look at. A package nobody has published advisories about is counted apart:
@@ -85,7 +76,7 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
     /// <summary>Creates the computer or, if it already exists in that company, replaces its packages.</summary>
     public async Task<long> SaveAsync(ImportedAsset data, AssetOrigin origin, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using var db = database.OpenUser();
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         Company? company = null;
@@ -125,7 +116,7 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
 
     public async Task AddComponentAsync(long assetId, PackageInfo package, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using (var db = database.OpenUser())
         {
             db.Components.Add(New(assetId, package));
@@ -137,14 +128,14 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
 
     public async Task RemoveComponentAsync(long id, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using var db = database.OpenUser();
         await db.Components.Where(c => c.Id == id).ExecuteDeleteAsync(ct);
     }
 
     public async Task RenameAssetAsync(long id, string name, string? company, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using var db = database.OpenUser();
         var asset = await db.Assets.FirstAsync(a => a.Id == id, ct);
         asset.Name = name;
@@ -161,17 +152,19 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
 
     public async Task DeleteAssetAsync(long id, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using var db = database.OpenUser();
         await db.Assets.Where(a => a.Id == id).ExecuteDeleteAsync(ct);
         await db.Companies.Where(c => !db.Assets.Any(a => a.CompanyId == c.Id)).ExecuteDeleteAsync(ct);
     }
 
     /// <summary>Applies the current catalog to one computer, or to all of them.</summary>
-    public async Task EvaluateAsync(long? assetId = null, IProgress<double>? progress = null, CancellationToken ct = default)
+    /// <param name="announce">Whether new flaws raise alerts. Not when the user is already looking at the result.</param>
+    public async Task EvaluateAsync(long? assetId = null, IProgress<double>? progress = null, bool announce = false, CancellationToken ct = default)
     {
-        using var turn = await LockAsync(ct);
+        await using var turn = await LockAsync(ct);
         await using var db = database.OpenUser();
+        var preferences = await Preferences.LoadAsync(settings, ct);
         var assets = await db.Assets.Where(a => assetId == null || a.Id == assetId).ToListAsync(ct);
         for (var i = 0; i < assets.Count; i++)
         {
@@ -204,8 +197,11 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
                 }
             }
 
-            db.Findings.AddRange(findings.Values.DistinctBy(f => (f.Package, f.Name, f.Version)));
+            var final = findings.Values.DistinctBy(f => (f.Package, f.Name, f.Version)).ToList();
+            db.Findings.AddRange(final);
             asset.EvaluatedAt = clock.GetUtcNow().UtcDateTime;
+            // In the same transaction: a flaw is never remembered as seen without its alert.
+            await AlertRules.ApplyAsync(db, asset, final, components.Count > 0 && components.All(c => c.Reason != Reason.PlatformDataMissing), preferences, announce, asset.EvaluatedAt.Value, ct);
             await db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
             foreach (var entry in db.ChangeTracker.Entries().Where(e => e.Entity is not Asset).ToList()) entry.State = EntityState.Detached;

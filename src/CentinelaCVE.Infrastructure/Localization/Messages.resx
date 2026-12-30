@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Alert_TitleOne" xml:space="preserve"><value>Nueva vulnerabilidad que atender</value></data>
+  <data name="Alert_TitleMany" xml:space="preserve"><value>{0} vulnerabilidades nuevas que atender</value></data>
+  <data name="Alert_TitleSource" xml:space="preserve"><value>Datos sin actualizar</value></data>
+  <data name="Alert_Source" xml:space="preserve"><value>{0} no se actualiza. Se usan los datos del {1}.</value></data>
+  <data name="Alert_More" xml:space="preserve"><value>Y {0} más. Abre CentinelaCVE para verlas.</value></data>
+  <data name="Alert_Kev" xml:space="preserve"><value>explotada activamente (KEV)</value></data>
+  <data name="Alert_Critical" xml:space="preserve"><value>crítica</value></data>
+  <data name="Alert_High" xml:space="preserve"><value>alta</value></data>
+  <data name="Alert_Where" xml:space="preserve"><value>{0} en {1}</value></data>
+  <data name="Alert_Fixed" xml:space="preserve"><value>corregida en {0}</value></data>
+  <data name="Alert_NoFix" xml:space="preserve"><value>sin corrección todavía</value></data>
+  <data name="Alert_MailFooter" xml:space="preserve"><value>Aviso enviado por CentinelaCVE desde tu equipo.</value></data>
+  <data name="Alert_TestTitle" xml:space="preserve"><value>Prueba de CentinelaCVE</value></data>
+  <data name="Alert_TestBody" xml:space="preserve"><value>Los avisos llegan correctamente.</value></data>
+</root>

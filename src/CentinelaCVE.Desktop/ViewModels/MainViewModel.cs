@@ -2,17 +2,21 @@ using Avalonia;
 using Avalonia.Styling;
 using CentinelaCVE.Core;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Checks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace CentinelaCVE.Desktop.ViewModels;
 
-public sealed record NavItem(string Title, ObservableObject Page);
+public sealed partial class NavItem(string title, ObservableObject page) : ObservableObject
+{
+    [ObservableProperty] private string _title = title;
+    public ObservableObject Page { get; } = page;
+}
 
 public sealed partial class MainViewModel : ObservableObject
 {
-    private const string ThemeKey = "theme";
     private readonly AppServices _services;
 
     [ObservableProperty] private ObservableObject? _page;
@@ -26,7 +30,10 @@ public sealed partial class MainViewModel : ObservableObject
         Search = new SearchViewModel(services.Queries, id => _ = OpenCveAsync(id));
         Check = new VulnerableViewModel(services, id => _ = OpenCveAsync(id));
         Inventory = new InventoryViewModel(services, OpenAsset);
-        Items = [new(L.Get("Nav_Dashboard"), Dashboard), new(L.Get("Nav_Search"), Search), new(L.Get("Nav_Check"), Check), new(L.Get("Nav_Inventory"), Inventory)];
+        Alerts = new AlertsViewModel(services, id => _ = OpenCveAsync(id), ShowUnread);
+        Settings = new SettingsViewModel(services);
+        Items = [new(L.Get("Nav_Dashboard"), Dashboard), new(L.Get("Nav_Search"), Search), new(L.Get("Nav_Check"), Check), new(L.Get("Nav_Inventory"), Inventory),
+            new(L.Get("Nav_Alerts"), Alerts), new(L.Get("Nav_Settings"), Settings)];
         Version = L.Format("Nav_Version", typeof(MainViewModel).Assembly.GetName().Version?.ToString(3));
         _selected = Items[0];
         _page = Dashboard;
@@ -36,6 +43,8 @@ public sealed partial class MainViewModel : ObservableObject
     public SearchViewModel Search { get; }
     public VulnerableViewModel Check { get; }
     public InventoryViewModel Inventory { get; }
+    public AlertsViewModel Alerts { get; }
+    public SettingsViewModel Settings { get; }
     public IReadOnlyList<NavItem> Items { get; }
     public string Version { get; }
 
@@ -44,8 +53,7 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             await Task.Run(() => _services.Database.InitializeAsync());
-            if (await Task.Run(() => _services.Settings.GetAsync(ThemeKey)) is { } theme)
-                SetTheme(theme == "dark" ? ThemeVariant.Dark : ThemeVariant.Light);
+            if (await Task.Run(() => _services.Settings.GetAsync(Theme.Key)) is { } theme) Theme.Apply(theme);
         }
         catch (Exception)
         {
@@ -54,7 +62,25 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         await Dashboard.LoadAsync();
+        await Alerts.CountAsync();
     }
+
+    /// <summary>Called every few minutes while the window is open: synchronizes if it is time and shows what the agent found.</summary>
+    public async Task TickAsync()
+    {
+        if (StartupError is not null) return;
+        try
+        {
+            if (Dashboard.SyncCommand.CanExecute(null) && await Task.Run(() => _services.Cycle.IsDueAsync())) await Dashboard.SyncCommand.ExecuteAsync(null);
+            else await Task.Run(() => _services.Delivery.SendPendingAsync());
+            if (Page == Alerts) await Alerts.LoadAsync();
+            else await Alerts.CountAsync();
+        }
+        catch (Exception) { /* The next turn tries again; failures of each source are shown on the dashboard. */ }
+    }
+
+    private void ShowUnread(int count) =>
+        Items.First(i => i.Page == Alerts).Title = count == 0 ? L.Get("Nav_Alerts") : L.Format("Nav_AlertsUnread", count);
 
     partial void OnSelectedChanged(NavItem? value)
     {
@@ -62,6 +88,8 @@ public sealed partial class MainViewModel : ObservableObject
         Page = value.Page;
         if (value.Page == Dashboard) _ = Dashboard.LoadAsync();
         if (value.Page == Inventory) _ = Inventory.LoadAsync();
+        if (value.Page == Alerts) _ = Alerts.LoadAsync();
+        if (value.Page == Settings) _ = Settings.LoadAsync();
         if (value.Page == Search) _ = Search.EnsureLoadedAsync();
     }
 
@@ -82,7 +110,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         // Back goes to where the user was, including the page of a computer.
         var from = Page;
-        var detail = new DetailViewModel(_services.Queries, id, () => Page = from);
+        var detail = new DetailViewModel(_services.Queries, _services.Nvd, id, () => Page = from);
         Page = detail;
         await detail.LoadAsync();
     }
@@ -99,13 +127,20 @@ public sealed partial class MainViewModel : ObservableObject
     private async Task ToggleThemeAsync()
     {
         var dark = Application.Current?.ActualThemeVariant != ThemeVariant.Dark;
-        SetTheme(dark ? ThemeVariant.Dark : ThemeVariant.Light);
-        try { await Task.Run(() => _services.Settings.SetAsync(ThemeKey, dark ? "dark" : "light")); }
+        var theme = dark ? Theme.Dark : Theme.Light;
+        Theme.Apply(theme);
+        if (Page == Settings) Settings.SelectTheme(theme);
+        try { await Task.Run(() => _services.Settings.SetAsync(Theme.Key, theme)); }
         catch (Exception) { /* The theme still applies to this session. */ }
     }
+}
 
-    private static void SetTheme(ThemeVariant theme)
+public static class Theme
+{
+    public const string Key = "theme", System = "system", Light = "light", Dark = "dark";
+
+    public static void Apply(string? theme)
     {
-        if (Application.Current is { } app) app.RequestedThemeVariant = theme;
+        if (Application.Current is { } app) app.RequestedThemeVariant = theme switch { Dark => ThemeVariant.Dark, Light => ThemeVariant.Light, _ => ThemeVariant.Default };
     }
 }

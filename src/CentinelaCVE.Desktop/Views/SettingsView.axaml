@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Classes="accent" Content="{l:T Settings_Save}" Command="{Binding SaveCommand}" VerticalAlignment="Top" />
+        <StackPanel>
+          <TextBlock Classes="h1" Text="{l:T Nav_Settings}" />
+          <TextBlock Classes="muted" Text="{l:T Settings_Subtitle}" />
+        </StackPanel>
+      </DockPanel>
+      <Border Classes="card" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+      </Border>
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+        <Border Classes="card" Grid.Column="0" Grid.Row="0">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{l:T Settings_Sync}" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Frequency}" Target="FrequencyInput" Padding="0" />
+              <ComboBox x:Name="FrequencyInput" ItemsSource="{Binding Frequencies}" SelectedItem="{Binding Frequency}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <CheckBox Content="{l:T Settings_Background}" IsChecked="{Binding Background}" />
+            <TextBlock Classes="muted" Text="{l:T Settings_BackgroundNote}" FontSize="13" TextWrapping="Wrap" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Level}" Target="LevelInput" Padding="0" />
+              <ComboBox x:Name="LevelInput" ItemsSource="{Binding Levels}" SelectedItem="{Binding Level}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <CheckBox Content="{l:T Settings_Desktop}" IsChecked="{Binding Desktop}" />
+            <Button Content="{l:T Settings_Test}" Command="{Binding TestDesktopCommand}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="1" Grid.Row="0">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{l:T Settings_Look}" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Theme}" Target="ThemeInput" Padding="0" />
+              <ComboBox x:Name="ThemeInput" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="muted" Text="{l:T Settings_Language}" />
+              <TextBlock Text="{l:T Settings_Spanish}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="0" Grid.Row="1">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="Telegram" />
+            <CheckBox Content="{l:T Settings_Enable}" IsChecked="{Binding TelegramEnabled}" />
+            <TextBlock Classes="muted" Text="{l:T Settings_TelegramNote}" FontSize="13" TextWrapping="Wrap" />
+            <CheckBox Content="{l:T Settings_Details}" IsChecked="{Binding TelegramDetails}" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Token}" Target="TokenInput" Padding="0" />
+              <TextBox x:Name="TokenInput" Text="{Binding Token.Text}" PasswordChar="•" MaxLength="300" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="link" Content="{l:T Settings_Remove}" Command="{Binding Token.RemoveCommand}" IsVisible="{Binding Token.IsSaved}" />
+                <TextBlock Classes="muted" Text="{Binding Token.State}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Chat}" Target="ChatInput" Padding="0" />
+              <TextBox x:Name="ChatInput" Text="{Binding Chat}" MaxLength="50" />
+            </StackPanel>
+            <TextBlock Classes="muted" Text="{l:T Settings_ChatHelp}" FontSize="13" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Content="{l:T Settings_FindChat}" Command="{Binding FindChatCommand}" />
+              <Button Content="{l:T Settings_Test}" Command="{Binding TestTelegramCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="1" Grid.Row="1">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{l:T Settings_Mail}" />
+            <CheckBox Content="{l:T Settings_Enable}" IsChecked="{Binding MailEnabled}" />
+            <TextBlock Classes="muted" Text="{l:T Settings_MailNote}" FontSize="13" TextWrapping="Wrap" />
+            <CheckBox Content="{l:T Settings_Details}" IsChecked="{Binding MailDetails}" />
+            <Grid ColumnDefinitions="*,12,110">
+              <StackPanel Spacing="6">
+                <Label Classes="muted" Content="{l:T Settings_Host}" Target="HostInput" Padding="0" />
+                <TextBox x:Name="HostInput" Text="{Binding Host}" MaxLength="200" />
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="6">
+                <Label Classes="muted" Content="{l:T Settings_Port}" Target="PortInput" Padding="0" />
+                <TextBox x:Name="PortInput" Text="{Binding Port}" MaxLength="5" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Classes="muted" Text="{l:T Settings_MailTls}" FontSize="13" TextWrapping="Wrap" />
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_User}" Target="UserInput" Padding="0" />
+              <TextBox x:Name="UserInput" Text="{Binding User}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_Password}" Target="PasswordInput" Padding="0" />
+              <TextBox x:Name="PasswordInput" Text="{Binding Password.Text}" PasswordChar="•" MaxLength="300" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="link" Content="{l:T Settings_Remove}" Command="{Binding Password.RemoveCommand}" IsVisible="{Binding Password.IsSaved}" />
+                <TextBlock Classes="muted" Text="{Binding Password.State}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_From}" Target="FromInput" Padding="0" />
+              <TextBox x:Name="FromInput" Text="{Binding From}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_To}" Target="ToInput" Padding="0" />
+              <TextBox x:Name="ToInput" Text="{Binding To}" MaxLength="200" />
+            </StackPanel>
+            <Button Content="{l:T Settings_Test}" Command="{Binding TestMailCommand}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Border Classes="card">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="h2" Text="{l:T Settings_Sources}" />
+          <StackPanel>
+            <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Text="{l:T Column_Source}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Use}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_Key}" />
+            </Grid>
+              <Border Classes="row">
+                <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12">
+                  <TextBlock Text="NVD" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{l:T Settings_NvdUse}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Column="2" Text="{l:T Settings_Optional}" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+              <Border Classes="row">
+                <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12">
+                  <TextBlock Text="GitHub Advisories" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{l:T Settings_Github}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Column="2" Text="{l:T Settings_NoKey}" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+              <Border Classes="row">
+                <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12">
+                  <TextBlock Text="{l:T Settings_Distros}" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{l:T Settings_DistrosUse}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Column="2" Text="{l:T Settings_NoKey}" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+              <Border Classes="row">
+                <Grid ColumnDefinitions="2*,3*,150" ColumnSpacing="12">
+                  <TextBlock Text="{l:T Settings_Assistant}" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{l:T Settings_AssistantUse}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Column="2" Text="" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+          </StackPanel>
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Settings_NvdKey}" Target="NvdInput" Padding="0" />
+              <TextBox x:Name="NvdInput" Text="{Binding NvdKey.Text}" PasswordChar="•" MaxLength="300" />
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="link" Content="{l:T Settings_Remove}" Command="{Binding NvdKey.RemoveCommand}" IsVisible="{Binding NvdKey.IsSaved}" />
+                <TextBlock Classes="muted" Text="{Binding NvdKey.State}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

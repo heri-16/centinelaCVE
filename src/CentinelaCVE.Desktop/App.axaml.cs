@@ -18,9 +18,20 @@ public sealed class App : Application
             var main = new MainViewModel(new AppServices(new AppPaths()));
             desktop.MainWindow = new MainWindow { DataContext = main };
             desktop.ShutdownRequested += (_, _) => main.Dashboard.CancelSync();
-            _ = main.StartAsync();
+            _ = RunAsync(main);
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static async Task RunAsync(MainViewModel main)
+    {
+        await main.StartAsync();
+        await main.Settings.RefreshAgentAsync();
+        while (true)
+        {
+            await main.TickAsync();
+            await Task.Delay(TimeSpan.FromMinutes(5));
+        }
     }
 }

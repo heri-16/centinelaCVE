@@ -2,6 +2,7 @@ using CentinelaCVE.Core;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Sources;
 using CentinelaCVE.Infrastructure.Sync;
@@ -185,7 +186,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
     {
         Status = L.Get("Check_Asking");
         await Task.Run(() => services.Online.FetchAsync(q.Platform, q.Cve!.Value, ct), ct);
-        await Task.Run(() => services.Inventory.EvaluateAsync(ct: ct), ct);
+        await Task.Run(() => services.Inventory.EvaluateAsync(announce: true, ct: ct), ct);
         return L.Get("Check_Asked");
     });
 

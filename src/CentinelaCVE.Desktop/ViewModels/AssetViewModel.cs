@@ -2,6 +2,7 @@ using CentinelaCVE.Core;
 using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
+using CentinelaCVE.Infrastructure;
 using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Inventory;

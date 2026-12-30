@@ -2,7 +2,9 @@
   <ItemGroup>
     <ProjectReference Include="../CentinelaCVE.Core/CentinelaCVE.Core.csproj" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="MailKit" />
     <PackageReference Include="SharpCompress" />
+    <PackageReference Include="Tmds.DBus.Protocol" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.AlertsView"
+             x:DataType="vm:AlertsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <StackPanel>
+        <TextBlock Classes="h1" Text="{l:T Nav_Alerts}" />
+        <TextBlock Classes="muted" Text="{l:T Alerts_Subtitle}" />
+      </StackPanel>
+      <Border Classes="card">
+        <StackPanel Spacing="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Alerts_Show}" Target="ShowInput" Padding="0" />
+              <ComboBox x:Name="ShowInput" ItemsSource="{Binding Filters}" SelectedIndex="{Binding FilterIndex}" MinWidth="160" />
+            </StackPanel>
+            <Button Content="{l:T Alerts_MarkAll}" Command="{Binding MarkAllCommand}" VerticalAlignment="Bottom" />
+          </StackPanel>
+          <TextBlock Text="{l:T Alerts_Error}" IsVisible="{Binding HasError}" />
+          <StackPanel IsVisible="{Binding IsEmpty}" Margin="0,20" HorizontalAlignment="Center" Spacing="4" MaxWidth="560">
+            <TextBlock Text="{l:T Alerts_Empty}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Classes="muted" Text="{l:T Alerts_EmptyText}" TextWrapping="Wrap" TextAlignment="Center" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AlertRow">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                    <StackPanel>
+                      <Button Classes="link" Command="{Binding OpenCommand}" IsVisible="{Binding CanOpen}" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                      </Button>
+                      <TextBlock Text="{Binding Title}" IsVisible="{Binding !CanOpen}" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding Package}" IsVisible="{Binding Package, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" TextWrapping="Wrap" />
+                      <TextBlock Classes="muted" Text="{Binding Info}" TextWrapping="Wrap" FontSize="13" />
+                    </StackPanel>
+                    <c:Badge Grid.Column="1" Text="KEV" Kind="Critical" IsVisible="{Binding IsKev}" />
+                    <c:Badge Grid.Column="2" Text="{Binding Badge}" Kind="{Binding Kind}" />
+                    <c:Badge Grid.Column="3" Text="{Binding State}" Kind="{Binding StateKind}" />
+                    <Button Grid.Column="4" Content="{l:T Alerts_Mark}" Command="{Binding ReadCommand}" IsVisible="{Binding IsUnread}" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="muted" Text="{Binding LimitText}" IsVisible="{Binding LimitText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

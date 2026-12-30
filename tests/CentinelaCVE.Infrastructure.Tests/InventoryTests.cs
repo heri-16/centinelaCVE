@@ -20,7 +20,7 @@ public sealed class InventoryTests : IDisposable
     public InventoryTests()
     {
         _platforms = new PlatformSources(_env.Http, _env.Paths, new SettingsStore(_env.Database), _clock);
-        _store = new InventoryStore(_env.Database, new VulnerabilityChecker(_env.Database), _platforms, _clock);
+        _store = new InventoryStore(_env.Database, new VulnerabilityChecker(_env.Database), _platforms, new SettingsStore(_env.Database), _clock);
     }
 
     public void Dispose() => _env.Dispose();
