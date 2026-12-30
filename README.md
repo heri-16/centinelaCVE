@@ -3,7 +3,7 @@
 Aplicación de escritorio, defensiva y de código abierto, para consultar vulnerabilidades (CVE) en tu propio equipo.
 Funciona sin internet con una base local, no usa telemetría y no necesita root.
 
-**Estado:** en desarrollo. Fase 2 de 6: base local, Buscador, Detalle y «¿Soy vulnerable?».
+**Estado:** en desarrollo. Fase 3 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?» e Inventario.
 
 ## ¿Soy vulnerable?
 
@@ -21,6 +21,22 @@ Límites conocidos:
 
 - Kali no publica avisos propios. Se usan los de Debian forky, y solo con paquetes que Kali no modifica.
 - Ubuntu y Red Hat no publican todo en sus datos por lotes. «Consultar en línea» pide la ficha de un CVE y solo envía su número.
+
+## Inventario
+
+«Escanear este equipo» lee el sistema y los paquetes instalados (dpkg o rpm) y los compara con la base local. No necesita root ni envía datos.
+También puedes añadir equipos a mano o importar:
+
+- **SBOM** CycloneDX, en JSON o XML.
+- **CSV** separado por comas o punto y coma. Las columnas `equipo` y `paquete` son obligatorias:
+
+```
+empresa;equipo;sistema;paquete;version
+Taller Norte;srv-app-01;Ubuntu 22.04;openssh-server;1:8.9p1-3ubuntu0.10
+Taller Norte;srv-app-01;Maven;org.apache.logging.log4j:log4j-core;2.17.1
+```
+
+Un paquete «sin avisos publicados» no aparece en los datos de su distribución. No demuestra que sea seguro.
 
 ## Desarrollo
 

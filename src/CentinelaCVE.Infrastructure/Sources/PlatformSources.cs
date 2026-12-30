@@ -38,7 +38,7 @@ public sealed class PlatformSources(HttpFetcher http, AppPaths paths, SettingsSt
         new CveListSource(http, paths, clock),
     ];
 
-    public IReadOnlyList<ISource> CreateFor(Platform platform) => [.. IdsFor(platform).Select(Create)];
+    public IReadOnlyList<ISource> CreateFor(params IEnumerable<Platform> chosen) => [.. chosen.SelectMany(IdsFor).Distinct().Select(Create)];
 
     private ISource Create(string id) => id.Split(':', 2) switch
     {

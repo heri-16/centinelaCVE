@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.InventoryView"
+             x:DataType="vm:InventoryViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Classes="accent" Content="{l:T Inventory_Scan}" ToolTip.Tip="{l:T Inventory_ScanNote}" Command="{Binding ScanCommand}" VerticalAlignment="Top" />
+        <StackPanel>
+          <TextBlock Classes="h1" Text="{l:T Nav_Inventory}" />
+          <TextBlock Classes="muted" Text="{l:T Inventory_Subtitle}" />
+        </StackPanel>
+      </DockPanel>
+      <Border Classes="card" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+          <StackPanel Spacing="12" IsVisible="{Binding IsBusy}">
+            <ProgressBar IsIndeterminate="{Binding IsIndeterminate}" Value="{Binding Progress}" Height="8" />
+            <Button Content="{l:T Inventory_Cancel}" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding IsAdding}">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,12,*,12,*">
+            <StackPanel Grid.Column="0" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_Name}" Target="NameInput" Padding="0" />
+              <TextBox x:Name="NameInput" Text="{Binding NewName}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_CompanyOptional}" Target="CompanyInput" Padding="0" />
+              <TextBox x:Name="CompanyInput" Text="{Binding NewCompany}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="4" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_System}" Target="SystemInput" Padding="0" />
+              <ComboBox x:Name="SystemInput" ItemsSource="{Binding Systems}" SelectedItem="{Binding NewSystem}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:PlatformOption"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+          <Button Classes="accent" Content="{l:T Inventory_Save}" Command="{Binding SaveCommand}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="16">
+          <Grid ColumnDefinitions="*,12,*,12,Auto">
+            <StackPanel Grid.Column="0" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_Company}" Target="CompanyFilter" Padding="0" />
+              <ComboBox x:Name="CompanyFilter" ItemsSource="{Binding Companies}" SelectedIndex="{Binding CompanyIndex}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_Filter}" Target="FilterInput" Padding="0" />
+              <TextBox x:Name="FilterInput" Text="{Binding Filter}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="10" VerticalAlignment="Bottom">
+              <Button x:Name="ImportCsv" Content="{l:T Inventory_ImportCsv}" IsEnabled="{Binding !IsBusy}" />
+              <Button x:Name="ImportSbom" Content="{l:T Inventory_ImportSbom}" IsEnabled="{Binding !IsBusy}" />
+              <Button Content="{l:T Inventory_Add}" Command="{Binding AddCommand}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="muted" Text="{l:T Inventory_CsvHelp}" TextWrapping="Wrap" FontSize="13" />
+          <TextBlock Text="{l:T Inventory_Error}" IsVisible="{Binding HasError}" />
+          <TextBlock Text="{l:T Inventory_NoMatch}" IsVisible="{Binding HasNoMatch}" />
+          <StackPanel IsVisible="{Binding IsEmpty}" Margin="0,20" HorizontalAlignment="Center" Spacing="4">
+            <TextBlock Text="{l:T Inventory_Empty}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Classes="muted" Text="{l:T Inventory_EmptyText}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel IsVisible="{Binding Rows.Count}">
+            <Grid ColumnDefinitions="2*,1.4*,2*,130,140,130" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Grid.Column="0" Text="{l:T Column_Asset}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Company}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_System}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Technologies}" />
+              <TextBlock Classes="head" Grid.Column="4" Text="{l:T Column_State}" />
+              <TextBlock Classes="head" Grid.Column="5" Text="{l:T Column_LastScan}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Rows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AssetRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="2*,1.4*,2*,130,140,130" ColumnSpacing="12">
+                      <Button Classes="link" Content="{Binding Name}" Command="{Binding OpenCommand}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding Company}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="2" Text="{Binding System}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="3" Text="{Binding Technologies}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="5" Text="{Binding Changed}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <c:Badge Grid.Column="4" Text="{Binding State}" Kind="{Binding StateKind}" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

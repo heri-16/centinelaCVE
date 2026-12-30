@@ -20,6 +20,11 @@ public static class Display
         _ => L.Get("Source_" + id),
     };
 
+    public static string Fixed(string? version, string? pocket) =>
+        version is null ? L.Get("Fact_NoFix")
+        : pocket is null ? version
+        : pocket.StartsWith("esm", StringComparison.Ordinal) ? L.Format("Fact_FixedPro", version) : L.Format("Fact_FixedStream", version, pocket);
+
     public static string Verdict(Verdict v) => L.Get("Verdict_" + v);
 
     /// <summary>Missing data is amber, never green or gray: it must not look like good news.</summary>

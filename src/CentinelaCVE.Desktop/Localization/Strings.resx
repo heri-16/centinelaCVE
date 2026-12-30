@@ -8,11 +8,9 @@
   <data name="Nav_Search" xml:space="preserve"><value>Buscador</value></data>
   <data name="Nav_Theme" xml:space="preserve"><value>Cambiar tema claro u oscuro</value></data>
   <data name="Nav_Version" xml:space="preserve"><value>Versión {0}</value></data>
-  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Estado de la base local de vulnerabilidades</value></data>
-  <data name="Dashboard_Cves" xml:space="preserve"><value>CVE en la base local</value></data>
-  <data name="Dashboard_CvesHint" xml:space="preserve"><value>registros publicados</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Situación de tus equipos y de la base local</value></data>
   <data name="Dashboard_Kev" xml:space="preserve"><value>Explotados activamente</value></data>
-  <data name="Dashboard_KevHint" xml:space="preserve"><value>según el catálogo KEV de CISA</value></data>
+  <data name="Dashboard_KevHint" xml:space="preserve"><value>en tus equipos, según CISA KEV</value></data>
   <data name="Dashboard_Sources" xml:space="preserve"><value>Fuentes de datos</value></data>
   <data name="Dashboard_Welcome" xml:space="preserve"><value>La base local está vacía</value></data>
   <data name="Dashboard_WelcomeText" xml:space="preserve"><value>Descarga el catálogo para empezar. La primera vez son unos 750 MB y puede tardar varios minutos. Después solo se descargan los cambios. Puedes seguir usando la aplicación mientras tanto.</value></data>
@@ -219,4 +217,94 @@
   <data name="Fact_FixedFor" xml:space="preserve"><value>Versión que corrige {0}</value></data>
   <data name="Check_FixedIn" xml:space="preserve"><value>Corregida en {0}</value></data>
   <data name="Reason_BinaryVersion" xml:space="preserve"><value>{2} publica la corrección con la versión del paquete fuente, {1}, y este paquete usa otra numeración. {0} no se puede comparar con ella.</value></data>
+  <data name="Nav_Inventory" xml:space="preserve"><value>Inventario</value></data>
+  <data name="Inventory_Subtitle" xml:space="preserve"><value>Los datos se guardan solo en este equipo.</value></data>
+  <data name="Inventory_Scan" xml:space="preserve"><value>Escanear este equipo</value></data>
+  <data name="Inventory_ScanNote" xml:space="preserve"><value>Lee el sistema y los paquetes instalados. No necesita contraseña de administrador y no envía datos.</value></data>
+  <data name="Inventory_Company" xml:space="preserve"><value>Empresa</value></data>
+  <data name="Inventory_AllCompanies" xml:space="preserve"><value>Todas</value></data>
+  <data name="Inventory_Filter" xml:space="preserve"><value>Filtrar equipos</value></data>
+  <data name="Inventory_ImportCsv" xml:space="preserve"><value>Importar CSV</value></data>
+  <data name="Inventory_ImportSbom" xml:space="preserve"><value>Importar SBOM</value></data>
+  <data name="Inventory_Add" xml:space="preserve"><value>Añadir equipo</value></data>
+  <data name="Inventory_CsvHelp" xml:space="preserve"><value>El CSV necesita las columnas equipo y paquete. También admite empresa, sistema y version. En sistema, escribe por ejemplo Ubuntu 22.04, Debian 12 o PyPI. El SBOM debe ser CycloneDX, en JSON o XML.</value></data>
+  <data name="Inventory_Empty" xml:space="preserve"><value>Todavía no hay equipos</value></data>
+  <data name="Inventory_EmptyText" xml:space="preserve"><value>Escanea este equipo, importa un archivo o añade uno a mano.</value></data>
+  <data name="Inventory_NoMatch" xml:space="preserve"><value>Ningún equipo coincide con el filtro.</value></data>
+  <data name="Inventory_Error" xml:space="preserve"><value>No se pudo leer el inventario.</value></data>
+  <data name="Inventory_Reading" xml:space="preserve"><value>Leyendo paquetes: {0}</value></data>
+  <data name="Inventory_Evaluating" xml:space="preserve"><value>Comprobando el inventario con la base local…</value></data>
+  <data name="Inventory_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Inventory_Cancelled" xml:space="preserve"><value>Operación cancelada.</value></data>
+  <data name="Inventory_ScanFailed" xml:space="preserve"><value>No se pudo leer la lista de paquetes de este equipo. Se admiten sistemas con dpkg o rpm.</value></data>
+  <data name="Inventory_Importing" xml:space="preserve"><value>Leyendo {0}…</value></data>
+  <data name="Inventory_Imported" xml:space="preserve"><value>Equipos importados: {0}. Paquetes: {1}.</value></data>
+  <data name="Inventory_ImportedSkipped" xml:space="preserve"><value>Equipos importados: {0}. Paquetes: {1}. Filas sin usar por falta de datos: {2}.</value></data>
+  <data name="Inventory_BadFile" xml:space="preserve"><value>El archivo no se puede usar: no tiene el formato esperado o supera los 50 MB.</value></data>
+  <data name="Inventory_SaveFailed" xml:space="preserve"><value>No se pudo guardar. Vuelve a intentarlo.</value></data>
+  <data name="Inventory_Name" xml:space="preserve"><value>Nombre del equipo</value></data>
+  <data name="Inventory_CompanyOptional" xml:space="preserve"><value>Empresa (opcional)</value></data>
+  <data name="Inventory_System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Inventory_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Inventory_NeedsName" xml:space="preserve"><value>Escribe el nombre del equipo.</value></data>
+  <data name="Inventory_Exists" xml:space="preserve"><value>Ya hay un equipo con ese nombre en esa empresa.</value></data>
+  <data name="Column_Asset" xml:space="preserve"><value>Equipo</value></data>
+  <data name="Column_Company" xml:space="preserve"><value>Empresa</value></data>
+  <data name="Column_System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Column_Technologies" xml:space="preserve"><value>Tecnologías</value></data>
+  <data name="Column_LastScan" xml:space="preserve"><value>Último cambio</value></data>
+  <data name="Column_Package" xml:space="preserve"><value>Paquete</value></data>
+  <data name="Column_Version" xml:space="preserve"><value>Versión</value></data>
+  <data name="Column_ProductAsset" xml:space="preserve"><value>Producto y equipo</value></data>
+  <data name="Column_Exploitation" xml:space="preserve"><value>Explotación</value></data>
+  <data name="AssetState_Vulnerable" xml:space="preserve"><value>{0} vulnerables</value></data>
+  <data name="AssetState_Vulnerable1" xml:space="preserve"><value>1 vulnerable</value></data>
+  <data name="AssetState_Review" xml:space="preserve"><value>{0} sin datos</value></data>
+  <data name="AssetState_None" xml:space="preserve"><value>Sin fallos conocidos</value></data>
+  <data name="AssetState_Pending" xml:space="preserve"><value>Sin comprobar</value></data>
+  <data name="AssetState_Empty" xml:space="preserve"><value>Sin tecnologías</value></data>
+  <data name="Origin_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="Origin_Scan" xml:space="preserve"><value>escaneo</value></data>
+  <data name="Origin_Csv" xml:space="preserve"><value>CSV</value></data>
+  <data name="Origin_Sbom" xml:space="preserve"><value>SBOM</value></data>
+  <data name="Asset_Back" xml:space="preserve"><value>Volver</value></data>
+  <data name="Asset_Delete" xml:space="preserve"><value>Eliminar equipo</value></data>
+  <data name="Asset_DeleteConfirm" xml:space="preserve"><value>Sí, eliminar</value></data>
+  <data name="Asset_DeleteText" xml:space="preserve"><value>Se borrarán este equipo y sus {0} tecnologías del inventario. No se puede deshacer.</value></data>
+  <data name="Asset_Keep" xml:space="preserve"><value>Conservar</value></data>
+  <data name="Asset_Edit" xml:space="preserve"><value>Cambiar nombre o empresa</value></data>
+  <data name="Asset_Missing" xml:space="preserve"><value>Este equipo ya no está en el inventario.</value></data>
+  <data name="Asset_Findings" xml:space="preserve"><value>Vulnerabilidades</value></data>
+  <data name="Asset_NoFindings" xml:space="preserve"><value>Ninguna vulnerabilidad confirmada con estos filtros y los datos actuales.</value></data>
+  <data name="Asset_Counts" xml:space="preserve"><value>Tecnologías: {0}. Requieren revisión por falta de datos: {1}. Sin avisos publicados: {2}, lo que no demuestra que sean seguras.</value></data>
+  <data name="Asset_MissingData" xml:space="preserve"><value>Faltan los datos de: {0}. Hasta descargarlos no se puede comprobar todo.</value></data>
+  <data name="Asset_Download" xml:space="preserve"><value>Descargar datos</value></data>
+  <data name="Asset_Technologies" xml:space="preserve"><value>Tecnologías</value></data>
+  <data name="Asset_FilterPackages" xml:space="preserve"><value>Filtrar por nombre</value></data>
+  <data name="Asset_FilterState" xml:space="preserve"><value>Estado</value></data>
+  <data name="Asset_AddPackage" xml:space="preserve"><value>Añadir tecnología</value></data>
+  <data name="Asset_Explain" xml:space="preserve"><value>Ver por qué</value></data>
+  <data name="Asset_Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Asset_Shown" xml:space="preserve"><value>Se muestran {0} de {1}. Usa los filtros para ver las demás.</value></data>
+  <data name="ComponentState_All" xml:space="preserve"><value>Todas</value></data>
+  <data name="ComponentState_Vulnerable" xml:space="preserve"><value>Vulnerables</value></data>
+  <data name="ComponentState_Review" xml:space="preserve"><value>Sin datos suficientes</value></data>
+  <data name="ComponentState_NotAffected" xml:space="preserve"><value>No afectadas</value></data>
+  <data name="ComponentState_NoAdvisories" xml:space="preserve"><value>Sin avisos publicados</value></data>
+  <data name="ComponentState_NoPending" xml:space="preserve"><value>Sin correcciones pendientes</value></data>
+  <data name="Dashboard_Affected" xml:space="preserve"><value>Equipos afectados</value></data>
+  <data name="Dashboard_AffectedHint" xml:space="preserve"><value>de {0} en el inventario</value></data>
+  <data name="Dashboard_Critical" xml:space="preserve"><value>CVE críticos</value></data>
+  <data name="Dashboard_CriticalHint" xml:space="preserve"><value>en tus equipos</value></data>
+  <data name="Dashboard_Review" xml:space="preserve"><value>Sin datos suficientes</value></data>
+  <data name="Dashboard_ReviewHint" xml:space="preserve"><value>paquetes que requieren revisión</value></data>
+  <data name="Dashboard_First" xml:space="preserve"><value>Qué atender primero</value></data>
+  <data name="Dashboard_FirstHint" xml:space="preserve"><value>Orden: KEV, después EPSS, después CVSS.</value></data>
+  <data name="Dashboard_KevBadge" xml:space="preserve"><value>KEV</value></data>
+  <data name="Dashboard_OtherAssets" xml:space="preserve"><value>{0} y {1} más</value></data>
+  <data name="Dashboard_NoInventory" xml:space="preserve"><value>Añade tus equipos</value></data>
+  <data name="Dashboard_NoInventoryText" xml:space="preserve"><value>Abre Inventario y escanea este equipo para saber qué vulnerabilidades le afectan.</value></data>
+  <data name="Dashboard_Catalog" xml:space="preserve"><value>{0} CVE en la base local, {1} de ellos en CISA KEV.</value></data>
+  <data name="Asset_ShowMore" xml:space="preserve"><value>Mostrar más ({0} de {1})</value></data>
+  <data name="Asset_OnlyFixable" xml:space="preserve"><value>Solo con corrección disponible</value></data>
 </root>

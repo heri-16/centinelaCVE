@@ -7,7 +7,7 @@ public static class Csv
 {
     private const int MaxField = 1_000_000;
 
-    public static IEnumerable<List<string>> Read(TextReader reader)
+    public static IEnumerable<List<string>> Read(TextReader reader, char separator = ',')
     {
         var row = new List<string>();
         var field = new StringBuilder();
@@ -24,7 +24,7 @@ public static class Csv
                 if (field.Length > MaxField) throw new InvalidDataException("CSV field too long");
             }
             else if (c == '"') quoted = true;
-            else if (c == ',') { row.Add(field.ToString()); field.Clear(); }
+            else if (c == separator) { row.Add(field.ToString()); field.Clear(); }
             else if (c == '\n')
             {
                 row.Add(field.ToString());

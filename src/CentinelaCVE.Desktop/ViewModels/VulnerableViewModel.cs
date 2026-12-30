@@ -31,9 +31,7 @@ public sealed class CheckRow(CheckItem item, Action<CveId> open)
 public sealed partial class VulnerableViewModel(AppServices services, Action<CveId> open) : ObservableObject
 {
     private const int FirstRows = 50;
-    private sealed record Query(Platform Platform, string Package, string? Version, CveId? Cve);
-
-    private Query? _query;
+    private CheckQuery? _query;
     private IReadOnlyList<CheckRow> _allRows = [];
     private CancellationTokenSource? _download;
 
@@ -86,17 +84,26 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
 
         if (InputError is not null) return;
         Status = null;
-        _query = new Query(Platform!.Value, Package!.Trim(), string.IsNullOrWhiteSpace(Version) ? null : Version.Trim(), cve);
+        _query = new CheckQuery(Platform!.Value, Package!.Trim(), string.IsNullOrWhiteSpace(Version) ? null : Version.Trim(), cve);
         await RunAsync(_query);
     }
 
-    private async Task RunAsync(Query q)
+    /// <summary>Explains a package of the inventory, with the source version its scan already found.</summary>
+    public Task ExplainAsync(CheckQuery query)
+    {
+        if (IsDownloading) return Task.CompletedTask;
+        Platform = Platforms.First(p => p.Value == query.Platform);
+        (Package, Version, Cve, InputError, Status) = (query.Package, query.Version, null, null, null);
+        return RunAsync(_query = query);
+    }
+
+    private async Task RunAsync(CheckQuery q)
     {
         IsLoading = true;
         HasError = HasResult = IsInitial = false;
         try
         {
-            var result = await Task.Run(() => services.Checker.CheckAsync(q.Platform, q.Package, q.Version, q.Cve));
+            var result = await Task.Run(() => services.Checker.CheckAsync(q));
             if (_query != q) return;
             Show(q, result);
             HasResult = true;
@@ -111,7 +118,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
         }
     }
 
-    private void Show(Query q, CheckResult r)
+    private void Show(CheckQuery q, CheckResult r)
     {
         var platform = Display.Platform(q.Platform);
         var f = r.Overall;
@@ -122,7 +129,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
         VerdictKind = Display.VerdictKind(f.Verdict);
         Reason = q.Cve is null && f is { Verdict: Core.Verdicts.Verdict.NotAffected } ? L.Format("Check_AllCovered", r.Items.Count)
             : q.Cve is null && f.Verdict == Core.Verdicts.Verdict.Vulnerable ? L.Format("Check_SomeVulnerable", r.Items.Count(i => i.Finding.Verdict == f.Verdict), r.Items[0].Name)
-            : L.Format("Reason_" + f.Reason, q.Version ?? "", f.FixedVersion ?? "", publisher);
+            : L.Format("Reason_" + f.Reason, q.SourceVersion ?? q.Version ?? "", f.FixedVersion ?? "", publisher);
         Backport = r.Backport is not { } b ? null
             : b.UpstreamFix is { } fix ? L.Format("Check_Backport", b.Upstream, fix, publisher) : L.Format("Check_BackportNoFix", b.Upstream, publisher);
 
@@ -130,7 +137,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
         {
             new(L.Get("Fact_Query"), string.Join(" · ", new[] { q.Package, q.Version, platform, q.Cve?.ToString() }.Where(s => !string.IsNullOrEmpty(s)))),
         };
-        if (r.TrackedAs is { } source) facts.Add(new(L.Get("Fact_TrackedAs"), source));
+        if (r.TrackedAs is { } source) facts.Add(new(L.Get("Fact_TrackedAs"), $"{source} {q.SourceVersion}".Trim()));
         if (fromDebian) facts.Add(new(L.Get("Fact_Base"), L.Format("Fact_KaliBase", publisher)));
         var fixedName = q.Cve is null && r.Items.Count > 0 ? L.Format("Fact_FixedFor", r.Items[0].Name) : L.Get("Fact_Fixed");
         if (f.FixedVersion is { } version && (q.Cve is not null || f.Verdict == Core.Verdicts.Verdict.Vulnerable))
@@ -164,11 +171,7 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
     private Task DownloadAsync() => WorkAsync(async (q, ct) =>
     {
         var progress = new Progress<SyncProgress>(Report);
-        var outcome = await Task.Run(async () =>
-        {
-            await services.Platforms.EnableAsync(q.Platform, ct);
-            return await services.Sync.RunAsync(services.Platforms.CreateFor(q.Platform), progress, ct);
-        }, ct);
+        var outcome = await Task.Run(() => services.DownloadAsync([q.Platform], progress, ct), ct);
         return outcome switch
         {
             SyncOutcome.Completed => null,
@@ -182,13 +185,14 @@ public sealed partial class VulnerableViewModel(AppServices services, Action<Cve
     {
         Status = L.Get("Check_Asking");
         await Task.Run(() => services.Online.FetchAsync(q.Platform, q.Cve!.Value, ct), ct);
+        await Task.Run(() => services.Inventory.EvaluateAsync(ct: ct), ct);
         return L.Get("Check_Asked");
     });
 
     [RelayCommand]
     public void Cancel() => _download?.Cancel();
 
-    private async Task WorkAsync(Func<Query, CancellationToken, Task<string?>> work)
+    private async Task WorkAsync(Func<CheckQuery, CancellationToken, Task<string?>> work)
     {
         if (_query is not { } q) return;
         IsDownloading = IsIndeterminate = true;

@@ -42,6 +42,8 @@ public class VerdictEngineTests
     [InlineData("2:1.02.175-2.1ubuntu4", "2.03.11-2.1ubuntu5", VersionOrigin.Unverified, Reason.BinaryVersion)]
     [InlineData("1:2.38.1-5", "2.38.1-6", VersionOrigin.Unverified, Reason.BinaryVersion)]
     [InlineData("1:8.9p1-3ubuntu0.10", "1:8.9p1-3ubuntu0.10", VersionOrigin.Unverified, Reason.HasFix)]
+    [InlineData("1:7.7+26", "1:7.7+24-1", VersionOrigin.Installed, Reason.HasFix)]
+    [InlineData("", "1:7.7+24-1", VersionOrigin.Installed, Reason.VersionIncomplete)]
     [InlineData("0:3.0.2-0ubuntu1.1", "3.0.2-0ubuntu1.2", VersionOrigin.Unverified, Reason.OlderThanFix)]
     public void BinariesWithTheirOwnNumberingAreNotCompared(string version, string fix, VersionOrigin origin, Reason reason) =>
         Assert.Equal(reason, VerdictEngine.Evaluate(Jammy, version, [Fix(fix)], origin).Reason);

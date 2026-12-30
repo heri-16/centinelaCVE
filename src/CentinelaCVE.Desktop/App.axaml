@@ -59,6 +59,8 @@
     <DataTemplate DataType="vm:DashboardViewModel"><v:DashboardView /></DataTemplate>
     <DataTemplate DataType="vm:SearchViewModel"><v:SearchView /></DataTemplate>
     <DataTemplate DataType="vm:VulnerableViewModel"><v:VulnerableView /></DataTemplate>
+    <DataTemplate DataType="vm:InventoryViewModel"><v:InventoryView /></DataTemplate>
+    <DataTemplate DataType="vm:AssetViewModel"><v:AssetView /></DataTemplate>
     <DataTemplate DataType="vm:DetailViewModel"><v:DetailView /></DataTemplate>
   </Application.DataTemplates>
   <Application.Styles>

@@ -34,26 +34,84 @@
         </StackPanel>
       </Border>
 
-      <Grid ColumnDefinitions="*,16,*">
-        <Border Classes="card">
+      <Border Classes="card" IsVisible="{Binding HasNoInventory}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h2" Text="{l:T Dashboard_NoInventory}" />
+          <TextBlock Text="{l:T Dashboard_NoInventoryText}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,16,*,16,*,16,*" IsVisible="{Binding HasInventory}">
+        <Border Classes="card" Grid.Column="0">
           <StackPanel>
-            <TextBlock Classes="big" Text="{Binding CveCount}" />
-            <TextBlock Text="{l:T Dashboard_Cves}" FontWeight="SemiBold" />
-            <TextBlock Classes="muted" Text="{l:T Dashboard_CvesHint}" />
+            <TextBlock Classes="big" Text="{Binding Affected}" />
+            <TextBlock Text="{l:T Dashboard_Affected}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding AffectedHint}" TextWrapping="Wrap" />
           </StackPanel>
         </Border>
         <Border Classes="card" Grid.Column="2">
           <StackPanel>
-            <TextBlock Classes="big" Text="{Binding KevCount}" Foreground="{DynamicResource CriticalFg}" />
-            <TextBlock Text="{l:T Dashboard_Kev}" FontWeight="SemiBold" />
-            <TextBlock Classes="muted" Text="{l:T Dashboard_KevHint}" />
+            <TextBlock Classes="big" Text="{Binding Critical}" Foreground="{DynamicResource CriticalFg}" />
+            <TextBlock Text="{l:T Dashboard_Critical}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{l:T Dashboard_CriticalHint}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="4">
+          <StackPanel>
+            <TextBlock Classes="big" Text="{Binding KevFound}" Foreground="{DynamicResource CriticalFg}" />
+            <TextBlock Text="{l:T Dashboard_Kev}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{l:T Dashboard_KevHint}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="6">
+          <StackPanel>
+            <TextBlock Classes="big" Text="{Binding Review}" Foreground="{DynamicResource MediumFg}" />
+            <TextBlock Text="{l:T Dashboard_Review}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{l:T Dashboard_ReviewHint}" TextWrapping="Wrap" />
           </StackPanel>
         </Border>
       </Grid>
 
+      <Border Classes="card" IsVisible="{Binding First.Count}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="{l:T Dashboard_First}" />
+          <TextBlock Classes="muted" Text="{l:T Dashboard_FirstHint}" />
+          <StackPanel>
+            <Grid ColumnDefinitions="150,*,112,110,66,170" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Text="{l:T Column_Cve}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_ProductAsset}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_Severity}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Exploitation}" />
+              <TextBlock Classes="head" Grid.Column="4" Text="{l:T Column_Epss}" />
+              <TextBlock Classes="head" Grid.Column="5" Text="{l:T Fact_Fixed}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding First}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:PriorityRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="150,*,112,110,66,170" ColumnSpacing="12">
+                      <Button Classes="link" Content="{Binding Name}" Command="{Binding OpenCommand}" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Package}" TextWrapping="Wrap" />
+                        <TextBlock Classes="muted" Text="{Binding Asset}" FontSize="13" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <c:Badge Grid.Column="2" Text="{Binding Severity}" Kind="{Binding SeverityKind}" />
+                      <c:Badge Grid.Column="3" Text="{l:T Dashboard_KevBadge}" Kind="Critical" IsVisible="{Binding IsKev}" />
+                      <TextBlock Grid.Column="4" Text="{Binding Epss}" VerticalAlignment="Center" />
+                      <SelectableTextBlock Grid.Column="5" Text="{Binding Fixed}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
       <Border Classes="card">
         <StackPanel Spacing="12">
           <TextBlock Classes="h2" Text="{l:T Dashboard_Sources}" />
+          <TextBlock Classes="muted" Text="{Binding CatalogText}" />
           <StackPanel>
             <Grid ColumnDefinitions="2*,4*,2*,2*" Margin="12,0,12,10">
               <TextBlock Classes="head" Text="{l:T Column_Source}" />

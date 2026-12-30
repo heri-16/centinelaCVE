@@ -13,6 +13,7 @@ using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Desktop.ViewModels;
 using CentinelaCVE.Desktop.Views;
 using CentinelaCVE.Infrastructure.Data;
+using CentinelaCVE.Infrastructure.Inventory;
 using CentinelaCVE.Infrastructure.Sources;
 using CentinelaCVE.Infrastructure.Tests;
 
@@ -37,7 +38,7 @@ public sealed class DesktopTests : IDisposable
 
     private async Task<(MainViewModel Main, MainWindow Window)> StartAsync(bool withData)
     {
-        var services = new AppServices(_env.Paths, new HttpClient(_env.Server));
+        var services = new AppServices(_env.Paths, new HttpClient(_env.Server), new LocalScanner(Path.Combine(_env.Paths.Root, "root"), _ => Task.FromResult<string?>(null)));
         await services.Database.InitializeAsync(Ct);
         if (withData)
         {
@@ -182,6 +183,112 @@ public sealed class DesktopTests : IDisposable
         window.Close();
     }
 
+    [AvaloniaFact]
+    public async Task ScansThisComputerAndExplainsTheResult()
+    {
+        var (main, window) = await StartAsync(true);
+        Assert.True(main.Dashboard.HasNoInventory);
+        main.Selected = main.Items[3];
+        await main.Inventory.LoadAsync();
+        window.UpdateLayout();
+        Assert.Contains(L.Get("Inventory_Empty"), Texts(window));
+
+        await main.Inventory.ScanCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Inventory_ScanFailed"), main.Inventory.Status);
+
+        var root = Path.Combine(_env.Paths.Root, "root");
+        Directory.CreateDirectory(Path.Combine(root, "etc"));
+        Directory.CreateDirectory(Path.Combine(root, "var/lib/dpkg"));
+        await File.WriteAllTextAsync(Path.Combine(root, "etc/os-release"), "ID=ubuntu\nVERSION_ID=22.04\nPRETTY_NAME=\"Ubuntu 22.04 LTS\"", Ct);
+        await File.WriteAllTextAsync(Path.Combine(root, "var/lib/dpkg/status"), "Package: openssh-server\nStatus: install ok installed\nSource: openssh\nVersion: 1:8.9p1-3ubuntu0.7\n\nPackage: zzz\nStatus: install ok installed\nVersion: 1-1\n", Ct);
+        await main.Inventory.ScanCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        // Without the advisories of Ubuntu, nothing is claimed.
+        Assert.Equal(L.Format("AssetState_Review", 2), Assert.Single(main.Inventory.Rows).State);
+
+        main.Inventory.Rows[0].OpenCommand.Execute(null);
+        var asset = Assert.IsType<AssetViewModel>(main.Page);
+        await asset.LoadAsync();
+        Assert.Contains("Ubuntu 22.04", asset.MissingText);
+        Assert.False(asset.CanEditPackages);
+        _env.Server.Serve("https://security-metadata.canonical.com/oval/com.ubuntu.jammy.cve.oval.xml.bz2", TestEnvironment.Fixture("ubuntu-jammy.oval.xml.bz2"));
+        await asset.DownloadCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        Assert.Null(asset.MissingText);
+        Assert.Equal("CVE-2024-6387", Assert.Single(asset.Findings).Name);
+        Assert.Contains(L.Get("AssetState_Vulnerable1"), Texts(window));
+        asset.OnlyFixable = true;
+        Assert.Single(asset.Findings);
+        asset.StateFilter = asset.States.Single(o => o.Value == ComponentState.NoAdvisories);
+        Assert.Equal("zzz", Assert.Single(asset.Components).Name);
+
+        await main.Dashboard.LoadAsync();
+        Assert.True(main.Dashboard.HasInventory);
+        Assert.Equal("1", main.Dashboard.Affected);
+        Assert.Equal("CVE-2024-6387", Assert.Single(main.Dashboard.First).Name);
+
+        await main.OpenCveAsync(new CveId(2024, 6387));
+        ((DetailViewModel)main.Page!).BackCommand.Execute(null);
+        Assert.Same(asset, main.Page);
+
+        asset.StateFilter = null;
+        asset.Components.Single(c => c.Name == "openssh-server").ExplainCommand.Execute(null);
+        Assert.Same(main.Check, main.Page);
+        for (var i = 0; i < 200 && !main.Check.HasResult; i++) await Task.Delay(10, Ct);
+        Assert.Equal(L.Get("Verdict_Vulnerable"), main.Check.Verdict);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task ImportsAddsEditsAndDeletes()
+    {
+        var (main, window) = await StartAsync(true);
+        var inventory = main.Inventory;
+        main.Selected = main.Items[3];
+        await inventory.ImportAsync("equipos.csv", () => Task.FromResult<Stream>(new MemoryStream("empresa,equipo,sistema,paquete,version\nTaller,srv,Debian 12,curl,1-1\nTaller,srv,Debian 12,,\nOtra,web,PyPI,django,3.2\n"u8.ToArray())));
+        Assert.Equal(L.Format("Inventory_ImportedSkipped", 2, 2, 1), inventory.Status);
+        await inventory.ImportAsync("foto.csv", () => Task.FromResult<Stream>(new MemoryStream([0xFF, 0xD8, 0x00, 0x01])));
+        Assert.Equal(L.Get("Inventory_BadFile"), inventory.Status);
+        Assert.Equal(2, inventory.Rows.Count);
+        inventory.CompanyIndex = inventory.Companies.ToList().IndexOf("Otra");
+        Assert.Equal("web", Assert.Single(inventory.Rows).Name);
+        inventory.CompanyIndex = 0;
+
+        inventory.AddCommand.Execute(null);
+        await inventory.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Inventory_NeedsName"), inventory.Status);
+        (inventory.NewName, inventory.NewCompany) = ("srv", "Taller");
+        await inventory.SaveCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Inventory_Exists"), inventory.Status);
+        inventory.NewName = "nuevo";
+        inventory.NewSystem = inventory.Systems.Single(o => o.Value.Id == "debian:12");
+        await inventory.SaveCommand.ExecuteAsync(null);
+        var asset = Assert.IsType<AssetViewModel>(main.Page);
+        await asset.LoadAsync();
+        window.UpdateLayout();
+        Assert.Equal("nuevo", asset.Name);
+
+        asset.NewPackage = "openssl";
+        asset.NewVersion = "3.0.11-1";
+        await asset.AddPackageCommand.ExecuteAsync(null);
+        await Assert.Single(asset.Components).RemoveCommand.ExecuteAsync(null);
+        Assert.Empty(asset.Components);
+
+        asset.EditCommand.Execute(null);
+        asset.EditName = "final";
+        asset.EditCompany = "";
+        await asset.SaveCommand.ExecuteAsync(null);
+        Assert.Equal("final", asset.Name);
+        asset.AskDeleteCommand.Execute(null);
+        Assert.NotNull(asset.DeleteText);
+        await asset.DeleteCommand.ExecuteAsync(null);
+        Assert.Same(inventory, main.Page);
+        await inventory.LoadAsync();
+        Assert.Equal(["srv", "web"], inventory.Rows.Select(r => r.Name).Order());
+        Assert.Empty(_env.Server.Requests);
+        window.Close();
+    }
+
     [Fact]
     public void PublisherDatesDoNotShiftWithTheTimeZone() =>
         Assert.Equal("21/12/2026", Display.Date(new DateTime(2026, 12, 21, 0, 0, 0, DateTimeKind.Utc)));
@@ -219,6 +326,8 @@ public sealed class DesktopTests : IDisposable
             .Concat(SourceIds.Core.Append("debian").Select(s => "Source_" + s))
             .Concat(Enum.GetNames<Verdict>().Select(v => "Verdict_" + v))
             .Concat(Enum.GetNames<StatementKind>().Select(s => "Statement_" + s))
+            .Concat(Enum.GetNames<ComponentState>().Select(c => "ComponentState_" + c))
+            .Concat(Enum.GetNames<AssetOrigin>().Select(o => "Origin_" + o))
             .Concat(Enum.GetNames<Reason>().Select(r => "Reason_" + r));
         Assert.Equal([], used.Distinct().Except(known));
     }

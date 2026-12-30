@@ -27,6 +27,8 @@ public enum VersionOrigin
     Unverified,
     /// <summary>A binary package known to have its own numbering.</summary>
     OwnNumbering,
+    /// <summary>Source version read from the package database: complete by definition, even without epoch or revision.</summary>
+    Installed,
 }
 
 /// <summary>What one publisher says about one vulnerability in one package of one platform.</summary>
@@ -84,7 +86,7 @@ public static partial class VerdictEngine
         Statement? pending = null;
         foreach (var fix in fixes)
         {
-            if (Incomplete(platform.Scheme, version, fix.FixedVersion!)) return Result(Verdict.InsufficientData, Reason.VersionIncomplete, fix);
+            if (string.IsNullOrWhiteSpace(version) || origin != VersionOrigin.Installed && Incomplete(platform.Scheme, version, fix.FixedVersion!)) return Result(Verdict.InsufficientData, Reason.VersionIncomplete, fix);
             if (origin == VersionOrigin.OwnNumbering || origin == VersionOrigin.Unverified && !SameNumbering(version!, fix.FixedVersion!))
                 return Result(Verdict.InsufficientData, Reason.BinaryVersion, fix);
             switch (VersionComparers.Compare(platform.Scheme, version, fix.FixedVersion))

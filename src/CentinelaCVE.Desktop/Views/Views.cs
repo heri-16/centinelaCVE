@@ -2,6 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform.Storage;
+using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Desktop.ViewModels;
 using CentinelaCVE.Infrastructure;
 
@@ -29,6 +31,39 @@ public partial class SearchView : UserControl
 public partial class VulnerableView : UserControl
 {
     public VulnerableView() => AvaloniaXamlLoader.Load(this);
+}
+
+public partial class InventoryView : UserControl
+{
+    public InventoryView()
+    {
+        AvaloniaXamlLoader.Load(this);
+        this.FindControl<Button>("ImportCsv")!.Click += (_, _) => PickAsync(false);
+        this.FindControl<Button>("ImportSbom")!.Click += (_, _) => PickAsync(true);
+    }
+
+    private async void PickAsync(bool sbom)
+    {
+        try
+        {
+            if (DataContext is not InventoryViewModel inventory || TopLevel.GetTopLevel(this) is not { } top) return;
+            var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = L.Get(sbom ? "Inventory_ImportSbom" : "Inventory_ImportCsv"),
+                FileTypeFilter = [sbom ? new FilePickerFileType("CycloneDX (JSON, XML)") { Patterns = ["*.json", "*.xml"] } : new FilePickerFileType("CSV") { Patterns = ["*.csv", "*.txt"] }],
+            });
+            if (files.Count == 1) await inventory.ImportAsync(files[0].Name, files[0].OpenReadAsync);
+        }
+        catch (Exception)
+        {
+            (DataContext as InventoryViewModel)?.ReportPickerError();
+        }
+    }
+}
+
+public partial class AssetView : UserControl
+{
+    public AssetView() => AvaloniaXamlLoader.Load(this);
 }
 
 public partial class DetailView : UserControl

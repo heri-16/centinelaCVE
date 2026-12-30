@@ -1,0 +1,173 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.AssetView"
+             x:DataType="vm:AssetViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{l:T Asset_Back}" Command="{Binding BackCommand}" VerticalAlignment="Top" />
+        <StackPanel Margin="0,0,16,0">
+          <TextBlock Classes="h1" Text="{Binding Name}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{Binding Info}" TextWrapping="Wrap" />
+        </StackPanel>
+      </DockPanel>
+      <ProgressBar IsIndeterminate="True" Height="4" IsVisible="{Binding IsLoading}" />
+      <Border Classes="card" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"><TextBlock Text="{Binding Message}" /></Border>
+      <Border Classes="card" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+          <StackPanel Spacing="12" IsVisible="{Binding IsBusy}">
+            <ProgressBar IsIndeterminate="{Binding IsIndeterminate}" Value="{Binding Progress}" Height="8" />
+            <Button Content="{l:T Inventory_Cancel}" Command="{Binding CancelCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <StackPanel IsVisible="{Binding IsLoaded}" Spacing="20">
+        <WrapPanel ItemSpacing="10" LineSpacing="10">
+          <Button Content="{l:T Asset_Edit}" Command="{Binding EditCommand}" />
+          <Button Content="{l:T Asset_Delete}" Command="{Binding AskDeleteCommand}" />
+        </WrapPanel>
+        <Border Classes="card" IsVisible="{Binding DeleteText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <StackPanel Spacing="12">
+            <TextBlock Text="{Binding DeleteText}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Content="{l:T Asset_DeleteConfirm}" Command="{Binding DeleteCommand}" />
+              <Button Classes="accent" Content="{l:T Asset_Keep}" Command="{Binding KeepCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" IsVisible="{Binding IsEditing}">
+          <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Grid.Column="0" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_Name}" Target="EditNameInput" Padding="0" />
+              <TextBox x:Name="EditNameInput" Text="{Binding EditName}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Inventory_CompanyOptional}" Target="EditCompanyInput" Padding="0" />
+              <TextBox x:Name="EditCompanyInput" Text="{Binding EditCompany}" MaxLength="200" />
+            </StackPanel>
+          </Grid>
+          <Button Classes="accent" Content="{l:T Inventory_Save}" Command="{Binding SaveCommand}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" IsVisible="{Binding MissingText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{Binding MissingText}" TextWrapping="Wrap" />
+            <Button Classes="accent" Content="{l:T Asset_Download}" Command="{Binding DownloadCommand}" />
+            <TextBlock Classes="muted" Text="{l:T Check_DownloadNote}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Asset_Findings}" />
+            <TextBlock Classes="muted" Text="{Binding Counts}" TextWrapping="Wrap" />
+            <CheckBox Content="{l:T Asset_OnlyFixable}" IsChecked="{Binding OnlyFixable}" />
+            <TextBlock Text="{l:T Asset_NoFindings}" IsVisible="{Binding HasNoFindings}" TextWrapping="Wrap" />
+            <StackPanel IsVisible="{Binding !HasNoFindings}">
+            <Grid ColumnDefinitions="3*,2*,112,66,44,2*" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Grid.Column="0" Text="{l:T Column_Cve}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Package}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_Severity}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Epss}" />
+              <TextBlock Classes="head" Grid.Column="4" Text="{l:T Column_Kev}" />
+              <TextBlock Classes="head" Grid.Column="5" Text="{l:T Fact_Fixed}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Findings}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:FindingRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="3*,2*,112,66,44,2*" ColumnSpacing="12">
+                      <StackPanel VerticalAlignment="Center">
+                        <Button Classes="link" Content="{Binding Name}" Command="{Binding OpenCommand}" ToolTip.Tip="{Binding Source}" />
+                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Package}" TextWrapping="Wrap" />
+                        <TextBlock Classes="muted" Text="{Binding Version}" FontSize="13" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <c:Badge Grid.Column="2" Text="{Binding Severity}" Kind="{Binding SeverityKind}" />
+                      <TextBlock Grid.Column="3" Text="{Binding Epss}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                      <c:Badge Grid.Column="4" Text="{Binding Kev}" Kind="{Binding KevKind}" />
+                      <SelectableTextBlock Grid.Column="5" Text="{Binding Fixed}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+              <Button Content="{Binding ShowAllText}" Command="{Binding ShowAllCommand}" Margin="0,12,0,0" IsVisible="{Binding ShowAllText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <TextBlock Classes="h2" Text="{l:T Asset_Technologies}" />
+          <StackPanel Spacing="10" IsVisible="{Binding CanEditPackages}">
+          <Grid ColumnDefinitions="*,12,*,12,*,12,Auto">
+            <StackPanel Grid.Column="0" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Platform}" Target="NewPlatformInput" Padding="0" />
+              <ComboBox x:Name="NewPlatformInput" ItemsSource="{Binding Platforms}" SelectedItem="{Binding NewPlatform}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:PlatformOption"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Package}" Target="NewPackageInput" Padding="0" />
+              <TextBox x:Name="NewPackageInput" Text="{Binding NewPackage}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="4" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Version}" Target="NewVersionInput" Padding="0" />
+              <TextBox x:Name="NewVersionInput" Text="{Binding NewVersion}" MaxLength="200" />
+            </StackPanel>
+            <Button Grid.Column="6" Content="{l:T Asset_AddPackage}" Command="{Binding AddPackageCommand}" VerticalAlignment="Bottom" />
+          </Grid>
+          </StackPanel>
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Grid.Column="0" Spacing="6">
+              <Label Classes="muted" Content="{l:T Asset_FilterPackages}" Target="PackageFilterInput" Padding="0" />
+              <TextBox x:Name="PackageFilterInput" Text="{Binding PackageFilter}" MaxLength="200" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Asset_FilterState}" Target="StateFilterInput" Padding="0" />
+              <ComboBox x:Name="StateFilterInput" ItemsSource="{Binding States}" SelectedItem="{Binding StateFilter}" HorizontalAlignment="Stretch" PlaceholderText="{l:T ComponentState_All}">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:StateOption"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+            <TextBlock Classes="muted" Text="{Binding ShownText}" IsVisible="{Binding ShownText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel IsVisible="{Binding Components.Count}">
+            <Grid ColumnDefinitions="3*,3*,2*,190,140" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Grid.Column="0" Text="{l:T Column_Package}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Version}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_System}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_State}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Components}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ComponentRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="3*,3*,2*,190,140" ColumnSpacing="12">
+                      <TextBlock Grid.Column="0" Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding Version}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="2" Text="{Binding Platform}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <c:Badge Grid.Column="3" Text="{Binding State}" Kind="{Binding StateKind}" />
+                      <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="12" Width="140">
+                        <Button Classes="link" Content="{l:T Asset_Explain}" Command="{Binding ExplainCommand}" />
+                        <Button Classes="link" Content="{l:T Asset_Remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding CanRemove}" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
