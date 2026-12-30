@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+          <Button Content="{l:T Sync_Cancel}" Command="{Binding CancelSyncCommand}" IsVisible="{Binding IsSyncing}" />
+          <Button Classes="accent" Content="{l:T Sync_Start}" Command="{Binding SyncCommand}" />
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="h1" Text="{l:T Nav_Dashboard}" />
+          <TextBlock Classes="muted" Text="{l:T Dashboard_Subtitle}" />
+        </StackPanel>
+      </DockPanel>
+
+      <Border Classes="card" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+          <ProgressBar IsVisible="{Binding IsSyncing}" IsIndeterminate="{Binding IsIndeterminate}" Value="{Binding Progress}" Maximum="100" Height="8" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding HasError}"><TextBlock Text="{l:T Dashboard_LoadError}" /></Border>
+
+      <Border Classes="card" IsVisible="{Binding IsEmpty}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h2" Text="{l:T Dashboard_Welcome}" />
+          <TextBlock Text="{l:T Dashboard_WelcomeText}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,16,*">
+        <Border Classes="card">
+          <StackPanel>
+            <TextBlock Classes="big" Text="{Binding CveCount}" />
+            <TextBlock Text="{l:T Dashboard_Cves}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l:T Dashboard_CvesHint}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="2">
+          <StackPanel>
+            <TextBlock Classes="big" Text="{Binding KevCount}" Foreground="{DynamicResource CriticalFg}" />
+            <TextBlock Text="{l:T Dashboard_Kev}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l:T Dashboard_KevHint}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{l:T Dashboard_Sources}" />
+          <StackPanel>
+            <Grid ColumnDefinitions="2*,4*,2*,2*" Margin="12,0,12,10">
+              <TextBlock Classes="head" Text="{l:T Column_Source}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_State}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_DataDate}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Synced}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Sources}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SourceRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="2*,4*,2*,2*">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      <c:Badge Grid.Column="1" Text="{Binding State}" Kind="{Binding Kind}" />
+                      <TextBlock Grid.Column="2" Text="{Binding DataDate}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="3" Text="{Binding Synced}" VerticalAlignment="Center" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

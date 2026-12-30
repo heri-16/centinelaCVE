@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.SearchView"
+             x:DataType="vm:SearchViewModel" x:Name="Root">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <StackPanel>
+        <TextBlock Classes="h1" Text="{l:T Nav_Search}" />
+        <TextBlock Classes="muted" Text="{l:T Search_Subtitle}" />
+      </StackPanel>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="3*,12,1.4*,12,1.4*">
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Search_Text}" Target="ProductInput" Padding="0" />
+              <TextBox x:Name="ProductInput" Text="{Binding Text}" PlaceholderText="{l:T Search_TextHint}" MaxLength="200">
+                <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" /></TextBox.KeyBindings>
+              </TextBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Search_Version}" Target="VersionInput" Padding="0" />
+              <TextBox x:Name="VersionInput" Text="{Binding Version}" PlaceholderText="{l:T Search_VersionHint}" MaxLength="100">
+                <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" /></TextBox.KeyBindings>
+              </TextBox>
+            </StackPanel>
+            <StackPanel Grid.Column="4" Spacing="6">
+              <Label Classes="muted" Content="{l:T Search_Severity}" Target="SeverityInput" Padding="0" />
+              <ComboBox x:Name="SeverityInput" ItemsSource="{Binding Severities}" SelectedItem="{Binding Severity}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:SeverityOption"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+          <WrapPanel ItemSpacing="20" LineSpacing="10">
+            <CheckBox Content="{l:T Search_OnlyExploit}" IsChecked="{Binding OnlyExploit}" />
+            <CheckBox Content="{l:T Search_OnlyKev}" IsChecked="{Binding OnlyKev}" />
+            <Button Content="{l:T Search_Clear}" Command="{Binding ClearCommand}" />
+            <Button Classes="accent" Content="{l:T Search_Go}" Command="{Binding SearchCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{l:T Search_Loading}" IsVisible="{Binding IsLoading}" />
+            <TextBlock Classes="muted" Text="{l:T Search_Order}" />
+          </DockPanel>
+          <ProgressBar IsIndeterminate="True" Height="4" IsVisible="{Binding IsLoading}" />
+          <TextBlock Text="{l:T Search_VersionNeedsProduct}" IsVisible="{Binding NeedsProduct}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{l:T Search_VersionNote}" IsVisible="{Binding ShowsVersion}" TextWrapping="Wrap" />
+          <TextBlock Text="{l:T Search_Truncated}" IsVisible="{Binding IsTruncated}" TextWrapping="Wrap" />
+
+          <TextBlock Text="{l:T Search_NoData}" IsVisible="{Binding HasNoData}" Margin="0,20" HorizontalAlignment="Center" />
+          <StackPanel IsVisible="{Binding IsEmpty}" Margin="0,20" HorizontalAlignment="Center" Spacing="4">
+            <TextBlock Text="{l:T Search_Empty}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Classes="muted" Text="{l:T Search_EmptyText}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel IsVisible="{Binding HasError}" Margin="0,20" HorizontalAlignment="Center" Spacing="10">
+            <TextBlock Text="{l:T Search_Error}" FontWeight="SemiBold" />
+            <Button Content="{l:T Search_Retry}" Command="{Binding RetryCommand}" HorizontalAlignment="Center" />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding Rows.Count}">
+            <Grid ColumnDefinitions="136,*,112,62,44,76,Auto" ColumnSpacing="12" Margin="12,0,12,10">
+              <TextBlock Classes="head" Text="{l:T Column_Cve}" />
+              <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Summary}" />
+              <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_Severity}" />
+              <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Epss}" />
+              <TextBlock Classes="head" Grid.Column="4" Text="{l:T Column_Kev}" />
+              <TextBlock Classes="head" Grid.Column="5" Text="{l:T Column_Exploit}" />
+              <TextBlock Classes="head" Grid.Column="6" Width="132" Text="{l:T Column_YourVersion}" IsVisible="{Binding ShowsVersion}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Rows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SearchRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="136,*,112,62,44,76,Auto" ColumnSpacing="12">
+                      <Button Classes="link" Content="{Binding Id}" Command="{Binding OpenCommand}" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted" Text="{Binding Summary}" IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" MaxLines="1" TextTrimming="CharacterEllipsis" FontSize="13" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                        <c:Badge Text="{Binding Severity}" Kind="{Binding SeverityKind}" />
+                        <TextBlock Text="{Binding Score}" VerticalAlignment="Center" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="3" Text="{Binding Epss}" VerticalAlignment="Center" />
+                      <c:Badge Grid.Column="4" Text="{Binding Kev}" Kind="{Binding KevKind}" />
+                      <c:Badge Grid.Column="5" Text="{Binding Exploit}" Kind="{Binding ExploitKind}" />
+                      <Panel Grid.Column="6" Width="132" IsVisible="{Binding Match, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <c:Badge Text="{Binding Match}" Kind="{Binding MatchKind}" />
+                      </Panel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,14,0,0" HorizontalAlignment="Right">
+              <Button Content="{l:T Search_Previous}" Command="{Binding PreviousCommand}" />
+              <TextBlock Text="{Binding PageText}" VerticalAlignment="Center" />
+              <Button Content="{l:T Search_Next}" Command="{Binding NextCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

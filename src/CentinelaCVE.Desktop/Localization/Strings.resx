@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Panel</value></data>
+  <data name="Nav_Search" xml:space="preserve"><value>Buscador</value></data>
+  <data name="Nav_Theme" xml:space="preserve"><value>Cambiar tema claro u oscuro</value></data>
+  <data name="Nav_Version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Estado de la base local de vulnerabilidades</value></data>
+  <data name="Dashboard_Cves" xml:space="preserve"><value>CVE en la base local</value></data>
+  <data name="Dashboard_CvesHint" xml:space="preserve"><value>registros publicados</value></data>
+  <data name="Dashboard_Kev" xml:space="preserve"><value>Explotados activamente</value></data>
+  <data name="Dashboard_KevHint" xml:space="preserve"><value>según el catálogo KEV de CISA</value></data>
+  <data name="Dashboard_Sources" xml:space="preserve"><value>Fuentes de datos</value></data>
+  <data name="Dashboard_Welcome" xml:space="preserve"><value>La base local está vacía</value></data>
+  <data name="Dashboard_WelcomeText" xml:space="preserve"><value>Descarga el catálogo para empezar. La primera vez son unos 750 MB y puede tardar varios minutos. Después solo se descargan los cambios. Puedes seguir usando la aplicación mientras tanto.</value></data>
+  <data name="Dashboard_LoadError" xml:space="preserve"><value>No se pudo leer la base local.</value></data>
+  <data name="Column_Source" xml:space="preserve"><value>Fuente</value></data>
+  <data name="Column_State" xml:space="preserve"><value>Estado</value></data>
+  <data name="Column_DataDate" xml:space="preserve"><value>Datos del</value></data>
+  <data name="Column_Synced" xml:space="preserve"><value>Última sincronización</value></data>
+  <data name="Column_Cve" xml:space="preserve"><value>CVE</value></data>
+  <data name="Column_Summary" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Column_Severity" xml:space="preserve"><value>Severidad</value></data>
+  <data name="Column_Epss" xml:space="preserve"><value>EPSS</value></data>
+  <data name="Column_Kev" xml:space="preserve"><value>KEV</value></data>
+  <data name="Column_Exploit" xml:space="preserve"><value>Exploit</value></data>
+  <data name="Column_YourVersion" xml:space="preserve"><value>Tu versión</value></data>
+  <data name="Column_Product" xml:space="preserve"><value>Producto</value></data>
+  <data name="Column_Versions" xml:space="preserve"><value>Versiones</value></data>
+  <data name="Column_Metric" xml:space="preserve"><value>Métrica</value></data>
+  <data name="Column_Value" xml:space="preserve"><value>Valor</value></data>
+  <data name="Column_SourceDate" xml:space="preserve"><value>Fuente y fecha</value></data>
+  <data name="Source_cvelist" xml:space="preserve"><value>CVE List V5</value></data>
+  <data name="Source_kev" xml:space="preserve"><value>CISA KEV</value></data>
+  <data name="Source_epss" xml:space="preserve"><value>EPSS (FIRST)</value></data>
+  <data name="Source_exploitdb" xml:space="preserve"><value>Exploit-DB</value></data>
+  <data name="SourceState_Never" xml:space="preserve"><value>Sin datos</value></data>
+  <data name="SourceState_Ok" xml:space="preserve"><value>Correcto</value></data>
+  <data name="SourceState_Failed" xml:space="preserve"><value>{0}. Se usan los datos anteriores</value></data>
+  <data name="SourceState_FailedNoData" xml:space="preserve"><value>{0}</value></data>
+  <data name="Error_Network" xml:space="preserve"><value>Sin conexión con la fuente</value></data>
+  <data name="Error_RateLimited" xml:space="preserve"><value>La fuente limita las consultas</value></data>
+  <data name="Error_InvalidData" xml:space="preserve"><value>Datos no válidos</value></data>
+  <data name="Error_DiskSpace" xml:space="preserve"><value>Falta espacio en disco</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Error inesperado</value></data>
+  <data name="Sync_Start" xml:space="preserve"><value>Sincronizar ahora</value></data>
+  <data name="Sync_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Sync_Checking" xml:space="preserve"><value>{0}: comprobando cambios</value></data>
+  <data name="Sync_Downloading" xml:space="preserve"><value>{0}: descargando</value></data>
+  <data name="Sync_Importing" xml:space="preserve"><value>{0}: importando</value></data>
+  <data name="Sync_Done" xml:space="preserve"><value>Sincronización terminada</value></data>
+  <data name="Sync_DoneWithErrors" xml:space="preserve"><value>Sincronización terminada con errores. Revisa las fuentes</value></data>
+  <data name="Sync_Cancelled" xml:space="preserve"><value>Sincronización cancelada. Se conservan los datos ya importados</value></data>
+  <data name="Sync_AlreadyRunning" xml:space="preserve"><value>Ya hay otra sincronización en curso</value></data>
+  <data name="Sync_Error" xml:space="preserve"><value>No se pudo sincronizar</value></data>
+  <data name="Search_Subtitle" xml:space="preserve"><value>Busca en la base local, también sin internet</value></data>
+  <data name="Search_Text" xml:space="preserve"><value>Producto, palabra o CVE</value></data>
+  <data name="Search_TextHint" xml:space="preserve"><value>Por ejemplo: openssh</value></data>
+  <data name="Search_Version" xml:space="preserve"><value>Versión</value></data>
+  <data name="Search_VersionHint" xml:space="preserve"><value>Por ejemplo: 9.6p1</value></data>
+  <data name="Search_Severity" xml:space="preserve"><value>Severidad</value></data>
+  <data name="Search_OnlyExploit" xml:space="preserve"><value>Con exploit público</value></data>
+  <data name="Search_OnlyKev" xml:space="preserve"><value>Solo explotados (KEV)</value></data>
+  <data name="Search_Go" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Search_Clear" xml:space="preserve"><value>Limpiar filtros</value></data>
+  <data name="Search_Order" xml:space="preserve"><value>Orden: KEV, después EPSS, después CVSS</value></data>
+  <data name="Search_Loading" xml:space="preserve"><value>Buscando en la base local</value></data>
+  <data name="Search_Empty" xml:space="preserve"><value>Ningún CVE coincide</value></data>
+  <data name="Search_EmptyText" xml:space="preserve"><value>Esto no significa que el producto sea seguro. Revisa el nombre o quita filtros.</value></data>
+  <data name="Search_NoData" xml:space="preserve"><value>Todavía no hay datos. Sincroniza desde el Panel.</value></data>
+  <data name="Search_Error" xml:space="preserve"><value>No se pudo leer la base local</value></data>
+  <data name="Search_Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Search_VersionNeedsProduct" xml:space="preserve"><value>Escribe también un producto para filtrar por versión.</value></data>
+  <data name="Search_VersionNote" xml:space="preserve"><value>Solo aparecen CVE que nombran ese producto en sus datos, primero los que afectan a tu versión. Se compara con las versiones del proyecto original. Los paquetes de Ubuntu, Debian o Red Hat pueden tener el parche aunque su número parezca antiguo.</value></data>
+  <data name="Search_Truncated" xml:space="preserve"><value>Hay demasiados candidatos. Solo se comprobaron los de mayor prioridad: concreta más el producto.</value></data>
+  <data name="Search_Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Search_Next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Search_Page" xml:space="preserve"><value>Página {0}</value></data>
+  <data name="Match_Affected" xml:space="preserve"><value>En rango afectado</value></data>
+  <data name="Match_Undetermined" xml:space="preserve"><value>No comparable</value></data>
+  <data name="Severity_All" xml:space="preserve"><value>Todas</value></data>
+  <data name="Severity_Unknown" xml:space="preserve"><value>Sin puntuar</value></data>
+  <data name="Severity_None" xml:space="preserve"><value>Ninguna</value></data>
+  <data name="Severity_Low" xml:space="preserve"><value>Baja</value></data>
+  <data name="Severity_Medium" xml:space="preserve"><value>Media</value></data>
+  <data name="Severity_High" xml:space="preserve"><value>Alta</value></data>
+  <data name="Severity_Critical" xml:space="preserve"><value>Crítica</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Sí</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_Public" xml:space="preserve"><value>Público</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>Sin datos</value></data>
+  <data name="Detail_Back" xml:space="preserve"><value>Volver</value></data>
+  <data name="Detail_Dates" xml:space="preserve"><value>Publicado: {0} · Actualizado: {1}</value></data>
+  <data name="Detail_Loading" xml:space="preserve"><value>Cargando</value></data>
+  <data name="Detail_Missing" xml:space="preserve"><value>Este CVE no está en la base local</value></data>
+  <data name="Detail_Error" xml:space="preserve"><value>No se pudo leer este CVE</value></data>
+  <data name="Detail_Rejected" xml:space="preserve"><value>Rechazado</value></data>
+  <data name="Detail_RejectedText" xml:space="preserve"><value>El programa CVE retiró este registro.</value></data>
+  <data name="Detail_Summary" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Detail_Affected" xml:space="preserve"><value>Versiones afectadas y corregidas</value></data>
+  <data name="Detail_AffectedNote" xml:space="preserve"><value>Datos del registro CVE. Los avisos de cada distribución se añadirán en la fase 2.</value></data>
+  <data name="Detail_NoAffected" xml:space="preserve"><value>El registro no indica productos ni versiones. No se puede saber si te afecta.</value></data>
+  <data name="Detail_ShowAll" xml:space="preserve"><value>Mostrar las {0} filas</value></data>
+  <data name="Detail_Scores" xml:space="preserve"><value>Puntuaciones</value></data>
+  <data name="Detail_NoScore" xml:space="preserve"><value>El registro no trae CVSS</value></data>
+  <data name="Detail_Percentile" xml:space="preserve"><value>{0} · percentil {1}</value></data>
+  <data name="Detail_KevListed" xml:space="preserve"><value>En el catálogo desde el {0}</value></data>
+  <data name="Detail_KevRansomware" xml:space="preserve"><value>Usado en ataques de ransomware</value></data>
+  <data name="Detail_KevDue" xml:space="preserve"><value>Plazo de CISA: {0}</value></data>
+  <data name="Detail_KevNot" xml:space="preserve"><value>No figura</value></data>
+  <data name="Detail_KevAction" xml:space="preserve"><value>Acción que pide CISA</value></data>
+  <data name="Detail_Exploits" xml:space="preserve"><value>Exploits públicos</value></data>
+  <data name="Detail_ExploitsNote" xml:space="preserve"><value>Solo se muestran el título y el enlace. La aplicación no descarga ni ejecuta exploits.</value></data>
+  <data name="Detail_References" xml:space="preserve"><value>Referencias</value></data>
+  <data name="Detail_KevBadge" xml:space="preserve"><value>KEV · explotado</value></data>
+  <data name="Detail_ExploitBadge" xml:space="preserve"><value>Exploit público</value></data>
+  <data name="Detail_OpenRecord" xml:space="preserve"><value>Abrir en cve.org</value></data>
+  <data name="Status_Affected" xml:space="preserve"><value>Afectado</value></data>
+  <data name="Status_Unaffected" xml:space="preserve"><value>No afectado</value></data>
+  <data name="Status_Unknown" xml:space="preserve"><value>Sin determinar</value></data>
+  <data name="Range_Any" xml:space="preserve"><value>Sin versiones comparables</value></data>
+  <data name="Range_Whole" xml:space="preserve"><value>Todo el producto</value></data>
+  <data name="Range_Exact" xml:space="preserve"><value>{0}</value></data>
+  <data name="Range_All" xml:space="preserve"><value>Todas las versiones</value></data>
+  <data name="Range_From" xml:space="preserve"><value>Desde {0}</value></data>
+  <data name="Range_Before" xml:space="preserve"><value>Anteriores a {0}</value></data>
+  <data name="Range_UpTo" xml:space="preserve"><value>Hasta {0} incluida</value></data>
+  <data name="Range_FromBefore" xml:space="preserve"><value>Desde {0}, anteriores a {1}</value></data>
+  <data name="Range_FromUpTo" xml:space="preserve"><value>Desde {0} hasta {1} incluida</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>No se pudo abrir la base de datos local en {0}</value></data>
+</root>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/CentinelaCVE.Desktop/CentinelaCVE.Desktop.csproj" />
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <Using Include="Xunit" />
+    <Compile Include="../CentinelaCVE.Infrastructure.Tests/TestEnvironment.cs" Link="TestEnvironment.cs" />
+    <Content Include="../CentinelaCVE.Infrastructure.Tests/Fixtures/**" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

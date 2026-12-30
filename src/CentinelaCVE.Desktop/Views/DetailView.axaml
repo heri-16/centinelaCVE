@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.DetailView"
+             x:DataType="vm:DetailViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10" VerticalAlignment="Top">
+          <Button Content="{l:T Detail_OpenRecord}" Tag="{Binding RecordUrl}" />
+          <Button Content="{l:T Detail_Back}" Command="{Binding BackCommand}" />
+        </StackPanel>
+        <StackPanel Margin="0,0,16,0">
+          <SelectableTextBlock FontSize="26" FontWeight="Bold" Text="{Binding Id}" />
+          <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontSize="16" />
+          <TextBlock Classes="muted" Text="{Binding Dates}" />
+        </StackPanel>
+      </DockPanel>
+
+      <StackPanel IsVisible="{Binding IsLoading}" Spacing="8">
+        <TextBlock Classes="muted" Text="{l:T Detail_Loading}" />
+        <ProgressBar IsIndeterminate="True" Height="4" />
+      </StackPanel>
+      <Border Classes="card" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"><TextBlock Text="{Binding Message}" /></Border>
+
+      <StackPanel IsVisible="{Binding IsLoaded}" Spacing="20">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <c:Badge Text="{Binding Severity}" Kind="{Binding SeverityKind}" />
+          <c:Badge Text="{l:T Detail_KevBadge}" Kind="Critical" IsVisible="{Binding IsKev}" />
+          <c:Badge Text="{l:T Detail_ExploitBadge}" Kind="High" IsVisible="{Binding HasExploit}" />
+          <c:Badge Text="{l:T Detail_Rejected}" Kind="Neutral" IsVisible="{Binding IsRejected}" />
+        </StackPanel>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Summary}" />
+            <TextBlock Text="{l:T Detail_RejectedText}" IsVisible="{Binding IsRejected}" />
+            <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Scores}" />
+            <StackPanel>
+              <Grid ColumnDefinitions="110,5*,3*" ColumnSpacing="12" Margin="12,0,12,10">
+                <TextBlock Classes="head" Text="{l:T Column_Metric}" />
+                <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Value}" />
+                <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_SourceDate}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Metrics}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:MetricRow">
+                    <Border Classes="row">
+                      <Grid ColumnDefinitions="110,5*,3*" ColumnSpacing="12">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="2" Text="{Binding Source}" TextWrapping="Wrap" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <StackPanel IsVisible="{Binding KevAction, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Spacing="4">
+              <TextBlock Text="{l:T Detail_KevAction}" FontWeight="SemiBold" />
+              <SelectableTextBlock Text="{Binding KevAction}" TextWrapping="Wrap" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Affected}" />
+            <TextBlock Classes="muted" Text="{l:T Detail_AffectedNote}" TextWrapping="Wrap" />
+            <TextBlock Text="{l:T Detail_NoAffected}" IsVisible="{Binding HasNoRanges}" TextWrapping="Wrap" />
+            <StackPanel IsVisible="{Binding !HasNoRanges}">
+              <Grid ColumnDefinitions="4*,3*,130" ColumnSpacing="12" Margin="12,0,12,10">
+                <TextBlock Classes="head" Text="{l:T Column_Product}" />
+                <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_Versions}" />
+                <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_State}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Ranges}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RangeRow">
+                    <Border Classes="row">
+                      <Grid ColumnDefinitions="4*,3*,130" ColumnSpacing="12">
+                        <TextBlock Text="{Binding Product}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Versions}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <c:Badge Grid.Column="2" Text="{Binding State}" Kind="{Binding Kind}" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Content="{Binding ShowAllText}" Command="{Binding ShowAllCommand}" Margin="0,12,0,0"
+                      IsVisible="{Binding ShowAllText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding Exploits.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Exploits}" />
+            <TextBlock Classes="muted" Text="{l:T Detail_ExploitsNote}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Exploits}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LinkRow">
+                  <StackPanel Margin="0,0,0,8">
+                    <Button Classes="link" Tag="{Binding Url}" ToolTip.Tip="{Binding Url}" HorizontalAlignment="Left">
+                      <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                    </Button>
+                    <TextBlock Classes="muted" Text="{Binding Note}" FontSize="13" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding References.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_References}" />
+            <ItemsControl ItemsSource="{Binding References}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LinkRow">
+                  <StackPanel Margin="0,0,0,8">
+                    <Button Classes="link" Tag="{Binding Url}" ToolTip.Tip="{Binding Url}" HorizontalAlignment="Left">
+                      <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                    </Button>
+                    <TextBlock Classes="muted" Text="{Binding Note}" FontSize="13" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

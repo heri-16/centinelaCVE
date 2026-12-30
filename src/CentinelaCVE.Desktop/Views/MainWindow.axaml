@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+        xmlns:l="using:CentinelaCVE.Desktop.Localization"
+        x:Class="CentinelaCVE.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="CentinelaCVE" Width="1280" Height="820" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="220,*">
+    <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Padding="12,20">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="CentinelaCVE" FontSize="18" FontWeight="Bold" Margin="14,0,0,16" />
+        <StackPanel DockPanel.Dock="Bottom" Spacing="10">
+          <Button Content="{l:T Nav_Theme}" Command="{Binding ToggleThemeCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,0" FontSize="13" />
+          <TextBlock Classes="muted" Text="{Binding Version}" FontSize="13" Margin="14,0" />
+        </StackPanel>
+        <ListBox x:Name="Nav" Classes="nav" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavItem"><TextBlock Text="{Binding Title}" FontSize="15" /></DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+    <Panel Grid.Column="1">
+      <ContentControl Content="{Binding Page}" IsVisible="{Binding StartupError, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+      <TextBlock Text="{Binding StartupError}" IsVisible="{Binding StartupError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="32" FontSize="16" />
+    </Panel>
+  </Grid>
+</Window>

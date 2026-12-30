@@ -1,0 +1,72 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:v="using:CentinelaCVE.Desktop.Views"
+             x:Class="CentinelaCVE.Desktop.App"
+             Name="CentinelaCVE"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary x:Key="Light">
+        <SolidColorBrush x:Key="Bg" Color="#F6F7F8" />
+        <SolidColorBrush x:Key="Card" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="Ink" Color="#17212B" />
+        <SolidColorBrush x:Key="Muted" Color="#55626F" />
+        <SolidColorBrush x:Key="Line" Color="#DBE0E5" />
+        <SolidColorBrush x:Key="Accent" Color="#0B5A70" />
+        <SolidColorBrush x:Key="AccentSoft" Color="#E1EFF3" />
+        <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="CriticalFg" Color="#9C1C1C" />
+        <SolidColorBrush x:Key="CriticalBg" Color="#FBE6E4" />
+        <SolidColorBrush x:Key="HighFg" Color="#8A4200" />
+        <SolidColorBrush x:Key="HighBg" Color="#FDEBD9" />
+        <SolidColorBrush x:Key="MediumFg" Color="#665200" />
+        <SolidColorBrush x:Key="MediumBg" Color="#FAF1CC" />
+        <SolidColorBrush x:Key="LowFg" Color="#2A5877" />
+        <SolidColorBrush x:Key="LowBg" Color="#E2EEF6" />
+        <SolidColorBrush x:Key="OkFg" Color="#17603A" />
+        <SolidColorBrush x:Key="OkBg" Color="#DFF2E6" />
+        <SolidColorBrush x:Key="NeutralFg" Color="#55626F" />
+        <SolidColorBrush x:Key="NeutralBg" Color="#ECEFF2" />
+      </ResourceDictionary>
+      <ResourceDictionary x:Key="Dark">
+        <SolidColorBrush x:Key="Bg" Color="#12181E" />
+        <SolidColorBrush x:Key="Card" Color="#1A2229" />
+        <SolidColorBrush x:Key="Ink" Color="#E6EBEF" />
+        <SolidColorBrush x:Key="Muted" Color="#A3B0BC" />
+        <SolidColorBrush x:Key="Line" Color="#303B45" />
+        <SolidColorBrush x:Key="Accent" Color="#6CC3DA" />
+        <SolidColorBrush x:Key="AccentSoft" Color="#1D3841" />
+        <SolidColorBrush x:Key="OnAccent" Color="#0C1A20" />
+        <SolidColorBrush x:Key="CriticalFg" Color="#FFB0A8" />
+        <SolidColorBrush x:Key="CriticalBg" Color="#4A1F1F" />
+        <SolidColorBrush x:Key="HighFg" Color="#FFC58C" />
+        <SolidColorBrush x:Key="HighBg" Color="#47300F" />
+        <SolidColorBrush x:Key="MediumFg" Color="#EEDB86" />
+        <SolidColorBrush x:Key="MediumBg" Color="#3D3610" />
+        <SolidColorBrush x:Key="LowFg" Color="#A9D1EE" />
+        <SolidColorBrush x:Key="LowBg" Color="#1D3547" />
+        <SolidColorBrush x:Key="OkFg" Color="#97DCB2" />
+        <SolidColorBrush x:Key="OkBg" Color="#193B28" />
+        <SolidColorBrush x:Key="NeutralFg" Color="#A3B0BC" />
+        <SolidColorBrush x:Key="NeutralBg" Color="#28323B" />
+      </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:DashboardViewModel"><v:DashboardView /></DataTemplate>
+    <DataTemplate DataType="vm:SearchViewModel"><v:SearchView /></DataTemplate>
+    <DataTemplate DataType="vm:DetailViewModel"><v:DetailView /></DataTemplate>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0B5A70" />
+        <ColorPaletteResources x:Key="Dark" Accent="#6CC3DA" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://CentinelaCVE/Styles/Common.axaml" />
+  </Application.Styles>
+</Application>

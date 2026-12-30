@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CentinelaCVE.Core/CentinelaCVE.Core.csproj" />
+    <Project Path="src/CentinelaCVE.Desktop/CentinelaCVE.Desktop.csproj" />
+    <Project Path="src/CentinelaCVE.Infrastructure/CentinelaCVE.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CentinelaCVE.Core.Tests/CentinelaCVE.Core.Tests.csproj" />
+    <Project Path="tests/CentinelaCVE.Desktop.Tests/CentinelaCVE.Desktop.Tests.csproj" />
+    <Project Path="tests/CentinelaCVE.Infrastructure.Tests/CentinelaCVE.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
