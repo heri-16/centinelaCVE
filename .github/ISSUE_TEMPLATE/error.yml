@@ -1,0 +1,41 @@
+name: Error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Quita los datos privados: nombres de equipos, inventario, tokens o claves. Si es un fallo de seguridad, sigue SECURITY.md y no abras este issue."
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasó y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para repetirlo
+      placeholder: "1. Abro Inventario\n2. Pulso Importar\n3. …"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de CentinelaCVE
+      description: Aparece abajo a la izquierda en la ventana
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribución y escritorio
+      placeholder: Ubuntu 24.04, GNOME
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Cómo lo instalaste
+      options: [.deb, AppImage, Desde el código]
+    validations:
+      required: true

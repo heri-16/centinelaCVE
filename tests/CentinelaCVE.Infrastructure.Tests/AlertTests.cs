@@ -312,10 +312,16 @@ public sealed class AlertTests : IDisposable
         var folder = Path.Combine(_env.Paths.Root, "units");
         var calls = new List<string>();
         var result = 0;
-        var agent = new AgentInstaller(folder, AgentInstaller.Quote("/opt/con espacio/100%$/agente"), (a, _) => { calls.Add(string.Join(' ', a)); return Task.FromResult(result); });
+        var agent = new AgentInstaller(folder, "/opt/con espacio/100%$/agente", (a, _) => { calls.Add(string.Join(' ', a)); return Task.FromResult(result); });
         await agent.EnableAsync(Ct);
         Assert.True(agent.IsInstalled);
         Assert.Contains("ExecStart=\"/opt/con espacio/100%%$$/agente\"\n", await File.ReadAllTextAsync(Path.Combine(folder, "centinelacve-agent.service"), Ct));
+        Assert.Contains("ConditionPathExists=/opt/con espacio/100%%$/agente\n", agent.ServiceUnit());
+        Assert.Contains("\nNoNewPrivileges=yes\n", agent.ServiceUnit());
+        // Mounting an AppImage needs a program with its own privileges.
+        var image = new AgentInstaller(folder, "/opt/C.AppImage", isAppImage: true).ServiceUnit();
+        Assert.Contains("ExecStart=\"/opt/C.AppImage\" --agent\n", image);
+        Assert.DoesNotContain("NoNewPrivileges=", image);
         Assert.Equal(["daemon-reload", "enable --now centinelacve-agent.timer"], calls);
         calls.Clear();
         await agent.RefreshAsync(Ct);

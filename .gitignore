@@ -4,6 +4,7 @@ obj/
 .idea/
 *.user
 TestResults/
+artifacts/
 *.db
 *.db-shm
 *.db-wal

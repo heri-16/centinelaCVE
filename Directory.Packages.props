@@ -9,6 +9,7 @@
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.2" />
     <PackageVersion Include="Anthropic" Version="13.25.0" />
+    <PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
     <PackageVersion Include="MailKit" Version="5.2.1" />
     <PackageVersion Include="Tmds.DBus.Protocol" Version="0.94.1" />
     <PackageVersion Include="SharpCompress" Version="1.0.0" />

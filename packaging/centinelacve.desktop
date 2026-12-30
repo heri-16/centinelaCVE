@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=CentinelaCVE
+GenericName=Vulnerability intelligence
+GenericName[es]=Inteligencia de vulnerabilidades
+Comment=Check whether your software is affected by known vulnerabilities
+Comment[es]=Comprueba si tu software está afectado por vulnerabilidades conocidas
+Exec=centinelacve
+Icon=centinelacve
+Terminal=false
+Categories=System;Security;
+Keywords=CVE;KEV;EPSS;security;seguridad;vulnerabilidad;
+StartupWMClass=CentinelaCVE

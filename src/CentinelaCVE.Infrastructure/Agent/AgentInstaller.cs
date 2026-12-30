@@ -8,7 +8,7 @@ public sealed class AgentUnavailableException() : Exception("systemd is not avai
 /// Registers the background agent as a systemd user timer, without root. The timer wakes a short process,
 /// so nothing stays in memory between checks.
 /// </summary>
-public sealed class AgentInstaller(string? unitFolder = null, string? command = null, Func<string[], CancellationToken, Task<int>>? systemctl = null)
+public sealed class AgentInstaller(string? unitFolder = null, string? program = null, Func<string[], CancellationToken, Task<int>>? systemctl = null, bool? isAppImage = null)
 {
     public const string Name = "centinelacve-agent";
 
@@ -21,10 +21,10 @@ public sealed class AgentInstaller(string? unitFolder = null, string? command = 
     public bool IsInstalled => File.Exists(TimerFile);
 
     /// <summary>An AppImage is mounted at a different path every time, so the unit must point to the file itself.</summary>
-    public static string DefaultCommand() =>
-        Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } image && File.Exists(image)
-            ? Quote(image) + " --agent"
-            : Quote(Path.Combine(AppContext.BaseDirectory, "CentinelaCVE.Agent"));
+    private static string? AppImage() => Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } image && File.Exists(image) ? image : null;
+
+    private readonly string _program = program ?? AppImage() ?? Path.Combine(AppContext.BaseDirectory, "CentinelaCVE.Agent");
+    private readonly bool _isAppImage = isAppImage ?? (program is null && AppImage() is not null);
 
     /// <summary>systemd expands "%" and "$" and splits by spaces.</summary>
     public static string Quote(string text) =>
@@ -39,14 +39,16 @@ public sealed class AgentInstaller(string? unitFolder = null, string? command = 
         return $"""
             [Unit]
             Description=CentinelaCVE: sincronización y avisos de vulnerabilidades
+            # Silent once the application has been removed.
+            ConditionPathExists={_program.Replace("%", "%%")}
 
             [Service]
             Type=oneshot
-            ExecStart={command ?? DefaultCommand()}
+            ExecStart={Quote(_program)}{(_isAppImage ? " --agent" : "")}
             {string.Concat(variables)}TimeoutStartSec=2h
             Nice=10
             IOSchedulingClass=idle
-            NoNewPrivileges=yes
+            {(_isAppImage ? "# An AppImage is mounted with fusermount, which needs its own privileges." : "NoNewPrivileges=yes")}
 
             """;
     }

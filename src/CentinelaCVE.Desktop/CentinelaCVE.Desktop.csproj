@@ -6,6 +6,9 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
+    <AvaloniaResource Include="../../packaging/icons/256.png" Link="Assets/icon.png" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Its executable is copied next to this one, where the systemd unit looks for it. -->
     <ProjectReference Include="../CentinelaCVE.Agent/CentinelaCVE.Agent.csproj" />
     <ProjectReference Include="../CentinelaCVE.Infrastructure/CentinelaCVE.Infrastructure.csproj" />

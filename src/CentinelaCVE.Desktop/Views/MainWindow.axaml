@@ -4,7 +4,7 @@
         xmlns:l="using:CentinelaCVE.Desktop.Localization"
         x:Class="CentinelaCVE.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="CentinelaCVE" Width="1280" Height="820" MinWidth="1000" MinHeight="560"
+        Title="CentinelaCVE" Icon="avares://CentinelaCVE/Assets/icon.png" Width="1280" Height="820" MinWidth="1000" MinHeight="560"
         WindowStartupLocation="CenterScreen">
   <Grid ColumnDefinitions="220,*">
     <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Padding="12,20">

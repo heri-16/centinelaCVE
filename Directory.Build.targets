@@ -1,0 +1,10 @@
+<Project>
+  <!-- Avalonia.BuildServices reports every build to its publisher. This project sends no telemetry, not even while building. -->
+  <Target Name="AvaloniaStats" />
+
+  <!-- The packages carry their own ICU: each distribution names and numbers its version differently, and .NET does not start without one. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64' And '$(OutputType)' != 'Library'">
+    <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" />
+    <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="72.1.0.3" />
+  </ItemGroup>
+</Project>

@@ -3,7 +3,36 @@
 Aplicación de escritorio, defensiva y de código abierto, para consultar vulnerabilidades (CVE) en tu propio equipo.
 Funciona sin internet con una base local, no usa telemetría y no necesita root.
 
-**Estado:** en desarrollo. Fase 5 de 6: base local, Panel, Buscador, Detalle, «¿Soy vulnerable?», Inventario, Alertas y noticias, Asistente y Ajustes.
+![Panel con el resumen del inventario y lo que conviene corregir primero](docs/capturas/panel.png)
+
+- **Comprueba** si una versión concreta es vulnerable, según los avisos de tu distribución y no solo por el número.
+- **Vigila** los paquetes de este equipo y de los que importes, y avisa de cada fallo nuevo.
+- **Ordena** lo urgente: primero lo que ya se explota (KEV), luego la probabilidad (EPSS) y después la gravedad (CVSS).
+- **Muestra** siempre la fuente y la fecha. Si faltan datos, lo dice en vez de dar algo por seguro.
+
+Versión 0.1.0, la primera. Funciona en Linux de 64 bits (x86-64); Windows está previsto para más adelante.
+
+## Instalar
+
+Los paquetes incluyen todo lo necesario; no hace falta instalar .NET.
+
+**Ubuntu, Debian, Kali y derivadas:** abre el archivo `.deb` con el instalador de tu escritorio. CentinelaCVE aparece en el menú de aplicaciones.
+
+**Otras distribuciones:** usa el AppImage. En las propiedades del archivo marca «Permitir ejecutar como programa» y ábrelo con doble clic. Guárdalo en un sitio fijo si vas a activar los avisos con la ventana cerrada.
+
+La primera vez pulsa «Sincronizar ahora» en el Panel. Descarga unos 750 MB, tarda varios minutos y ocupa alrededor de 1 GB.
+
+Antes de desinstalar, desmarca «Seguir avisando con la ventana cerrada» en Ajustes para retirar también el temporizador. Tus datos quedan en `~/.local/share/CentinelaCVE`; borra esa carpeta si no los quieres.
+
+## Capturas
+
+| | |
+|---|---|
+| ![Resultado de una comprobación](docs/capturas/soy-vulnerable.png) ¿Soy vulnerable? | ![Ficha de un CVE](docs/capturas/detalle.png) Detalle de un CVE |
+| ![Lista de equipos](docs/capturas/inventario.png) Inventario | ![Avisos y titulares](docs/capturas/alertas.png) Alertas y noticias |
+| ![Resultados de búsqueda](docs/capturas/buscador.png) Buscador | ![Panel en tema oscuro](docs/capturas/panel-oscuro.png) Tema oscuro |
+
+Los datos de vulnerabilidades son reales; las empresas y los equipos son inventados.
 
 ## ¿Soy vulnerable?
 
@@ -75,10 +104,10 @@ Requiere el SDK de .NET 10.
 ```
 dotnet run --project src/CentinelaCVE.Desktop
 dotnet test
+packaging/build.sh
 ```
 
-La primera sincronización descarga unos 750 MB. La base local ocupa alrededor de 1 GB.
-Los datos se guardan en `~/.local/share/CentinelaCVE`.
+Mira [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer un cambio y [SECURITY.md](SECURITY.md) para avisar de un fallo de seguridad.
 
 ## Datos y atribuciones
 
@@ -99,4 +128,4 @@ La aplicación obtiene los datos de su origen y no los redistribuye.
 
 ## Licencia
 
-[GPL-3.0](LICENSE) o posterior.
+[GPL-3.0](LICENSE) o posterior. Los componentes incluidos usan licencias compatibles (MIT, Apache-2.0, ICU y OFL); los paquetes llevan el texto de todas en `THIRD-PARTY-NOTICES.txt`.

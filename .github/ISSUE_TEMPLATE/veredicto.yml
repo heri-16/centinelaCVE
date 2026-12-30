@@ -1,0 +1,47 @@
+name: Veredicto incorrecto
+description: El resultado no coincide con el aviso oficial
+labels: [veredicto]
+body:
+  - type: markdown
+    attributes:
+      value: "Un «NO AFECTADO» falso es lo más grave que puede hacer esta aplicación. Gracias por avisar."
+  - type: input
+    id: cve
+    attributes:
+      label: CVE
+      placeholder: CVE-2024-6387
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Plataforma
+      placeholder: Ubuntu 22.04
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Paquete y versión exacta
+      placeholder: "openssh-server 1:8.9p1-3ubuntu0.10"
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: Resultado que da
+      options: [NO AFECTADO, VULNERABLE, SIN DATOS SUFICIENTES]
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Explicación, fuente y fecha que muestra
+    validations:
+      required: true
+  - type: input
+    id: advisory
+    attributes:
+      label: Enlace al aviso oficial que dice otra cosa
+    validations:
+      required: true
