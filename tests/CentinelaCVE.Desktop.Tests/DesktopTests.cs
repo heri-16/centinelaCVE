@@ -7,6 +7,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.VisualTree;
 using CentinelaCVE.Core;
+using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Desktop.ViewModels;
@@ -125,6 +126,62 @@ public sealed class DesktopTests : IDisposable
         window.Close();
     }
 
+    [AvaloniaFact]
+    public async Task DownloadsThePlatformThenGivesTheVerdict()
+    {
+        var (main, window) = await StartAsync(true);
+        main.Selected = main.Items[2];
+        var check = main.Check;
+        await check.CheckCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Check_NeedsPlatform"), check.InputError);
+
+        check.Platform = check.Platforms.Single(p => p.Value.Id == "ubuntu:22.04");
+        check.Package = "openssh-server";
+        check.Version = "1:8.9p1-3ubuntu0.10";
+        check.Cve = "6387";
+        await check.CheckCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Check_BadCve"), check.InputError);
+
+        check.Cve = "cve-2024-6387";
+        await check.CheckCommand.ExecuteAsync(null);
+        Assert.True(check.NeedsDownload);
+        Assert.Equal(BadgeKind.Medium, check.VerdictKind);
+
+        await check.DownloadCommand.ExecuteAsync(null);
+        Assert.Equal(L.Get("Check_DownloadFailed"), check.Status);
+        Assert.Equal(L.Get("Verdict_InsufficientData"), check.Verdict);
+
+        _env.Server.Serve("https://security-metadata.canonical.com/oval/com.ubuntu.jammy.cve.oval.xml.bz2", TestEnvironment.Fixture("ubuntu-jammy.oval.xml.bz2"));
+        await check.DownloadCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        Assert.Contains("NO AFECTADO", Texts(window));
+        Assert.Contains("8.9p1", check.Backport);
+        Assert.Contains(check.Facts, f => f.Value == "openssh");
+
+        check.Version = "1:8.9p1-3ubuntu0.7";
+        check.Cve = null;
+        await check.CheckCommand.ExecuteAsync(null);
+        window.UpdateLayout();
+        Assert.Contains("VULNERABLE", Texts(window));
+        Assert.Equal("CVE-2024-6387", Assert.Single(check.Rows).Name);
+
+        check.Platform = check.Platforms.Single(p => p.Value.Id == "kali");
+        check.Version = "1:9.6p1-1";
+        _env.Server.Serve("https://security-tracker.debian.org/tracker/data/json", TestEnvironment.Fixture("debian-tracker.json"));
+        await check.CheckCommand.ExecuteAsync(null);
+        await check.DownloadCommand.ExecuteAsync(null); // The package index is not served: the tracker alone must not be enough.
+        Assert.Equal(L.Get("Verdict_InsufficientData"), check.Verdict);
+
+        await main.OpenCveAsync(new CveId(2024, 6387));
+        var detail = Assert.IsType<DetailViewModel>(main.Page);
+        Assert.Equal("Ubuntu 22.04 · openssh", detail.Distros.Last().Product);
+        detail.BackCommand.Execute(null);
+        Assert.Same(check, main.Page);
+        await main.Dashboard.LoadAsync();
+        Assert.Contains(main.Dashboard.Sources, s => s.Name == "Avisos de Ubuntu 22.04");
+        window.Close();
+    }
+
     [Fact]
     public void PublisherDatesDoNotShiftWithTheTimeZone() =>
         Assert.Equal("21/12/2026", Display.Date(new DateTime(2026, 12, 21, 0, 0, 0, DateTimeKind.Utc)));
@@ -159,7 +216,10 @@ public sealed class DesktopTests : IDisposable
             .Concat(Enum.GetNames<Severity>().Select(s => "Severity_" + s))
             .Concat(Enum.GetNames<AffectedStatus>().Select(s => "Status_" + s))
             .Concat(Enum.GetValues<SyncErrorKind>().Where(e => e != SyncErrorKind.None).Select(e => "Error_" + e))
-            .Concat(SourceIds.All.Select(s => "Source_" + s));
+            .Concat(SourceIds.Core.Append("debian").Select(s => "Source_" + s))
+            .Concat(Enum.GetNames<Verdict>().Select(v => "Verdict_" + v))
+            .Concat(Enum.GetNames<StatementKind>().Select(s => "Statement_" + s))
+            .Concat(Enum.GetNames<Reason>().Select(r => "Reason_" + r));
         Assert.Equal([], used.Distinct().Except(known));
     }
 }

@@ -26,6 +26,11 @@ public partial class SearchView : UserControl
     public SearchView() => AvaloniaXamlLoader.Load(this);
 }
 
+public partial class VulnerableView : UserControl
+{
+    public VulnerableView() => AvaloniaXamlLoader.Load(this);
+}
+
 public partial class DetailView : UserControl
 {
     public DetailView()

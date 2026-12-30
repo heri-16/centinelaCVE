@@ -36,7 +36,8 @@ public sealed partial class DashboardViewModel(AppServices services) : Observabl
             CveCount = summary.Cves.ToString("N0", CultureInfo.CurrentCulture);
             KevCount = summary.Kev.ToString("N0", CultureInfo.CurrentCulture);
             IsEmpty = summary.Cves == 0;
-            Sources = [.. SourceIds.All.Select(id => Row(id, summary.Sources.GetValueOrDefault(id)))];
+            var ids = await Task.Run(() => services.Platforms.GetIdsAsync());
+            Sources = [.. ids.Select(id => Row(id, summary.Sources.GetValueOrDefault(id)))];
             HasError = false;
         }
         catch (Exception)
@@ -54,7 +55,7 @@ public sealed partial class DashboardViewModel(AppServices services) : Observabl
             { LastSuccessAt: not null } => (L.Get("SourceState_Ok"), BadgeKind.Ok),
             _ => (L.Get("SourceState_Never"), BadgeKind.Neutral),
         };
-        return new SourceRow(L.Get("Source_" + id), state, kind, Display.Date(s?.DataDate), Display.DateAndTime(s?.LastSuccessAt));
+        return new SourceRow(Display.Source(id), state, kind, Display.Date(s?.DataDate), Display.DateAndTime(s?.LastSuccessAt));
     }
 
     private bool CanSync() => !IsSyncing;
@@ -69,7 +70,7 @@ public sealed partial class DashboardViewModel(AppServices services) : Observabl
         var progress = new Progress<SyncProgress>(Report);
         try
         {
-            var outcome = await Task.Run(() => services.Sync.RunAsync(progress, cts.Token));
+            var outcome = await Task.Run(async () => await services.Sync.RunAsync(await services.Platforms.CreateAsync(cts.Token), progress, cts.Token));
             IsSyncing = false;
             Status = L.Get(outcome switch
             {
@@ -109,7 +110,7 @@ public sealed partial class DashboardViewModel(AppServices services) : Observabl
             return;
         }
 
-        Status = L.Format("Sync_" + p.Stage, L.Get("Source_" + p.Source));
+        Status = L.Format("Sync_" + p.Stage, Display.Source(p.Source));
         IsIndeterminate = p.Fraction is null;
         Progress = (p.Fraction ?? 0) * 100;
     }

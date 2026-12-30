@@ -1,4 +1,5 @@
 using CentinelaCVE.Infrastructure;
+using CentinelaCVE.Infrastructure.Checks;
 using CentinelaCVE.Infrastructure.Data;
 using CentinelaCVE.Infrastructure.Queries;
 using CentinelaCVE.Infrastructure.Settings;
@@ -17,14 +18,18 @@ public sealed class AppServices
         Queries = new CatalogQueries(Database);
         Settings = new SettingsStore(Database);
         var http = new HttpFetcher(client ?? HttpFetcher.CreateClient());
-        // Small feeds first: they finish in seconds, the first CVE List import takes minutes.
-        Sync = new SyncService(Database, paths,
-            [new KevSource(http), new EpssSource(http), new ExploitDbSource(http), new CveListSource(http, paths, TimeProvider.System)], TimeProvider.System);
+        Platforms = new PlatformSources(http, paths, Settings, TimeProvider.System);
+        Checker = new VulnerabilityChecker(Database);
+        Online = new OnlineLookup(http, Database, TimeProvider.System);
+        Sync = new SyncService(Database, paths, TimeProvider.System);
     }
 
     public AppPaths Paths { get; }
     public Database Database { get; }
     public CatalogQueries Queries { get; }
     public SettingsStore Settings { get; }
+    public PlatformSources Platforms { get; }
+    public VulnerabilityChecker Checker { get; }
+    public OnlineLookup Online { get; }
     public SyncService Sync { get; }
 }

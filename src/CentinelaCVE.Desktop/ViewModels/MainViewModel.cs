@@ -23,7 +23,8 @@ public sealed partial class MainViewModel : ObservableObject
         _services = services;
         Dashboard = new DashboardViewModel(services);
         Search = new SearchViewModel(services.Queries, id => _ = OpenCveAsync(id));
-        Items = [new(L.Get("Nav_Dashboard"), Dashboard), new(L.Get("Nav_Search"), Search)];
+        Check = new VulnerableViewModel(services, id => _ = OpenCveAsync(id));
+        Items = [new(L.Get("Nav_Dashboard"), Dashboard), new(L.Get("Nav_Search"), Search), new(L.Get("Nav_Check"), Check)];
         Version = L.Format("Nav_Version", typeof(MainViewModel).Assembly.GetName().Version?.ToString(3));
         _selected = Items[0];
         _page = Dashboard;
@@ -31,6 +32,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public DashboardViewModel Dashboard { get; }
     public SearchViewModel Search { get; }
+    public VulnerableViewModel Check { get; }
     public IReadOnlyList<NavItem> Items { get; }
     public string Version { get; }
 
@@ -61,7 +63,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public async Task OpenCveAsync(CveId id)
     {
-        var detail = new DetailViewModel(_services.Queries, id, () => Page = Search);
+        var detail = new DetailViewModel(_services.Queries, id, ReturnToSection);
         Page = detail;
         await detail.LoadAsync();
     }

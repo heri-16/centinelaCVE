@@ -1,4 +1,5 @@
 using CentinelaCVE.Core;
+using CentinelaCVE.Core.Verdicts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -79,6 +80,62 @@ public sealed class ExploitRef
     public bool Verified { get; set; }
 }
 
+/// <summary>What a distribution says about a CVE in one of its source packages.</summary>
+public sealed class DistroStatus
+{
+    public long Id { get; set; }
+    public long CveKey { get; set; }
+    /// <summary>"ubuntu", "debian" or "redhat".</summary>
+    public string Distro { get; set; } = "";
+    public string Release { get; set; } = "";
+    public string Package { get; set; } = "";
+    public StatementKind Status { get; set; }
+    public string? FixedVersion { get; set; }
+    public string? Pocket { get; set; }
+    /// <summary>Set when the row was fetched on request for a single CVE instead of by a full sync.</summary>
+    public DateTime? FetchedOnline { get; set; }
+}
+
+/// <summary>Distributions track source packages, but users know the names of the installed (binary) ones.</summary>
+public sealed class DistroPackage
+{
+    public string Distro { get; set; } = "";
+    public string Release { get; set; } = "";
+    public string Binary { get; set; } = "";
+    public string Source { get; set; } = "";
+    /// <summary>Whether the version of the binary can be compared with the ones published for the source.</summary>
+    public VersionOrigin Origin { get; set; }
+}
+
+/// <summary>An OSV record: GitHub, PyPA and other library advisories, and Red Hat errata.</summary>
+public sealed class Advisory
+{
+    public long Id { get; set; }
+    public string Name { get; set; } = "";
+    /// <summary>OSV database it was downloaded from, such as "PyPI" or "Red Hat".</summary>
+    public string Database { get; set; } = "";
+    public string? Title { get; set; }
+    public DateTime? PublishedAt { get; set; }
+}
+
+public sealed class AdvisoryCve
+{
+    public long AdvisoryId { get; set; }
+    public long CveKey { get; set; }
+}
+
+public sealed class AdvisoryRange
+{
+    public long Id { get; set; }
+    public long AdvisoryId { get; set; }
+    public string Ecosystem { get; set; } = "";
+    public string Package { get; set; } = "";
+    public string? Introduced { get; set; }
+    public string? Fixed { get; set; }
+    public string? LastAffected { get; set; }
+    public string? Pocket { get; set; }
+}
+
 public enum SyncErrorKind { None = 0, Network, RateLimited, InvalidData, DiskSpace, Unexpected }
 
 public sealed class SourceState
@@ -103,6 +160,11 @@ public sealed class CatalogContext(DbContextOptions<CatalogContext> options) : D
     public DbSet<KevEntry> Kev => Set<KevEntry>();
     public DbSet<EpssScore> Epss => Set<EpssScore>();
     public DbSet<ExploitRef> Exploits => Set<ExploitRef>();
+    public DbSet<DistroStatus> DistroStatuses => Set<DistroStatus>();
+    public DbSet<DistroPackage> DistroPackages => Set<DistroPackage>();
+    public DbSet<Advisory> Advisories => Set<Advisory>();
+    public DbSet<AdvisoryCve> AdvisoryCves => Set<AdvisoryCve>();
+    public DbSet<AdvisoryRange> AdvisoryRanges => Set<AdvisoryRange>();
     public DbSet<SourceState> Sources => Set<SourceState>();
 
     // KEV, EPSS and Exploit-DB may name a CVE before the CVE List does, so there are no foreign keys to Cve.
@@ -125,6 +187,11 @@ public sealed class CatalogContext(DbContextOptions<CatalogContext> options) : D
         b.Entity<KevEntry>(e => { e.ToTable("KevEntry"); e.HasKey(x => x.CveKey); e.Property(x => x.CveKey).ValueGeneratedNever(); });
         b.Entity<EpssScore>(e => { e.ToTable("EpssScore"); e.HasKey(x => x.CveKey); e.Property(x => x.CveKey).ValueGeneratedNever(); });
         b.Entity<ExploitRef>(e => { e.ToTable("ExploitRef"); e.HasKey(x => new { x.CveKey, x.ExploitDbId }); });
+        b.Entity<DistroStatus>(e => { e.ToTable("DistroStatus"); e.HasIndex(x => x.CveKey); e.HasIndex(x => new { x.Distro, x.Release, x.Package }); });
+        b.Entity<DistroPackage>(e => { e.ToTable("DistroPackage"); e.HasKey(x => new { x.Distro, x.Release, x.Binary, x.Source }); });
+        b.Entity<Advisory>(e => { e.ToTable("Advisory"); e.HasIndex(x => new { x.Database, x.Name }).IsUnique(); });
+        b.Entity<AdvisoryCve>(e => { e.ToTable("AdvisoryCve"); e.HasKey(x => new { x.AdvisoryId, x.CveKey }); e.HasIndex(x => x.CveKey); });
+        b.Entity<AdvisoryRange>(e => { e.ToTable("AdvisoryRange"); e.HasIndex(x => x.AdvisoryId); e.HasIndex(x => new { x.Ecosystem, x.Package }); });
         b.Entity<SourceState>(e => { e.ToTable("SourceState"); e.HasKey(x => x.Source); });
     }
 }

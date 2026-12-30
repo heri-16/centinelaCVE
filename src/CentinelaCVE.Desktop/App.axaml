@@ -58,6 +58,7 @@
   <Application.DataTemplates>
     <DataTemplate DataType="vm:DashboardViewModel"><v:DashboardView /></DataTemplate>
     <DataTemplate DataType="vm:SearchViewModel"><v:SearchView /></DataTemplate>
+    <DataTemplate DataType="vm:VulnerableViewModel"><v:VulnerableView /></DataTemplate>
     <DataTemplate DataType="vm:DetailViewModel"><v:DetailView /></DataTemplate>
   </Application.DataTemplates>
   <Application.Styles>

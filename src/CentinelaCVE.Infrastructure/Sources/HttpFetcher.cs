@@ -10,6 +10,7 @@ public sealed record FetchResult(byte[] Content, string? ETag, DateTimeOffset? L
 /// <summary>Bounded, resumable HTTPS downloads. Sends no data about the user or the inventory.</summary>
 public sealed class HttpFetcher(HttpClient client)
 {
+    private const string DatePrefix = "date:";
     private static readonly TimeSpan Stall = TimeSpan.FromSeconds(60);
 
     public static HttpClient CreateClient()
@@ -33,7 +34,10 @@ public sealed class HttpFetcher(HttpClient client)
         using var buffer = new MemoryStream();
         await using var body = await response.Content.ReadAsStreamAsync(ct);
         await CopyAsync(body, buffer, maxBytes, null, ct);
-        return new FetchResult(buffer.ToArray(), response.Headers.ETag?.ToString(), response.Content.Headers.LastModified);
+        // Some servers send no ETag; their date serves the same purpose.
+        var modified = response.Content.Headers.LastModified;
+        var tag = response.Headers.ETag?.ToString() ?? (modified is { } m ? DatePrefix + m.ToString("R") : null);
+        return new FetchResult(buffer.ToArray(), tag, modified);
     }
 
     /// <summary>Opens a body to be read only as far as needed.</summary>
@@ -78,7 +82,8 @@ public sealed class HttpFetcher(HttpClient client)
     {
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (request.RequestUri is not { Scheme: "https" }) throw new ArgumentException("Only HTTPS is allowed", nameof(url));
-        if (etag is not null) request.Headers.TryAddWithoutValidation("If-None-Match", etag);
+        if (etag?.StartsWith(DatePrefix, StringComparison.Ordinal) == true) request.Headers.TryAddWithoutValidation("If-Modified-Since", etag[DatePrefix.Length..]);
+        else if (etag is not null) request.Headers.TryAddWithoutValidation("If-None-Match", etag);
         if (from is not null) request.Headers.Range = new RangeHeaderValue(from, null);
         return await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
     }

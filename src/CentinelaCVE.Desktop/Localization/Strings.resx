@@ -101,7 +101,7 @@
   <data name="Detail_RejectedText" xml:space="preserve"><value>El programa CVE retiró este registro.</value></data>
   <data name="Detail_Summary" xml:space="preserve"><value>Resumen</value></data>
   <data name="Detail_Affected" xml:space="preserve"><value>Versiones afectadas y corregidas</value></data>
-  <data name="Detail_AffectedNote" xml:space="preserve"><value>Datos del registro CVE. Los avisos de cada distribución se añadirán en la fase 2.</value></data>
+  <data name="Detail_AffectedNote" xml:space="preserve"><value>Datos del registro CVE. Una distribución puede haber corregido el fallo en una versión anterior: compruébalo en «¿Soy vulnerable?».</value></data>
   <data name="Detail_NoAffected" xml:space="preserve"><value>El registro no indica productos ni versiones. No se puede saber si te afecta.</value></data>
   <data name="Detail_ShowAll" xml:space="preserve"><value>Mostrar las {0} filas</value></data>
   <data name="Detail_Scores" xml:space="preserve"><value>Puntuaciones</value></data>
@@ -131,4 +131,92 @@
   <data name="Range_FromBefore" xml:space="preserve"><value>Desde {0}, anteriores a {1}</value></data>
   <data name="Range_FromUpTo" xml:space="preserve"><value>Desde {0} hasta {1} incluida</value></data>
   <data name="Startup_Error" xml:space="preserve"><value>No se pudo abrir la base de datos local en {0}</value></data>
+  <data name="Nav_Check" xml:space="preserve"><value>¿Soy vulnerable?</value></data>
+  <data name="Source_ubuntu" xml:space="preserve"><value>Avisos de Ubuntu {0}</value></data>
+  <data name="Source_debian" xml:space="preserve"><value>Debian Security Tracker</value></data>
+  <data name="Source_debian_packages" xml:space="preserve"><value>Paquetes de Debian {0}</value></data>
+  <data name="Source_redhat" xml:space="preserve"><value>Avisos de Red Hat (OSV)</value></data>
+  <data name="Source_osv" xml:space="preserve"><value>OSV y GitHub Advisories: {0}</value></data>
+  <data name="Platform_Upstream" xml:space="preserve"><value>Proyecto original (sin distribución)</value></data>
+  <data name="Platform_Unknown" xml:space="preserve"><value>No lo sé</value></data>
+  <data name="Verdict_Vulnerable" xml:space="preserve"><value>VULNERABLE</value></data>
+  <data name="Verdict_NotAffected" xml:space="preserve"><value>NO AFECTADO</value></data>
+  <data name="Verdict_InsufficientData" xml:space="preserve"><value>SIN DATOS SUFICIENTES</value></data>
+  <data name="Statement_Undetermined" xml:space="preserve"><value>Sin determinar</value></data>
+  <data name="Statement_FixedIn" xml:space="preserve"><value>Corregido</value></data>
+  <data name="Statement_NotAffected" xml:space="preserve"><value>No afectado</value></data>
+  <data name="Statement_Affected" xml:space="preserve"><value>Afectado, sin corrección</value></data>
+  <data name="Statement_MaybeAffected" xml:space="preserve"><value>Podría estar afectado</value></data>
+  <data name="Statement_Unimportant" xml:space="preserve"><value>Impacto menor</value></data>
+  <data name="Statement_Ranges" xml:space="preserve"><value>Por versiones</value></data>
+  <data name="Check_Subtitle" xml:space="preserve"><value>Compara la versión instalada con los avisos de su distribución o de su registro de paquetes. La consulta se resuelve en este equipo.</value></data>
+  <data name="Check_Platform" xml:space="preserve"><value>Dónde está instalado</value></data>
+  <data name="Check_PlatformHint" xml:space="preserve"><value>Elige una opción</value></data>
+  <data name="Check_Package" xml:space="preserve"><value>Paquete o producto</value></data>
+  <data name="Check_PackageHint" xml:space="preserve"><value>openssh-server</value></data>
+  <data name="Check_Version" xml:space="preserve"><value>Versión instalada completa</value></data>
+  <data name="Check_VersionHint" xml:space="preserve"><value>1:8.9p1-3ubuntu0.10</value></data>
+  <data name="Check_Cve" xml:space="preserve"><value>CVE (opcional)</value></data>
+  <data name="Check_Go" xml:space="preserve"><value>Comprobar</value></data>
+  <data name="Check_NeedsPlatform" xml:space="preserve"><value>Elige dónde está instalado.</value></data>
+  <data name="Check_NeedsPackage" xml:space="preserve"><value>Escribe el nombre del paquete o producto.</value></data>
+  <data name="Check_BadCve" xml:space="preserve"><value>Ese CVE no es válido. Ejemplo: CVE-2024-6387.</value></data>
+  <data name="Check_Initial" xml:space="preserve"><value>Escribe el paquete y su versión completa, tal como la muestra el gestor de paquetes. Sin un CVE concreto se revisan todos los conocidos de ese paquete.</value></data>
+  <data name="Check_Loading" xml:space="preserve"><value>Comprobando…</value></data>
+  <data name="Check_Error" xml:space="preserve"><value>No se pudo leer la base de datos local. Vuelve a intentarlo.</value></data>
+  <data name="Check_AllCovered" xml:space="preserve"><value>La versión instalada tiene resueltas las {0} vulnerabilidades conocidas de este paquete en la base local.</value></data>
+  <data name="Check_Backport" xml:space="preserve"><value>El proyecto original corrigió este fallo en la versión {1}, y {0} parece antigua. {2} aplicó la corrección a su propio paquete sin cambiar ese número.</value></data>
+  <data name="Check_BackportNoFix" xml:space="preserve"><value>La versión {0} del proyecto original figura como afectada, pero {1} aplicó la corrección a su propio paquete sin cambiar ese número.</value></data>
+  <data name="Check_Why" xml:space="preserve"><value>Por qué</value></data>
+  <data name="Check_Known" xml:space="preserve"><value>Vulnerabilidades conocidas de este paquete</value></data>
+  <data name="Check_Counts" xml:space="preserve"><value>Vulnerables: {0} · Sin datos suficientes: {1} · No afectado: {2}. Orden: veredicto, KEV, EPSS y CVSS.</value></data>
+  <data name="Check_ShowAll" xml:space="preserve"><value>Mostrar las {0}</value></data>
+  <data name="Check_Download" xml:space="preserve"><value>Descargar datos de {0}</value></data>
+  <data name="Check_DownloadNote" xml:space="preserve"><value>Se descargan entre 3 y 230 MB según la plataforma. Después se actualiza con las demás fuentes y funciona sin internet.</value></data>
+  <data name="Check_DownloadFailed" xml:space="preserve"><value>No se pudo completar la descarga. Revisa la conexión y vuelve a intentarlo.</value></data>
+  <data name="Check_AskOnline" xml:space="preserve"><value>Consultar en línea</value></data>
+  <data name="Check_AskOnlineNote" xml:space="preserve"><value>Pide a la distribución la ficha de este CVE. Solo se envía el número del CVE, no el paquete ni la versión.</value></data>
+  <data name="Check_Asking" xml:space="preserve"><value>Consultando la ficha del CVE…</value></data>
+  <data name="Check_Asked" xml:space="preserve"><value>Ficha consultada. El resultado ya la tiene en cuenta.</value></data>
+  <data name="Check_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Fact_Query" xml:space="preserve"><value>Consulta</value></data>
+  <data name="Fact_TrackedAs" xml:space="preserve"><value>La distribución lo sigue como</value></data>
+  <data name="Fact_Fixed" xml:space="preserve"><value>Versión corregida</value></data>
+  <data name="Fact_FixedPro" xml:space="preserve"><value>{0} (requiere Ubuntu Pro)</value></data>
+  <data name="Fact_FixedStream" xml:space="preserve"><value>{0} (canal {1})</value></data>
+  <data name="Fact_NoFix" xml:space="preserve"><value>Todavía no hay</value></data>
+  <data name="Fact_Source" xml:space="preserve"><value>Fuente y fecha</value></data>
+  <data name="Reason_NoRecord" xml:space="preserve"><value>La base local no dice nada de este CVE para este paquete en {2}. Eso no demuestra que sea seguro.</value></data>
+  <data name="Reason_PlatformUnknown" xml:space="preserve"><value>Hace falta saber de dónde viene el paquete: cada distribución corrige los fallos en versiones distintas.</value></data>
+  <data name="Reason_PlatformDataMissing" xml:space="preserve"><value>Todavía no se han descargado los datos de {2}.</value></data>
+  <data name="Reason_PackageUnknown" xml:space="preserve"><value>No hay vulnerabilidades registradas con ese nombre en {2}. Puede que el paquete se llame de otra forma; no demuestra que sea seguro.</value></data>
+  <data name="Reason_VersionIncomplete" xml:space="preserve"><value>Falta la versión completa. Copia la que muestra el gestor de paquetes, por ejemplo {1}.</value></data>
+  <data name="Reason_VersionUnreadable" xml:space="preserve"><value>La versión {0} no se puede comparar con los datos publicados.</value></data>
+  <data name="Reason_ModifiedByKali" xml:space="preserve"><value>Kali modifica este paquete y no publica avisos propios, así que los datos de Debian no sirven para {0}.</value></data>
+  <data name="Reason_OtherRelease" xml:space="preserve"><value>La versión {0} pertenece a otra versión del sistema, no a {2}.</value></data>
+  <data name="Reason_SeveralFixes" xml:space="preserve"><value>Hay varias correcciones publicadas para este fallo y {0} queda entre ellas. La más reciente es {1}.</value></data>
+  <data name="Reason_OtherModuleStream" xml:space="preserve"><value>Este paquete se publica en varios módulos y no hay datos del módulo de {0}.</value></data>
+  <data name="Reason_MaybeAffected" xml:space="preserve"><value>{2} indica que el paquete podría estar afectado, pero todavía no lo ha confirmado.</value></data>
+  <data name="Reason_Unimportant" xml:space="preserve"><value>{2} considera que el impacto es menor y no prevé una corrección. No afirma que el paquete esté a salvo.</value></data>
+  <data name="Reason_Undetermined" xml:space="preserve"><value>{2} no ha determinado si este paquete está afectado, o ya no le da soporte.</value></data>
+  <data name="Reason_UnfixedNotPublished" xml:space="preserve"><value>{0} tiene todas las correcciones publicadas, pero los datos locales de Red Hat no incluyen los fallos que siguen sin corregir. Indica un CVE para consultarlo.</value></data>
+  <data name="Reason_HasFix" xml:space="preserve"><value>La versión instalada {0} ya incluye la corrección, publicada en {1}.</value></data>
+  <data name="Reason_DeclaredNotAffected" xml:space="preserve"><value>{2} declara que este paquete no está afectado.</value></data>
+  <data name="Reason_OutsideRanges" xml:space="preserve"><value>La versión {0} queda fuera de todas las versiones afectadas.</value></data>
+  <data name="Reason_OlderThanFix" xml:space="preserve"><value>La versión instalada {0} es anterior a la corregida, {1}.</value></data>
+  <data name="Reason_NoFixAvailable" xml:space="preserve"><value>{2} confirma que el paquete está afectado y todavía no hay corrección.</value></data>
+  <data name="Reason_InsideRange" xml:space="preserve"><value>La versión {0} está dentro de las versiones afectadas.</value></data>
+  <data name="Detail_Distros" xml:space="preserve"><value>Estado en las distribuciones</value></data>
+  <data name="Detail_DistrosNote" xml:space="preserve"><value>Solo aparecen las plataformas que has descargado desde «¿Soy vulnerable?».</value></data>
+  <data name="Detail_Advisories" xml:space="preserve"><value>Avisos relacionados</value></data>
+  <data name="Detail_AdvisoriesNote" xml:space="preserve"><value>Avisos de Red Hat, GitHub y registros de paquetes, recogidos por OSV.dev.</value></data>
+  <data name="Column_Distro" xml:space="preserve"><value>Distribución y paquete</value></data>
+  <data name="Fact_Base" xml:space="preserve"><value>Base usada</value></data>
+  <data name="Fact_KaliBase" xml:space="preserve"><value>{0}. Kali no publica avisos propios y este paquete no lleva cambios de Kali.</value></data>
+  <data name="Source_online_ubuntu" xml:space="preserve"><value>Ficha del CVE en ubuntu.com</value></data>
+  <data name="Source_online_redhat" xml:space="preserve"><value>Ficha VEX de Red Hat</value></data>
+  <data name="Check_SomeVulnerable" xml:space="preserve"><value>Vulnerabilidades conocidas sin corregir en esta versión: {0}. La más prioritaria es {1}.</value></data>
+  <data name="Fact_FixedFor" xml:space="preserve"><value>Versión que corrige {0}</value></data>
+  <data name="Check_FixedIn" xml:space="preserve"><value>Corregida en {0}</value></data>
+  <data name="Reason_BinaryVersion" xml:space="preserve"><value>{2} publica la corrección con la versión del paquete fuente, {1}, y este paquete usa otra numeración. {0} no se puede comparar con ella.</value></data>
 </root>

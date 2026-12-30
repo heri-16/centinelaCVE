@@ -30,7 +30,13 @@ public sealed class SyncTests : IDisposable
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private SyncService Service(params ISource[] sources) => new(_env.Database, _env.Paths, sources, _clock);
+    private Runner Service(params ISource[] sources) => new(new SyncService(_env.Database, _env.Paths, _clock), sources);
+
+    private sealed record Runner(SyncService Sync, ISource[] Sources)
+    {
+        public Task<SyncOutcome> RunAsync(IProgress<SyncProgress>? progress, CancellationToken ct) => Sync.RunAsync(Sources, progress, ct);
+    }
+
     private CveListSource CveList => new(_env.Http, _env.Paths, _clock);
 
     private void ServeRelease(string tag, string day, string deltaName, (string, byte[])[] full, (string, byte[])[] delta)

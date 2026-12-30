@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CentinelaCVE.Desktop.ViewModels"
+             xmlns:l="using:CentinelaCVE.Desktop.Localization"
+             xmlns:c="using:CentinelaCVE.Desktop.Controls"
+             x:Class="CentinelaCVE.Desktop.Views.VulnerableView"
+             x:DataType="vm:VulnerableViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28" Spacing="20">
+      <StackPanel>
+        <TextBlock Classes="h1" Text="{l:T Nav_Check}" />
+        <TextBlock Classes="muted" Text="{l:T Check_Subtitle}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="2*,12,2*,12,2*,12,1.6*">
+            <StackPanel Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Platform}" Target="PlatformInput" Padding="0" />
+              <ComboBox x:Name="PlatformInput" ItemsSource="{Binding Platforms}" SelectedItem="{Binding Platform}" PlaceholderText="{l:T Check_PlatformHint}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:PlatformOption"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Package}" Target="PackageInput" Padding="0" />
+              <TextBox x:Name="PackageInput" Text="{Binding Package}" PlaceholderText="{l:T Check_PackageHint}" MaxLength="200">
+                <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding CheckCommand}" /></TextBox.KeyBindings>
+              </TextBox>
+            </StackPanel>
+            <StackPanel Grid.Column="4" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Version}" Target="InstalledInput" Padding="0" />
+              <TextBox x:Name="InstalledInput" Text="{Binding Version}" PlaceholderText="{l:T Check_VersionHint}" MaxLength="200">
+                <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding CheckCommand}" /></TextBox.KeyBindings>
+              </TextBox>
+            </StackPanel>
+            <StackPanel Grid.Column="6" Spacing="6">
+              <Label Classes="muted" Content="{l:T Check_Cve}" Target="CveInput" Padding="0" />
+              <TextBox x:Name="CveInput" Text="{Binding Cve}" PlaceholderText="CVE-2024-6387" MaxLength="40">
+                <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding CheckCommand}" /></TextBox.KeyBindings>
+              </TextBox>
+            </StackPanel>
+          </Grid>
+          <WrapPanel ItemSpacing="16" LineSpacing="10">
+            <Button Classes="accent" Content="{l:T Check_Go}" Command="{Binding CheckCommand}" />
+            <TextBlock Text="{Binding InputError}" VerticalAlignment="Center" IsVisible="{Binding InputError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsInitial}">
+        <TextBlock Classes="muted" Text="{l:T Check_Initial}" TextWrapping="Wrap" />
+      </Border>
+      <StackPanel IsVisible="{Binding IsLoading}" Spacing="8">
+        <TextBlock Classes="muted" Text="{l:T Check_Loading}" />
+        <ProgressBar IsIndeterminate="True" Height="4" />
+      </StackPanel>
+      <Border Classes="card" IsVisible="{Binding HasError}"><TextBlock Text="{l:T Check_Error}" TextWrapping="Wrap" /></Border>
+
+      <StackPanel IsVisible="{Binding HasResult}" Spacing="20">
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <c:Badge Classes="verdict" Text="{Binding Verdict}" Kind="{Binding VerdictKind}" />
+            <SelectableTextBlock Text="{Binding Reason}" FontSize="16" TextWrapping="Wrap" />
+            <SelectableTextBlock Text="{Binding Backport}" TextWrapping="Wrap" IsVisible="{Binding Backport, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <StackPanel IsVisible="{Binding NeedsDownload}" Spacing="10">
+              <Button Classes="accent" Content="{Binding DownloadText}" Command="{Binding DownloadCommand}" IsVisible="{Binding !IsDownloading}" />
+              <TextBlock Classes="muted" Text="{l:T Check_DownloadNote}" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel IsVisible="{Binding CanAskOnline}" Spacing="10">
+              <Button Content="{l:T Check_AskOnline}" Command="{Binding AskOnlineCommand}" IsVisible="{Binding !IsDownloading}" />
+              <TextBlock Classes="muted" Text="{l:T Check_AskOnlineNote}" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel IsVisible="{Binding IsDownloading}" Spacing="10">
+              <ProgressBar IsIndeterminate="{Binding IsIndeterminate}" Value="{Binding Progress}" Height="6" />
+              <Button Content="{l:T Check_Cancel}" Command="{Binding CancelCommand}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Check_Why}" />
+            <ItemsControl ItemsSource="{Binding Facts}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:FactRow">
+                  <Border Classes="row">
+                    <Grid ColumnDefinitions="220,*" ColumnSpacing="12">
+                      <TextBlock Classes="muted" Text="{Binding Name}" TextWrapping="Wrap" />
+                      <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding Rows.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Check_Known}" />
+            <TextBlock Classes="muted" Text="{Binding Counts}" TextWrapping="Wrap" />
+            <StackPanel>
+              <Grid ColumnDefinitions="*,200,112,66,44" ColumnSpacing="12" Margin="12,0,12,10">
+                <TextBlock Classes="head" Text="{l:T Column_Cve}" />
+                <TextBlock Classes="head" Grid.Column="1" Text="{l:T Column_YourVersion}" />
+                <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_Severity}" />
+                <TextBlock Classes="head" Grid.Column="3" Text="{l:T Column_Epss}" />
+                <TextBlock Classes="head" Grid.Column="4" Text="{l:T Column_Kev}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CheckRow">
+                    <Border Classes="row">
+                      <Grid ColumnDefinitions="*,200,112,66,44" ColumnSpacing="12">
+                        <StackPanel VerticalAlignment="Center">
+                          <Button Classes="link" Content="{Binding Name}" Command="{Binding OpenCommand}" />
+                          <TextBlock Text="{Binding Title}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                          <c:Badge Text="{Binding Verdict}" Kind="{Binding VerdictKind}" />
+                          <SelectableTextBlock Text="{Binding FixedVersion}" FontSize="13" TextWrapping="Wrap" IsVisible="{Binding FixedVersion, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        </StackPanel>
+                        <c:Badge Grid.Column="2" Text="{Binding Severity}" Kind="{Binding SeverityKind}" />
+                        <TextBlock Grid.Column="3" Text="{Binding Epss}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <c:Badge Grid.Column="4" Text="{Binding Kev}" Kind="{Binding KevKind}" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Content="{Binding ShowAllText}" Command="{Binding ShowAllCommand}" Margin="0,12,0,0"
+                      IsVisible="{Binding ShowAllText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

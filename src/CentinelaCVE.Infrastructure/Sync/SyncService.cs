@@ -8,10 +8,10 @@ namespace CentinelaCVE.Infrastructure.Sync;
 
 public enum SyncOutcome { Completed, CompletedWithErrors, AlreadyRunning }
 
-/// <summary>Runs every source in turn. One failing source keeps its previous data and does not stop the rest.</summary>
-public sealed class SyncService(Database database, AppPaths paths, IEnumerable<ISource> sources, TimeProvider clock)
+/// <summary>Runs the given sources in turn. One failing source keeps its previous data and does not stop the rest.</summary>
+public sealed class SyncService(Database database, AppPaths paths, TimeProvider clock)
 {
-    public async Task<SyncOutcome> RunAsync(IProgress<SyncProgress>? progress, CancellationToken ct)
+    public async Task<SyncOutcome> RunAsync(IEnumerable<ISource> sources, IProgress<SyncProgress>? progress, CancellationToken ct)
     {
         // Also held by the background agent, so both never write at once. The system frees it if a process dies.
         FileStream guard;
@@ -58,7 +58,7 @@ public sealed class SyncService(Database database, AppPaths paths, IEnumerable<I
         InsufficientDiskSpaceException => SyncErrorKind.DiskSpace,
         Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 13 } => SyncErrorKind.DiskSpace,
         HttpRequestException or OperationCanceledException or HttpIOException => SyncErrorKind.Network,
-        InvalidDataException or JsonException or KeyNotFoundException or FormatException => SyncErrorKind.InvalidData,
+        InvalidDataException or JsonException or KeyNotFoundException or FormatException or System.Xml.XmlException or SharpCompress.Common.SharpCompressException => SyncErrorKind.InvalidData,
         _ => SyncErrorKind.Unexpected,
     };
 }

@@ -17,6 +17,87 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.Catalog
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.Advisory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Database")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Database", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Advisory", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.AdvisoryCve", b =>
+                {
+                    b.Property<long>("AdvisoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CveKey")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("AdvisoryId", "CveKey");
+
+                    b.HasIndex("CveKey");
+
+                    b.ToTable("AdvisoryCve", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.AdvisoryRange", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("AdvisoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ecosystem")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Fixed")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Introduced")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LastAffected")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Package")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Pocket")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdvisoryId");
+
+                    b.HasIndex("Ecosystem", "Package");
+
+                    b.ToTable("AdvisoryRange", (string)null);
+                });
+
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.AffectedRange", b =>
                 {
                     b.Property<long>("Id")
@@ -158,6 +239,70 @@ namespace CentinelaCVE.Infrastructure.Data.Migrations.Catalog
                     b.HasIndex("CveKey");
 
                     b.ToTable("CvssScore", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.DistroPackage", b =>
+                {
+                    b.Property<string>("Distro")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Release")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Binary")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Source")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Origin")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Distro", "Release", "Binary", "Source");
+
+                    b.ToTable("DistroPackage", (string)null);
+                });
+
+            modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.DistroStatus", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CveKey")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Distro")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("FetchedOnline")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FixedVersion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Package")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Pocket")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Release")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CveKey");
+
+                    b.HasIndex("Distro", "Release", "Package");
+
+                    b.ToTable("DistroStatus", (string)null);
                 });
 
             modelBuilder.Entity("CentinelaCVE.Infrastructure.Data.EpssScore", b =>

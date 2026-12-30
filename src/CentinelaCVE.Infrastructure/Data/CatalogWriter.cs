@@ -52,10 +52,20 @@ public sealed class CatalogWriter : IAsyncDisposable
     public static int ReplaceAll(SqliteConnection connection, string table, string[] columns, IEnumerable<object?[]> rows)
     {
         using var tx = connection.BeginTransaction();
+        var count = Replace(connection, tx, table, columns, rows, null);
+        tx.Commit();
+        return count;
+    }
+
+    /// <param name="scope">Condition limiting which rows are replaced. Constant SQL only; values go in <paramref name="scopeValues"/>.</param>
+    public static int Replace(SqliteConnection connection, SqliteTransaction tx, string table, string[] columns,
+        IEnumerable<object?[]> rows, string? scope, params (string Name, object Value)[] scopeValues)
+    {
         using (var delete = connection.CreateCommand())
         {
             delete.Transaction = tx;
-            delete.CommandText = $"DELETE FROM {table}";
+            delete.CommandText = $"DELETE FROM {table}" + (scope is null ? "" : " WHERE " + scope);
+            foreach (var (name, value) in scopeValues) delete.Parameters.AddWithValue(name, value);
             delete.ExecuteNonQuery();
         }
 
@@ -69,7 +79,6 @@ public sealed class CatalogWriter : IAsyncDisposable
         }
 
         if (count == 0) throw new InvalidDataException($"Empty snapshot for {table}");
-        tx.Commit();
         return count;
     }
 
@@ -79,7 +88,7 @@ public sealed class CatalogWriter : IAsyncDisposable
         return ValueTask.CompletedTask;
     }
 
-    private sealed class Statement : IDisposable
+    internal sealed class Statement : IDisposable
     {
         private readonly SqliteCommand _command;
 

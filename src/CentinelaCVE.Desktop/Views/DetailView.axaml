@@ -101,6 +101,52 @@
           </StackPanel>
         </Border>
 
+        <Border Classes="card" IsVisible="{Binding Distros.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Distros}" />
+            <TextBlock Classes="muted" Text="{l:T Detail_DistrosNote}" TextWrapping="Wrap" />
+            <StackPanel>
+              <Grid ColumnDefinitions="4*,3*,170" ColumnSpacing="12" Margin="12,0,12,10">
+                <TextBlock Classes="head" Text="{l:T Column_Distro}" />
+                <TextBlock Classes="head" Grid.Column="1" Text="{l:T Fact_Fixed}" />
+                <TextBlock Classes="head" Grid.Column="2" Text="{l:T Column_State}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Distros}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RangeRow">
+                    <Border Classes="row">
+                      <Grid ColumnDefinitions="4*,3*,170" ColumnSpacing="12">
+                        <TextBlock Text="{Binding Product}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Versions}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <c:Badge Grid.Column="2" Text="{Binding State}" Kind="{Binding Kind}" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding Advisories.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:T Detail_Advisories}" />
+            <TextBlock Classes="muted" Text="{l:T Detail_AdvisoriesNote}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Advisories}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LinkRow">
+                  <StackPanel Margin="0,0,0,8">
+                    <Button Classes="link" Tag="{Binding Url}" ToolTip.Tip="{Binding Url}" HorizontalAlignment="Left">
+                      <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                    </Button>
+                    <TextBlock Classes="muted" Text="{Binding Note}" FontSize="13" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
         <Border Classes="card" IsVisible="{Binding Exploits.Count}">
           <StackPanel Spacing="10">
             <TextBlock Classes="h2" Text="{l:T Detail_Exploits}" />

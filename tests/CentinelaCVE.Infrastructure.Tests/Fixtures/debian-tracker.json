@@ -1,0 +1,175 @@
+{
+ "openssh": {
+  "CVE-2024-6387": {
+   "description": "",
+   "scope": "local",
+   "releases": {
+    "bookworm": {
+     "status": "resolved",
+     "repositories": {
+      "bookworm": "1:9.2p1-2+deb12u10",
+      "bookworm-security": "1:9.2p1-2+deb12u9"
+     },
+     "fixed_version": "1:9.2p1-2+deb12u3",
+     "urgency": "not yet assigned"
+    },
+    "forky": {
+     "status": "resolved",
+     "repositories": {
+      "forky": "1:10.6p2-2"
+     },
+     "fixed_version": "1:9.7p1-7",
+     "urgency": "not yet assigned"
+    },
+    "sid": {
+     "status": "resolved",
+     "repositories": {
+      "sid": "1:10.7p2-1"
+     },
+     "fixed_version": "1:9.7p1-7",
+     "urgency": "not yet assigned"
+    },
+    "trixie": {
+     "status": "resolved",
+     "repositories": {
+      "trixie": "1:10.0p1-7+deb13u4",
+      "trixie-security": "1:10.0p1-7+deb13u2"
+     },
+     "fixed_version": "1:9.7p1-7",
+     "urgency": "not yet assigned"
+    }
+   }
+  },
+  "TEMP-1-A": {
+   "releases": {
+    "bookworm": {
+     "status": "open"
+    }
+   },
+   "description": ""
+  }
+ },
+ "curl": {
+  "CVE-2024-2379": {
+   "description": "",
+   "scope": "local",
+   "releases": {
+    "bookworm": {
+     "status": "open",
+     "repositories": {
+      "bookworm": "7.88.1-10+deb12u15",
+      "bookworm-security": "7.88.1-10+deb12u5"
+     },
+     "urgency": "unimportant"
+    },
+    "forky": {
+     "status": "resolved",
+     "repositories": {
+      "forky": "8.24.0-1"
+     },
+     "fixed_version": "8.7.1-1",
+     "urgency": "unimportant"
+    },
+    "sid": {
+     "status": "resolved",
+     "repositories": {
+      "sid": "8.24.0-1"
+     },
+     "fixed_version": "8.7.1-1",
+     "urgency": "unimportant"
+    },
+    "trixie": {
+     "status": "resolved",
+     "repositories": {
+      "trixie": "8.14.1-2+deb13u7",
+      "trixie-security": "8.14.1-2+deb13u7"
+     },
+     "fixed_version": "8.7.1-1",
+     "urgency": "unimportant"
+    }
+   }
+  },
+  "CVE-2026-10536": {
+   "description": "",
+   "scope": "local",
+   "releases": {
+    "bookworm": {
+     "status": "open",
+     "repositories": {
+      "bookworm": "7.88.1-10+deb12u15",
+      "bookworm-security": "7.88.1-10+deb12u5"
+     },
+     "urgency": "not yet assigned",
+     "nodsa": "Minor issue; needs rare CURLOPT_STREAM_DEPENDS + reset/cleanup",
+     "nodsa_reason": "postponed"
+    },
+    "forky": {
+     "status": "resolved",
+     "repositories": {
+      "forky": "8.24.0-1"
+     },
+     "fixed_version": "8.21.0~rc2-1",
+     "urgency": "not yet assigned"
+    },
+    "sid": {
+     "status": "resolved",
+     "repositories": {
+      "sid": "8.24.0-1"
+     },
+     "fixed_version": "8.21.0~rc2-1",
+     "urgency": "not yet assigned"
+    },
+    "trixie": {
+     "status": "open",
+     "repositories": {
+      "trixie": "8.14.1-2+deb13u7",
+      "trixie-security": "8.14.1-2+deb13u7"
+     },
+     "urgency": "not yet assigned",
+     "nodsa": "Minor issue",
+     "nodsa_reason": ""
+    }
+   }
+  },
+  "CVE-2010-3842": {
+   "description": "",
+   "scope": "local",
+   "releases": {
+    "bookworm": {
+     "status": "resolved",
+     "repositories": {
+      "bookworm": "7.88.1-10+deb12u15",
+      "bookworm-security": "7.88.1-10+deb12u5"
+     },
+     "fixed_version": "0",
+     "urgency": "unimportant"
+    },
+    "forky": {
+     "status": "resolved",
+     "repositories": {
+      "forky": "8.24.0-1"
+     },
+     "fixed_version": "0",
+     "urgency": "unimportant"
+    },
+    "sid": {
+     "status": "resolved",
+     "repositories": {
+      "sid": "8.24.0-1"
+     },
+     "fixed_version": "0",
+     "urgency": "unimportant"
+    },
+    "trixie": {
+     "status": "resolved",
+     "repositories": {
+      "trixie": "8.14.1-2+deb13u7",
+      "trixie-security": "8.14.1-2+deb13u7"
+     },
+     "fixed_version": "0",
+     "urgency": "unimportant"
+    }
+   }
+  }
+ }
+}

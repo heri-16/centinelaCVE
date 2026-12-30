@@ -18,7 +18,7 @@ public abstract class SnapshotSource(HttpFetcher http) : ISource
     public async Task SyncAsync(SqliteConnection catalog, SourceState state, IProgress<SyncProgress>? progress, CancellationToken ct)
     {
         progress?.Report(new(Id, SyncStage.Downloading));
-        if (await http.GetAsync(Url, 100_000_000, state.ETag, ct) is not { } data) return;
+        if (await http.GetAsync(Url, 400_000_000, state.ETag, ct) is not { } data) return;
         progress?.Report(new(Id, SyncStage.Importing));
         state.DataDate = Import(catalog, data) ?? data.LastModified?.UtcDateTime;
         state.ETag = data.ETag;

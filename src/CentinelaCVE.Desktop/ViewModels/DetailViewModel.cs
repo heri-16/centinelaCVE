@@ -1,4 +1,5 @@
 using CentinelaCVE.Core;
+using CentinelaCVE.Core.Verdicts;
 using CentinelaCVE.Desktop.Controls;
 using CentinelaCVE.Desktop.Localization;
 using CentinelaCVE.Infrastructure.Queries;
@@ -31,6 +32,8 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
     [ObservableProperty] private string? _kevAction;
     [ObservableProperty] private IReadOnlyList<RangeRow> _ranges = [];
     [ObservableProperty] private bool _hasNoRanges;
+    [ObservableProperty] private IReadOnlyList<RangeRow> _distros = [];
+    [ObservableProperty] private IReadOnlyList<LinkRow> _advisories = [];
     [ObservableProperty] private string? _showAllText;
     [ObservableProperty] private IReadOnlyList<MetricRow> _metrics = [];
     [ObservableProperty] private IReadOnlyList<LinkRow> _exploits = [];
@@ -88,6 +91,14 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
         Ranges = [.. _allRanges.Take(FirstRows)];
         ShowAllText = _allRanges.Count > FirstRows ? L.Format("Detail_ShowAll", _allRanges.Count) : null;
 
+        Distros = [.. d.Distros.Select(s => new RangeRow(
+            $"{DistroName(s.Distro, s.Release)} · {s.Package}",
+            s.FixedVersion is null ? "" : s.Pocket?.StartsWith("esm", StringComparison.Ordinal) == true ? L.Format("Fact_FixedPro", s.FixedVersion) : s.FixedVersion,
+            L.Get("Statement_" + s.Status),
+            s.Status switch { StatementKind.Affected => BadgeKind.Critical, StatementKind.FixedIn or StatementKind.NotAffected => BadgeKind.Ok, _ => BadgeKind.Medium }))];
+        Advisories = [.. d.Advisories.Select(a => new LinkRow(a.Title is null ? a.Name : $"{a.Name} · {a.Title}",
+            $"{Display.Source("osv:" + a.Database)} · {Display.Date(a.PublishedAt)}", "https://osv.dev/vulnerability/" + Uri.EscapeDataString(a.Name)))];
+
         var metrics = d.Scores.Select(s => new MetricRow("CVSS " + s.Version, $"{Display.Score(s.Score)} · {s.Vector}".TrimEnd(' ', '·'),
             $"{s.Source}, {Display.Date(d.Cve.UpdatedAt)}")).ToList();
         if (metrics.Count == 0) metrics.Add(new("CVSS", L.Get("Detail_NoScore"), Source(SourceIds.CveList)));
@@ -99,7 +110,7 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
         References = [.. d.References.Select(r => new LinkRow(r.Url, r.IsExploit ? $"{r.Source} · {L.Get("Detail_ExploitBadge")}" : r.Source, r.Url))];
         IsLoaded = true;
 
-        string Source(string source) => $"{L.Get("Source_" + source)}, {Display.Date(d.Sources.GetValueOrDefault(source)?.DataDate)}";
+        string Source(string source) => $"{Display.Source(source)}, {Display.Date(d.Sources.GetValueOrDefault(source)?.DataDate)}";
 
         string Kev()
         {
@@ -111,6 +122,13 @@ public sealed partial class DetailViewModel(CatalogQueries queries, CveId id, Ac
             return string.Join(" · ", parts);
         }
     }
+
+    private static string DistroName(string distro, string release) => distro switch
+    {
+        "ubuntu" => "Ubuntu " + Display.ReleaseName(PlatformKind.Ubuntu, release),
+        "debian" => "Debian " + Display.ReleaseName(PlatformKind.Debian, release),
+        _ => "RHEL " + release,
+    };
 
     private static string ProductName(string? vendor, string? product, string? package)
     {

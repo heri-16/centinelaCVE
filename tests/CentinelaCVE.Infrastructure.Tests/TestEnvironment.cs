@@ -71,7 +71,7 @@ public sealed class FakeServer : HttpMessageHandler
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
-        var url = request.RequestUri!.ToString();
+        var url = request.RequestUri!.AbsoluteUri;
         lock (Requests) Requests.Add(url);
         return Task.FromResult(Routes.TryGetValue(url, out var route) ? route(request) : new HttpResponseMessage(HttpStatusCode.NotFound));
     }

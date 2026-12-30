@@ -6,7 +6,8 @@ namespace CentinelaCVE.Infrastructure.Sources;
 public static class SourceIds
 {
     public const string CveList = "cvelist", Kev = "kev", Epss = "epss", ExploitDb = "exploitdb";
-    public static readonly string[] All = [CveList, Kev, Epss, ExploitDb];
+    /// <summary>Always synchronized. Platform sources are added when the user picks a platform.</summary>
+    public static readonly string[] Core = [CveList, Kev, Epss, ExploitDb];
 }
 
 public enum SyncStage { Checking, Downloading, Importing, Done, Failed }

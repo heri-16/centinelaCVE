@@ -31,6 +31,7 @@
   <Style Selector="c|Badge.Medium"><Setter Property="Background" Value="{DynamicResource MediumBg}" /><Setter Property="TextElement.Foreground" Value="{DynamicResource MediumFg}" /></Style>
   <Style Selector="c|Badge.Low"><Setter Property="Background" Value="{DynamicResource LowBg}" /><Setter Property="TextElement.Foreground" Value="{DynamicResource LowFg}" /></Style>
   <Style Selector="c|Badge.Ok"><Setter Property="Background" Value="{DynamicResource OkBg}" /><Setter Property="TextElement.Foreground" Value="{DynamicResource OkFg}" /></Style>
+  <Style Selector="c|Badge.verdict"><Setter Property="Padding" Value="16,8" /><Setter Property="TextElement.FontSize" Value="24" /><Setter Property="TextElement.FontWeight" Value="Bold" /></Style>
   <Style Selector="Button"><Setter Property="MinHeight" Value="38" /><Setter Property="Padding" Value="16,0" /><Setter Property="CornerRadius" Value="6" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
   <Style Selector="TextBox"><Setter Property="MinHeight" Value="38" /><Setter Property="CornerRadius" Value="6" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
   <Style Selector="ComboBox"><Setter Property="MinHeight" Value="38" /><Setter Property="CornerRadius" Value="6" /></Style>

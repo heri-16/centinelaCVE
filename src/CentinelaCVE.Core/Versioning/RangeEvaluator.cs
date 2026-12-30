@@ -56,9 +56,10 @@ public static class RangeEvaluator
     }
 
     /// <summary>Null when the range has no usable bounds or they cannot be compared.</summary>
-    public static bool? Contains(string version, VersionRange r)
+    public static bool? Contains(string version, VersionRange r) => Contains(VersionComparers.SchemeFor(r.VersionType), version, r);
+
+    public static bool? Contains(VersionScheme scheme, string version, VersionRange r)
     {
-        var scheme = VersionComparers.SchemeFor(r.VersionType);
         if (r.Introduced is null && r.Fixed is null && r.LastAffected is null) return null;
 
         int? low = r.Introduced is null or "0" ? 1 : VersionComparers.Compare(scheme, version, r.Introduced);

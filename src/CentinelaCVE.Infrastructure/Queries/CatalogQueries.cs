@@ -17,7 +17,7 @@ public sealed record SearchResult(IReadOnlyList<SearchHit> Hits, bool HasMore, b
 
 public sealed record CveDetail(Cve Cve, CveId Id, IReadOnlyList<CvssScore> Scores, IReadOnlyList<AffectedRange> Ranges,
     IReadOnlyList<CveReference> References, KevEntry? Kev, EpssScore? Epss, IReadOnlyList<ExploitRef> Exploits,
-    IReadOnlyDictionary<string, SourceState> Sources);
+    IReadOnlyList<DistroStatus> Distros, IReadOnlyList<Advisory> Advisories, IReadOnlyDictionary<string, SourceState> Sources);
 
 public sealed record CatalogSummary(int Cves, int Kev, IReadOnlyDictionary<string, SourceState> Sources);
 
@@ -168,6 +168,8 @@ public sealed class CatalogQueries(Database database)
             await db.Kev.AsNoTracking().FirstOrDefaultAsync(x => x.CveKey == key, ct),
             await db.Epss.AsNoTracking().FirstOrDefaultAsync(x => x.CveKey == key, ct),
             await db.Exploits.AsNoTracking().Where(x => x.CveKey == key).ToListAsync(ct),
+            await db.DistroStatuses.AsNoTracking().Where(x => x.CveKey == key).OrderBy(x => x.Distro).ThenBy(x => x.Release).ThenBy(x => x.Package).ToListAsync(ct),
+            await (from a in db.Advisories join c in db.AdvisoryCves on a.Id equals c.AdvisoryId where c.CveKey == key orderby a.Name select a).AsNoTracking().ToListAsync(ct),
             await db.Sources.AsNoTracking().ToDictionaryAsync(x => x.Source, ct));
     }
 

@@ -1,11 +1,44 @@
 using System.Globalization;
 using CentinelaCVE.Core;
+using CentinelaCVE.Core.Verdicts;
+using CentinelaCVE.Desktop.Controls;
 
 namespace CentinelaCVE.Desktop.Localization;
 
 public static class Display
 {
     public static string Severity(Severity s) => L.Get("Severity_" + s);
+
+    /// <summary>Names a source by its identifier: "kev", "ubuntu:jammy", "osv:PyPI"…</summary>
+    public static string Source(string id) => id.Split(':', 2) switch
+    {
+        ["ubuntu", var release] => L.Format("Source_ubuntu", ReleaseName(PlatformKind.Ubuntu, release)),
+        ["debian-packages", var release] => L.Format("Source_debian_packages", ReleaseName(PlatformKind.Debian, release)),
+        ["online", var distro] => L.Get(distro == "ubuntu" ? "Source_online_ubuntu" : "Source_online_redhat"),
+        ["osv", "Red Hat"] => L.Get("Source_redhat"),
+        ["osv", var database] => L.Format("Source_osv", database),
+        _ => L.Get("Source_" + id),
+    };
+
+    public static string Verdict(Verdict v) => L.Get("Verdict_" + v);
+
+    /// <summary>Missing data is amber, never green or gray: it must not look like good news.</summary>
+    public static BadgeKind VerdictKind(Verdict v) => v switch
+    {
+        Core.Verdicts.Verdict.Vulnerable => BadgeKind.Critical,
+        Core.Verdicts.Verdict.NotAffected => BadgeKind.Ok,
+        _ => BadgeKind.Medium,
+    };
+
+    public static string Platform(Platform p) => p.Kind switch
+    {
+        PlatformKind.Upstream => L.Get("Platform_Upstream"),
+        PlatformKind.Unknown => L.Get("Platform_Unknown"),
+        _ => p.Name,
+    };
+
+    public static string ReleaseName(PlatformKind kind, string release) =>
+        Core.Verdicts.Platform.All.FirstOrDefault(p => p.Kind == kind && p.Release == release)?.Name.Split(' ')[^1] ?? release;
 
     public static string Score(double? score) => score?.ToString("0.0", CultureInfo.CurrentCulture) ?? "";
 
