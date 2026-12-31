@@ -3,13 +3,13 @@ using CentinelaCVE.Infrastructure.Localization;
 
 namespace CentinelaCVE.Infrastructure.Agent;
 
-public sealed class AgentUnavailableException() : Exception("systemd is not available for this user");
+public sealed class AgentUnavailableException() : Exception("The system cannot run the agent for this user");
 
 /// <summary>
 /// Registers the background agent as a systemd user timer, without root. The timer wakes a short process,
 /// so nothing stays in memory between checks.
 /// </summary>
-public sealed class AgentInstaller(string? unitFolder = null, string? program = null, Func<string[], CancellationToken, Task<int>>? systemctl = null, bool? isAppImage = null)
+public sealed class AgentInstaller(string? unitFolder = null, string? program = null, Func<string[], CancellationToken, Task<int>>? systemctl = null, bool? isAppImage = null) : IBackgroundAgent
 {
     public const string Name = "centinelacve-agent";
 

@@ -29,7 +29,7 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
     /// it is not proven safe, but there is nothing to review either.
     /// </summary>
     public static bool NeedsReview(Verdict verdict, Reason reason) =>
-        verdict == Verdict.InsufficientData && reason is not (Reason.PackageUnknown or Reason.UnfixedNotPublished);
+        verdict == Verdict.InsufficientData && reason is not (Reason.PackageUnknown or Reason.UnfixedNotPublished or Reason.NameMatchOnly);
 
     public async Task<IReadOnlyList<string>> GetCompaniesAsync(CancellationToken ct = default)
     {
@@ -43,7 +43,7 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
         return await db.Assets.AsNoTracking().OrderBy(a => a.Name).Select(a => new AssetSummary(a.Id, a.Name, a.Company!.Name, a.System, a.Origin, a.ScannedAt, a.EvaluatedAt,
             a.Components.Count,
             a.Findings.Select(f => f.Name).Distinct().Count(),
-            a.Components.Count(c => c.Verdict == Verdict.InsufficientData && c.Reason != Reason.PackageUnknown && c.Reason != Reason.UnfixedNotPublished))).ToListAsync(ct);
+            a.Components.Count(c => c.Verdict == Verdict.InsufficientData && c.Reason != Reason.PackageUnknown && c.Reason != Reason.UnfixedNotPublished && c.Reason != Reason.NameMatchOnly))).ToListAsync(ct);
     }
 
     public async Task<AssetDetail?> GetAssetAsync(long id, CancellationToken ct = default)
@@ -65,7 +65,7 @@ public sealed class InventoryStore(Database database, VulnerabilityChecker check
         await using var db = database.OpenUser();
         var assets = await db.Assets.AsNoTracking().ToDictionaryAsync(a => a.Id, a => a.Name, ct);
         var findings = await db.Findings.AsNoTracking().ToListAsync(ct);
-        var review = await db.Components.CountAsync(c => c.Verdict == Verdict.InsufficientData && c.Reason != Reason.PackageUnknown && c.Reason != Reason.UnfixedNotPublished, ct);
+        var review = await db.Components.CountAsync(c => c.Verdict == Verdict.InsufficientData && c.Reason != Reason.PackageUnknown && c.Reason != Reason.UnfixedNotPublished && c.Reason != Reason.NameMatchOnly, ct);
         var first = Order(findings).GroupBy(f => (f.Name, f.Package))
             .Select(g => new PriorityItem(g.First(), assets[g.First().AssetId], g.Select(f => f.AssetId).Distinct().Count() - 1)).Take(10).ToList();
         return new(assets.Count, findings.Select(f => f.AssetId).Distinct().Count(),

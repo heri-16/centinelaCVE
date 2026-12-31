@@ -320,7 +320,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         catch (Exception e) when (e is AgentUnavailableException or IOException or UnauthorizedAccessException)
         {
             Background = _services.Agent.IsInstalled;
-            return "Settings_NoSystemd";
+            return "Settings_NoAgent";
         }
     }
 }

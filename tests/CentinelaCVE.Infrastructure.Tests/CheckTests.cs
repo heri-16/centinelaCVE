@@ -249,6 +249,10 @@ public sealed class CheckTests : IDisposable
         Assert.Equal(Verdict.Vulnerable, (await _checker.CheckAsync(Platform.Upstream, "OpenSSH", "9.6p1", null, Ct)).Overall.Verdict);
         Assert.Equal(Verdict.NotAffected, (await _checker.CheckAsync(Platform.Upstream, "OpenSSH", "9.8p1", null, Ct)).Overall.Verdict);
         Assert.Equal(Verdict.InsufficientData, (await _checker.CheckAsync(Platform.Upstream, "OpenSSH", "1:8.9p1-3ubuntu0.10", null, Ct)).Overall.Verdict);
+        // On Windows a match by name can warn, but never reassure.
+        Assert.Equal(Verdict.Vulnerable, (await _checker.CheckAsync(Platform.Windows, "OpenSSH", "9.6p1", null, Ct)).Overall.Verdict);
+        var windows = (await _checker.CheckAsync(Platform.Windows, "OpenSSH", "9.8p1", null, Ct)).Overall;
+        Assert.Equal((Verdict.InsufficientData, Reason.NameMatchOnly), (windows.Verdict, windows.Reason));
         Assert.Equal(Verdict.Vulnerable, (await _checker.CheckAsync(Platform.Upstream, "openssh", "9.6p1", RegreSshion, Ct)).Overall.Verdict);
         Assert.Equal(Reason.NoRecord, (await _checker.CheckAsync(Platform.Upstream, "ssh", "9.8p1", RegreSshion, Ct)).Overall.Reason);
         Assert.Equal(Verdict.InsufficientData, (await _checker.CheckAsync(Platform.Upstream, "\" OR *", "1", null, Ct)).Overall.Verdict);

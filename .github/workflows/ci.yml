@@ -32,6 +32,8 @@ jobs:
         with:
           global-json-file: global.json
       - run: packaging/build.sh
+      - run: sudo apt-get update && sudo apt-get install -y nsis zip
+      - run: packaging/build-windows.sh
       - uses: actions/upload-artifact@v7
         with:
           name: packages
@@ -60,3 +62,30 @@ jobs:
           centinelacve --agent
           apt-get remove -y centinelacve
           [ ! -e /usr/lib/centinelacve ]
+  install-windows:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+      - name: Install, open the window, run the agent, remove
+        shell: pwsh
+        run: |
+          function Run($file, $arguments) {
+            $p = Start-Process $file $arguments -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "$file $arguments ended with $($p.ExitCode)" }
+          }
+          $app = "$env:LOCALAPPDATA\Programs\CentinelaCVE"
+          Run (Get-Item CentinelaCVE-*-setup.exe).FullName '/S'
+          $window = Start-Process "$app\CentinelaCVE.exe" -PassThru
+          Start-Sleep 20
+          if ($window.HasExited) { throw 'The window closed' }
+          Stop-Process $window
+          $window.WaitForExit()
+          Run "$app\CentinelaCVE.exe" '--agent'
+          Run "$app\uninstall.exe" '/S'
+          # The uninstaller continues from a temporary copy.
+          for ($i = 0; (Test-Path $app) -and $i -lt 30; $i++) { Start-Sleep 1 }
+          if (Test-Path $app) { throw 'Files were left behind' }

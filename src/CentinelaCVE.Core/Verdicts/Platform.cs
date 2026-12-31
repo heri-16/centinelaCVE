@@ -2,7 +2,7 @@ using CentinelaCVE.Core.Versioning;
 
 namespace CentinelaCVE.Core.Verdicts;
 
-public enum PlatformKind { Unknown, Upstream, Ubuntu, Debian, Kali, RedHat, Library }
+public enum PlatformKind { Unknown, Upstream, Ubuntu, Debian, Kali, RedHat, Library, Windows }
 
 /// <param name="Id">Stable identifier kept in settings, for example "ubuntu:22.04" or "osv:PyPI".</param>
 /// <param name="Release">Name the publisher uses in its data: codename, major version or ecosystem.</param>
@@ -13,6 +13,9 @@ public sealed record Platform(string Id, PlatformKind Kind, string Name, string 
 
     public static readonly Platform Unknown = new("unknown", PlatformKind.Unknown, "", "", VersionScheme.Unknown);
     public static readonly Platform Upstream = new("upstream", PlatformKind.Upstream, "", "", VersionScheme.Generic);
+
+    /// <summary>Programs installed on Windows. There are no advisories per system, only the CVE List, matched by name.</summary>
+    public static readonly Platform Windows = new("windows", PlatformKind.Windows, "Windows", "", VersionScheme.Generic);
 
     public static readonly IReadOnlyList<Platform> All =
     [
@@ -34,11 +37,12 @@ public sealed record Platform(string Id, PlatformKind Kind, string Name, string 
         new("osv:crates.io", PlatformKind.Library, "Rust (crates.io)", "crates.io", VersionScheme.SemVer),
         new("osv:Packagist", PlatformKind.Library, "PHP (Packagist)", "Packagist", VersionScheme.Generic),
         new("osv:RubyGems", PlatformKind.Library, "Ruby (RubyGems)", "RubyGems", VersionScheme.Generic),
+        Windows,
         Upstream,
         Unknown,
     ];
 
     public static Platform? Find(string? id) => All.FirstOrDefault(p => p.Id == id);
 
-    public bool NeedsData => Kind is not (PlatformKind.Unknown or PlatformKind.Upstream);
+    public bool NeedsData => Kind is not (PlatformKind.Unknown or PlatformKind.Upstream or PlatformKind.Windows);
 }

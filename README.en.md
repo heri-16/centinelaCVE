@@ -12,7 +12,7 @@ It works offline with a local database, has no telemetry and does not need root.
 - **Sorts** what is urgent: first what is already being exploited (KEV), then likelihood (EPSS), then severity (CVSS).
 - **Shows** the source and date every time. If data is missing, it says so instead of assuming something is safe.
 
-Version 1.2.0. Interface in Spanish and English. Runs on 64-bit Linux (x86-64); Windows is planned for later.
+Version 1.3.0. Interface in Spanish and English. Runs on Linux and on Windows 10 or later, 64-bit (x86-64).
 
 ## Install
 
@@ -26,7 +26,10 @@ The packages include everything they need; you do not have to install .NET.
 
 The first time, press “Sync now” on the Dashboard. It downloads about 750 MB, takes several minutes and uses around 1 GB.
 
-Before uninstalling, untick “Keep alerting with the window closed” in Settings to remove the timer as well. Your data stays in `~/.local/share/CentinelaCVE`; delete that folder if you do not want it.
+**Windows:** open `CentinelaCVE-…-windows-x64-setup.exe`. It installs for your user only, without administrator rights. If you would rather not install anything, unzip the `.zip` somewhere permanent and open `CentinelaCVE.exe`.
+The files are not signed, so SmartScreen may warn you. Check their hash against `SHA256SUMS` first, then choose “More info” > “Run anyway”.
+
+On Linux, and on Windows if you use the `.zip`, before uninstalling untick “Keep alerting with the window closed” in Settings to remove the periodic task as well; the Windows uninstaller removes it by itself. Your data stays in `~/.local/share/CentinelaCVE` or `%LOCALAPPDATA%\CentinelaCVE`; delete that folder if you do not want it.
 
 ## Screenshots
 
@@ -52,12 +55,13 @@ Platforms: Ubuntu 20.04 to 26.04 LTS, Debian 12 and 13, Kali, RHEL 8 to 10, PyPI
 
 Known limits:
 
+- On Windows, programs are looked up by name in the CVE List. A match can warn about a flaw but never declares a program safe, and many do not match. Updates of Windows itself (KB) are not checked: use Windows Update for that.
 - Kali does not publish its own advisories. Those of Debian forky are used, and only for packages that Kali does not modify.
 - Ubuntu and Red Hat do not publish everything in their bulk data. “Look up online” requests the page of one CVE and sends only its number.
 
 ## Inventory
 
-“Scan this computer” reads the system and the installed packages (dpkg or rpm) and compares them with the local database. It does not need root and sends no data.
+“Scan this computer” reads the system and the installed packages (dpkg or rpm; on Windows, the list of installed apps) and compares them with the local database. It does not need root and sends no data.
 You can also add computers by hand or import:
 
 - **SBOM**: CycloneDX, in JSON or XML.
@@ -79,11 +83,11 @@ The first full check of a computer creates no alerts: it is the starting point.
 In Settings you choose:
 
 - **Frequency** and minimum severity. The first download is always started by hand.
-- **Keep alerting with the window closed**: registers a systemd timer for your user, without root. Unticking it removes the timer.
+- **Keep alerting with the window closed**: registers a systemd timer for your user, without root, or a task in the Windows Task Scheduler. Unticking it removes it.
 - **Telegram and email**: off by default. They send only the CVE and its severity, unless you allow computers, packages and versions to be included. Email requires an encrypted connection.
 - **NVD key**: optional. NVD is queried only when you press its button in the details of a CVE, and it does not change any verdict.
 
-The token, the password and the keys are stored in the system keyring (Secret Service). If there is no keyring, they are not stored.
+The token, the password and the keys are stored in the system keyring (Secret Service, or Windows Credential Manager). If there is no keyring, they are not stored.
 
 ## News
 
@@ -109,6 +113,7 @@ Requires the .NET 10 SDK.
 dotnet run --project src/CentinelaCVE.Desktop
 dotnet test
 packaging/build.sh
+packaging/build-windows.sh
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a change and [SECURITY.md](SECURITY.md) to report a security flaw (both in Spanish).

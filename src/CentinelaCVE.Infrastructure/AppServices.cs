@@ -18,7 +18,7 @@ namespace CentinelaCVE.Infrastructure;
 public sealed class AppServices
 {
     public AppServices(AppPaths paths, HttpClient? client = null, LocalScanner? scanner = null,
-        ISecretStore? secrets = null, IReadOnlyList<IAlertChannel>? channels = null, AgentInstaller? agent = null, bool canPrompt = true)
+        ISecretStore? secrets = null, IReadOnlyList<IAlertChannel>? channels = null, IBackgroundAgent? agent = null, bool canPrompt = true)
     {
         // A local model can need minutes to answer; each request to a model sets its own limit.
         var patient = client ?? HttpFetcher.CreateClient();
@@ -34,16 +34,18 @@ public sealed class AppServices
         Inventory = new InventoryStore(Database, Checker, Platforms, Settings, TimeProvider.System);
         Scanner = scanner ?? new LocalScanner();
         Sync = new SyncService(Database, paths, TimeProvider.System);
-        Secrets = secrets ?? new SecretServiceStore(canPrompt);
+        Secrets = secrets ?? ISecretStore.ForThisSystem(canPrompt);
         Nvd = new NvdLookup(http, Database, Secrets, TimeProvider.System);
         Alerts = new AlertStore(Database, TimeProvider.System);
         Telegram = new TelegramChannel(client, Secrets);
-        Delivery = new DeliveryService(Database, Settings, channels ?? [new DesktopChannel(), Telegram, new MailChannel(Secrets)], TimeProvider.System);
+        Delivery = new DeliveryService(Database, Settings, channels ?? [OperatingSystem.IsWindows() ? new WindowsDesktopChannel() : new DesktopChannel(), Telegram, new MailChannel(Secrets)], TimeProvider.System);
         News = new NewsService(Database, http, Settings, TimeProvider.System);
         Assistant = new AssistantService(Settings, Secrets, patient);
         Cycle = new UpdateCycle(Database, Sync, Platforms, Scanner, Inventory, Delivery, News, Settings, TimeProvider.System);
-        Agent = agent ?? new AgentInstaller();
+        Agent = agent ?? CreateAgent(paths);
     }
+
+    public static IBackgroundAgent CreateAgent(AppPaths paths) => OperatingSystem.IsWindows() ? new WindowsTaskInstaller(paths.Root) : new AgentInstaller();
 
     /// <summary>Downloads the data of some platforms, keeps them in later syncs and applies them to the inventory.</summary>
     public async Task<SyncOutcome> DownloadAsync(IReadOnlyList<Platform> platforms, IProgress<SyncProgress>? progress, CancellationToken ct)
@@ -72,5 +74,5 @@ public sealed class AppServices
     public NewsService News { get; }
     public AssistantService Assistant { get; }
     public UpdateCycle Cycle { get; }
-    public AgentInstaller Agent { get; }
+    public IBackgroundAgent Agent { get; }
 }

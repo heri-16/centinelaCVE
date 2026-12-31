@@ -16,6 +16,8 @@ public sealed class KeyringUnavailableException(Exception? inner = null) : Excep
 
 public interface ISecretStore
 {
+    static ISecretStore ForThisSystem(bool canPrompt) => OperatingSystem.IsWindows() ? new WindowsCredentialStore() : new SecretServiceStore(canPrompt);
+
     Task<string?> GetAsync(string name, CancellationToken ct = default);
     Task SetAsync(string name, string value, CancellationToken ct = default);
     Task DeleteAsync(string name, CancellationToken ct = default);
