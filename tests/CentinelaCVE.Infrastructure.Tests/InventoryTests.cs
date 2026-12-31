@@ -91,6 +91,20 @@ public sealed class InventoryTests : IDisposable
         await Assert.ThrowsAsync<InvalidDataException>(() => new LocalScanner(Path.Combine(_env.Paths.Root, "none"), _ => Task.FromResult<string?>(null)).ScanAsync(null, Ct));
     }
 
+    [Theory]
+    [InlineData("Mozilla Firefox (x64 es-ES)", "128.0", "Mozilla Firefox", "128.0")]
+    [InlineData("7-Zip 24.08 (x64)", "24.08", "7-Zip", "24.08")]
+    [InlineData("Python 3.12.1 (64-bit)", "3.12.1150.0", "Python", "3.12.1")]
+    [InlineData("Notepad++ (64-bit x64)", "8.6.2", "Notepad++", "8.6.2")]
+    [InlineData("Git", "2.47.1", "Git", "2.47.1")]
+    [InlineData("Microsoft Visual Studio 2022", null, "Microsoft Visual Studio 2022", null)]
+    [InlineData("(x64)", "1", "(x64)", "1")]
+    public void ReadsTheNameOfAWindowsProgram(string display, string? version, string name, string? expected) =>
+        Assert.Equal(new PackageInfo(name, expected, Platform.Windows), WindowsPrograms.Read(display, version));
+
+    [Fact]
+    public void SkipsWindowsEntriesWithoutAName() => Assert.Null(WindowsPrograms.Read(" ", "1"));
+
     [Fact]
     public void ReadsCsvAsSpreadsheetsWriteIt()
     {

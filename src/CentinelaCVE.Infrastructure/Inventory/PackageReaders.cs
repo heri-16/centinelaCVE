@@ -16,6 +16,7 @@ public sealed partial class LocalScanner(string root = "/", Func<CancellationTok
 {
     public Task<ScanResult> ScanAsync(IProgress<int>? progress, CancellationToken ct = default) => Task.Run(async () =>
     {
+        if (OperatingSystem.IsWindows() && root == "/") return WindowsPrograms.Scan(progress, ct);
         var os = ReadOsRelease();
         var platform = SystemPlatform.Detect(os);
         var dpkg = Path.Combine(root, "var/lib/dpkg/status");

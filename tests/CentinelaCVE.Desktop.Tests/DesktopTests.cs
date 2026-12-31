@@ -383,7 +383,7 @@ public sealed class DesktopTests : IDisposable
         _systemctl = 1;
         s.Background = true;
         await s.SaveCommand.ExecuteAsync(null);
-        Assert.Equal(L.Get("Settings_NoSystemd"), s.Status);
+        Assert.Equal(L.Get("Settings_NoAgent"), s.Status);
         Assert.False(s.Background);
 
         await s.Token.RemoveCommand.ExecuteAsync(null);

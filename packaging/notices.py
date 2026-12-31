@@ -24,7 +24,9 @@ for name, library in sorted(json.loads(deps.read_text())["libraries"].items(), k
     if name.startswith("Microsoft.ICU.ICU4C.Runtime"):
         licence = "ICU licence (Unicode)"
     elif name.startswith("Avalonia.Angle.Windows.Natives"):
-        continue  # Only used on Windows; none of its files are shipped.
+        if ".win-" not in runtime.parent.name:
+            continue  # Only used on Windows; none of its files are shipped.
+        licence = "BSD-3-Clause (ANGLE)"
     elif licence not in ALLOWED:
         sys.exit(f"Licence not reviewed: {name}: {licence or 'none declared'}")
     out.append(f"{name.replace('/', ' ')}\n  {licence}. {tag(spec, 'copyright') or tag(spec, 'authors')}")

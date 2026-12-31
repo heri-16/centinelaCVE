@@ -12,7 +12,7 @@ Funciona sin internet con una base local, no usa telemetría y no necesita root.
 - **Ordena** lo urgente: primero lo que ya se explota (KEV), luego la probabilidad (EPSS) y después la gravedad (CVSS).
 - **Muestra** siempre la fuente y la fecha. Si faltan datos, lo dice en vez de dar algo por seguro.
 
-Versión 1.2.0. Interfaz en español e inglés. Funciona en Linux de 64 bits (x86-64); Windows está previsto para más adelante.
+Versión 1.3.0. Interfaz en español e inglés. Funciona en Linux y en Windows 10 o posterior, de 64 bits (x86-64).
 
 ## Instalar
 
@@ -22,9 +22,12 @@ Los paquetes incluyen todo lo necesario; no hace falta instalar .NET.
 
 **Otras distribuciones:** usa el AppImage. En las propiedades del archivo marca «Permitir ejecutar como programa» y ábrelo con doble clic. Guárdalo en un sitio fijo si vas a activar los avisos con la ventana cerrada.
 
+**Windows:** abre `CentinelaCVE-…-windows-x64-setup.exe`. Se instala solo para tu usuario, sin permisos de administrador. Si prefieres no instalar nada, descomprime el `.zip` en un sitio fijo y abre `CentinelaCVE.exe`.
+Los archivos no están firmados, así que SmartScreen puede avisar. Comprueba antes su huella con `SHA256SUMS` y elige «Más información» > «Ejecutar de todas formas».
+
 La primera vez pulsa «Sincronizar ahora» en el Panel. Descarga unos 750 MB, tarda varios minutos y ocupa alrededor de 1 GB.
 
-Antes de desinstalar, desmarca «Seguir avisando con la ventana cerrada» en Ajustes para retirar también el temporizador. Tus datos quedan en `~/.local/share/CentinelaCVE`; borra esa carpeta si no los quieres.
+En Linux, y en Windows si usas el `.zip`, antes de desinstalar desmarca «Seguir avisando con la ventana cerrada» en Ajustes para retirar también la tarea periódica; el desinstalador de Windows la quita solo. Tus datos quedan en `~/.local/share/CentinelaCVE` o en `%LOCALAPPDATA%\CentinelaCVE`; borra esa carpeta si no los quieres.
 
 El idioma se cambia en Ajustes > «Idioma / Language». Después cierra y vuelve a abrir la aplicación.
 
@@ -52,12 +55,13 @@ Plataformas: Ubuntu 20.04 a 26.04 LTS, Debian 12 y 13, Kali, RHEL 8 a 10, PyPI, 
 
 Límites conocidos:
 
+- En Windows los programas se buscan por su nombre en la CVE List. Una coincidencia puede avisar de un fallo, pero nunca dar un programa por seguro, y muchos no coinciden. No se revisan las actualizaciones del propio Windows (KB): para eso usa Windows Update.
 - Kali no publica avisos propios. Se usan los de Debian forky, y solo con paquetes que Kali no modifica.
 - Ubuntu y Red Hat no publican todo en sus datos por lotes. «Consultar en línea» pide la ficha de un CVE y solo envía su número.
 
 ## Inventario
 
-«Escanear este equipo» lee el sistema y los paquetes instalados (dpkg o rpm) y los compara con la base local. No necesita root ni envía datos.
+«Escanear este equipo» lee el sistema y los paquetes instalados (dpkg o rpm; en Windows, la lista de aplicaciones instaladas) y los compara con la base local. No necesita root ni envía datos.
 También puedes añadir equipos a mano o importar:
 
 - **SBOM** CycloneDX, en JSON o XML.
@@ -81,11 +85,11 @@ La primera revisión completa de un equipo no genera alertas: es el punto de par
 En Ajustes se elige:
 
 - **Frecuencia** y gravedad mínima. La primera descarga siempre se inicia a mano.
-- **Seguir avisando con la ventana cerrada**: registra un temporizador de systemd de tu usuario, sin root. Se retira al desmarcarlo.
+- **Seguir avisando con la ventana cerrada**: registra un temporizador de systemd de tu usuario, sin root, o una tarea en el Programador de tareas de Windows. Se retira al desmarcarlo.
 - **Telegram y correo**: desactivados por defecto. Solo envían el CVE y su gravedad, salvo que permitas incluir equipos, paquetes y versiones. El correo exige conexión cifrada.
 - **Clave de NVD**: opcional. NVD se consulta solo al pulsar su botón en el detalle de un CVE y no cambia ningún veredicto.
 
-El token, la contraseña y la clave se guardan en el llavero del sistema (Secret Service). Si no hay llavero, no se guardan.
+El token, la contraseña y la clave se guardan en el llavero del sistema (Secret Service, o el Administrador de credenciales de Windows). Si no hay llavero, no se guardan.
 
 ## Noticias
 
@@ -111,6 +115,7 @@ Requiere el SDK de .NET 10.
 dotnet run --project src/CentinelaCVE.Desktop
 dotnet test
 packaging/build.sh
+packaging/build-windows.sh
 ```
 
 Mira [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer un cambio y [SECURITY.md](SECURITY.md) para avisar de un fallo de seguridad.

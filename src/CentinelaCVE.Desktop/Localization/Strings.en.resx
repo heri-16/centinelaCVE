@@ -201,6 +201,7 @@
   <data name="Reason_HasFix" xml:space="preserve"><value>The installed version {0} already includes the fix, published in {1}.</value></data>
   <data name="Reason_DeclaredNotAffected" xml:space="preserve"><value>{2} states that this package is not affected.</value></data>
   <data name="Reason_OutsideRanges" xml:space="preserve"><value>Version {0} is outside all the affected versions.</value></data>
+  <data name="Reason_NameMatchOnly" xml:space="preserve"><value>Version {0} is outside the known affected versions, but on Windows the program is only recognized by its name. This does not prove it is safe.</value></data>
   <data name="Reason_OlderThanFix" xml:space="preserve"><value>The installed version {0} is older than the fixed one, {1}.</value></data>
   <data name="Reason_NoFixAvailable" xml:space="preserve"><value>{2} confirms that the package is affected and there is no fix yet.</value></data>
   <data name="Reason_InsideRange" xml:space="preserve"><value>Version {0} is within the affected versions.</value></data>
@@ -236,7 +237,7 @@
   <data name="Inventory_Evaluating" xml:space="preserve"><value>Checking the inventory against the local database…</value></data>
   <data name="Inventory_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Inventory_Cancelled" xml:space="preserve"><value>Operation cancelled.</value></data>
-  <data name="Inventory_ScanFailed" xml:space="preserve"><value>The package list of this computer could not be read. Systems with dpkg or rpm are supported.</value></data>
+  <data name="Inventory_ScanFailed" xml:space="preserve"><value>The program list of this computer could not be read. Windows and systems with dpkg or rpm are supported.</value></data>
   <data name="Inventory_Importing" xml:space="preserve"><value>Reading {0}…</value></data>
   <data name="Inventory_Imported" xml:space="preserve"><value>Computers imported: {0}. Packages: {1}.</value></data>
   <data name="Inventory_ImportedSkipped" xml:space="preserve"><value>Computers imported: {0}. Packages: {1}. Rows skipped because of missing data: {2}.</value></data>
@@ -364,8 +365,8 @@
   <data name="Settings_EveryHours" xml:space="preserve"><value>Every {0} hours</value></data>
   <data name="Settings_Daily" xml:space="preserve"><value>Once a day</value></data>
   <data name="Settings_Background" xml:space="preserve"><value>Keep alerting with the window closed</value></data>
-  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registers a systemd service for your user, without root. The first download is always started by hand from the Dashboard.</value></data>
-  <data name="Settings_NoSystemd" xml:space="preserve"><value>The service could not be enabled: systemd is not available for your user. The other changes were saved.</value></data>
+  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registers a task for your user (systemd on Linux, Task Scheduler on Windows), without administrator rights. The first download is always started by hand from the Dashboard.</value></data>
+  <data name="Settings_NoAgent" xml:space="preserve"><value>The background task could not be changed: the system does not allow it for your user. The other changes were saved.</value></data>
   <data name="Settings_Level" xml:space="preserve"><value>Alert me when a CVE is</value></data>
   <data name="Settings_LevelKev" xml:space="preserve"><value>Only KEV (actively exploited)</value></data>
   <data name="Settings_LevelCritical" xml:space="preserve"><value>KEV or critical</value></data>

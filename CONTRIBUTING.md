@@ -21,7 +21,7 @@ Para no tocar tus datos mientras desarrollas, arranca con otra carpeta: `XDG_DAT
 | `CentinelaCVE.Core` | Versiones, plataformas y motor de veredictos. Sin red ni base de datos |
 | `CentinelaCVE.Infrastructure` | Fuentes, base local, inventario, alertas, noticias y asistente |
 | `CentinelaCVE.Desktop` | Interfaz con Avalonia (MVVM) |
-| `CentinelaCVE.Agent` | Proceso corto que lanza systemd con la ventana cerrada |
+| `CentinelaCVE.Agent` | Proceso corto que lanza systemd con la ventana cerrada. En Windows, el Programador de tareas abre `CentinelaCVE.exe --agent` |
 
 ## Reglas que no se negocian
 
@@ -54,8 +54,9 @@ Tu contribución se publica bajo GPL-3.0 o posterior.
 
 ```
 packaging/build.sh
+packaging/build-windows.sh
 ```
 
-Deja en `artifacts/` el `.deb`, el AppImage y sus sumas SHA-256. La primera vez descarga las herramientas de AppImage y comprueba su huella. `DEB_MAINTAINER="Nombre <correo>"` fija quién mantiene el `.deb`.
+El primero vacía `artifacts/` y deja el `.deb` y el AppImage; el segundo añade el instalador y el `.zip` de Windows, y necesita `nsis` y `zip`. Los dos escriben las sumas SHA-256. La primera vez descarga las herramientas de AppImage y comprueba su huella. `DEB_MAINTAINER="Nombre <correo>"` fija quién mantiene el `.deb`.
 
 Para publicar una versión, cambia `<Version>` en `Directory.Build.props` y sube la etiqueta `v` más ese número. GitHub Actions prueba, empaqueta y deja un borrador de la versión.

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../packaging/centinelacve.ico</ApplicationIcon>
     <AssemblyName>CentinelaCVE</AssemblyName>
     <RootNamespace>CentinelaCVE.Desktop</RootNamespace>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

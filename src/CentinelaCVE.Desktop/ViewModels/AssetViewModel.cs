@@ -62,7 +62,7 @@ public sealed class ComponentRow(Component c, Action<CheckQuery> explain, Func<l
         Verdict.Vulnerable => ComponentState.Vulnerable,
         Verdict.NotAffected => ComponentState.NotAffected,
         _ when InventoryStore.NeedsReview(c.Verdict, c.Reason) => ComponentState.Review,
-        _ => c.Reason == Reason.UnfixedNotPublished ? ComponentState.NoPending : ComponentState.NoAdvisories,
+        _ => c.Reason is Reason.UnfixedNotPublished or Reason.NameMatchOnly ? ComponentState.NoPending : ComponentState.NoAdvisories,
     };
 }
 

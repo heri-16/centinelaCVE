@@ -11,6 +11,7 @@ public enum Reason
     ModifiedByKali, BinaryVersion, OtherRelease, SeveralFixes, OtherModuleStream, MaybeAffected, Unimportant, Undetermined, UnfixedNotPublished,
     HasFix, DeclaredNotAffected, OutsideRanges,
     OlderThanFix, NoFixAvailable, InsideRange,
+    NameMatchOnly,
 }
 
 public enum StatementKind { Undetermined = 0, FixedIn = 1, NotAffected = 2, Affected = 3, MaybeAffected = 4, Unimportant = 5, Ranges = 6 }
@@ -186,6 +187,8 @@ public static partial class VerdictEngine
                 case RangeMatch.Affected:
                     var fix = ranges.FirstOrDefault(r => r.Status == AffectedStatus.Affected && Contains(platform, version, r) == true)?.Fixed;
                     return new(Verdict.Vulnerable, Reason.InsideRange, fix is "*" ? null : fix, null, s.Source, s.DataDate);
+                // The name a Windows program registers may belong to another product, or its version may be numbered differently.
+                case RangeMatch.Outside when platform.Kind == PlatformKind.Windows: outside ??= Result(Verdict.InsufficientData, Reason.NameMatchOnly, s); break;
                 case RangeMatch.Outside: outside ??= Result(Verdict.NotAffected, Reason.OutsideRanges, s); break;
                 default: unknown ??= Result(Verdict.InsufficientData, Reason.VersionUnreadable, s); break;
             }

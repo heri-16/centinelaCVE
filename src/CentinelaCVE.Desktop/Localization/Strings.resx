@@ -201,6 +201,7 @@
   <data name="Reason_HasFix" xml:space="preserve"><value>La versión instalada {0} ya incluye la corrección, publicada en {1}.</value></data>
   <data name="Reason_DeclaredNotAffected" xml:space="preserve"><value>{2} declara que este paquete no está afectado.</value></data>
   <data name="Reason_OutsideRanges" xml:space="preserve"><value>La versión {0} queda fuera de todas las versiones afectadas.</value></data>
+  <data name="Reason_NameMatchOnly" xml:space="preserve"><value>La versión {0} queda fuera de las versiones afectadas que se conocen, pero en Windows el programa solo se reconoce por su nombre. No demuestra que sea seguro.</value></data>
   <data name="Reason_OlderThanFix" xml:space="preserve"><value>La versión instalada {0} es anterior a la corregida, {1}.</value></data>
   <data name="Reason_NoFixAvailable" xml:space="preserve"><value>{2} confirma que el paquete está afectado y todavía no hay corrección.</value></data>
   <data name="Reason_InsideRange" xml:space="preserve"><value>La versión {0} está dentro de las versiones afectadas.</value></data>
@@ -236,7 +237,7 @@
   <data name="Inventory_Evaluating" xml:space="preserve"><value>Comprobando el inventario con la base local…</value></data>
   <data name="Inventory_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Inventory_Cancelled" xml:space="preserve"><value>Operación cancelada.</value></data>
-  <data name="Inventory_ScanFailed" xml:space="preserve"><value>No se pudo leer la lista de paquetes de este equipo. Se admiten sistemas con dpkg o rpm.</value></data>
+  <data name="Inventory_ScanFailed" xml:space="preserve"><value>No se pudo leer la lista de programas de este equipo. Se admiten Windows y los sistemas con dpkg o rpm.</value></data>
   <data name="Inventory_Importing" xml:space="preserve"><value>Leyendo {0}…</value></data>
   <data name="Inventory_Imported" xml:space="preserve"><value>Equipos importados: {0}. Paquetes: {1}.</value></data>
   <data name="Inventory_ImportedSkipped" xml:space="preserve"><value>Equipos importados: {0}. Paquetes: {1}. Filas sin usar por falta de datos: {2}.</value></data>
@@ -364,8 +365,8 @@
   <data name="Settings_EveryHours" xml:space="preserve"><value>Cada {0} horas</value></data>
   <data name="Settings_Daily" xml:space="preserve"><value>Una vez al día</value></data>
   <data name="Settings_Background" xml:space="preserve"><value>Seguir avisando con la ventana cerrada</value></data>
-  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registra un servicio de tu usuario en systemd, sin root. La primera descarga siempre se inicia a mano desde el Panel.</value></data>
-  <data name="Settings_NoSystemd" xml:space="preserve"><value>No se pudo activar el servicio: systemd no está disponible para tu usuario. El resto de los cambios se guardó.</value></data>
+  <data name="Settings_BackgroundNote" xml:space="preserve"><value>Registra una tarea de tu usuario (systemd en Linux, Programador de tareas en Windows), sin permisos de administrador. La primera descarga siempre se inicia a mano desde el Panel.</value></data>
+  <data name="Settings_NoAgent" xml:space="preserve"><value>No se pudo cambiar la tarea en segundo plano: el sistema no lo permite para tu usuario. El resto de los cambios se guardó.</value></data>
   <data name="Settings_Level" xml:space="preserve"><value>Avisar cuando un CVE sea</value></data>
   <data name="Settings_LevelKev" xml:space="preserve"><value>Solo KEV (explotado activamente)</value></data>
   <data name="Settings_LevelCritical" xml:space="preserve"><value>KEV o crítico</value></data>

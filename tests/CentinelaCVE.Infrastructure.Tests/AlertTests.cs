@@ -335,6 +335,37 @@ public sealed class AlertTests : IDisposable
         Assert.False(agent.IsInstalled);
     }
 
+    [Fact]
+    public async Task InstallsAndRemovesTheWindowsTask()
+    {
+        var folder = Path.Combine(_env.Paths.Root, "task");
+        var file = Path.Combine(folder, "agent-task.xml");
+        var calls = new List<string>();
+        var result = 0;
+        WindowsTaskInstaller For(string program) => new(folder, program, (a, _) => { calls.Add(a[0]); return Task.FromResult(result); });
+        var agent = For(@"C:\Tom & Ana\CentinelaCVE.exe");
+        await agent.EnableAsync(Ct);
+        Assert.True(agent.IsInstalled);
+        XNamespace ns = "http://schemas.microsoft.com/windows/2004/02/mit/task";
+        var task = XDocument.Load(file);
+        Assert.Equal((@"C:\Tom & Ana\CentinelaCVE.exe", "--agent"), (task.Descendants(ns + "Command").Single().Value, task.Descendants(ns + "Arguments").Single().Value));
+        Assert.Equal("LeastPrivilege", task.Descendants(ns + "RunLevel").Single().Value);
+        await agent.RefreshAsync(Ct);
+        Assert.Equal(["/Create", "/Query"], calls);
+        // Moved to another folder.
+        await For(@"D:\CentinelaCVE.exe").RefreshAsync(Ct);
+        Assert.Equal(["/Create", "/Query", "/Query", "/Create"], calls);
+        await agent.DisableAsync(Ct);
+        Assert.False(agent.IsInstalled);
+
+        await agent.EnableAsync(Ct);
+        result = 1; // Removed by hand in the Task Scheduler.
+        await agent.RefreshAsync(Ct);
+        Assert.False(agent.IsInstalled);
+        await Assert.ThrowsAsync<AgentUnavailableException>(() => agent.EnableAsync(Ct));
+        Assert.False(agent.IsInstalled);
+    }
+
     [Theory]
     [InlineData(6, 5.9, SyncErrorKind.None, false)]
     [InlineData(6, 6, SyncErrorKind.None, true)]
